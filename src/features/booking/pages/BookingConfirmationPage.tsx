@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { useConfirmationQuery, useSessionQuery } from '@/entities/api'
-import { describeGuests, describeRooms } from '@/entities/booking'
+import { describeGuests } from '@/entities/booking'
 import { LocalizedLink } from '@/shared/routing'
 import { Badge, buttonClasses, Container, NotFound } from '@/shared/ui'
 import { PageMeta } from '@/shared/seo'
@@ -117,10 +117,7 @@ export function BookingConfirmationPage() {
 
         <aside aria-label={t('confirmation.summary')}>
           <div className="rounded-xl border border-border bg-surface-raised p-6 lg:sticky lg:top-24">
-            <p className="mb-4 text-sm">
-              {describeRooms(tour, booking.rooms)}
-              <span className="block text-ink-muted">{describeGuests(booking.rooms)}</span>
-            </p>
+            <p className="mb-4 text-sm text-ink-muted">{describeGuests(booking.rooms)}</p>
             <PriceSummary tour={tour} price={price} />
           </div>
         </aside>
