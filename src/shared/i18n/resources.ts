@@ -3,6 +3,7 @@ import auth from '@/locales/tr/auth.json'
 import booking from '@/locales/tr/booking.json'
 import common from '@/locales/tr/common.json'
 import domain from '@/locales/tr/domain.json'
+import guides from '@/locales/tr/guides.json'
 import home from '@/locales/tr/home.json'
 import tourDetail from '@/locales/tr/tourDetail.json'
 import tours from '@/locales/tr/tours.json'
@@ -12,7 +13,7 @@ import tours from '@/locales/tr/tours.json'
  * src/locales/<locale>/<namespace>.json; register it here.
  */
 export const resources = {
-  tr: { account, auth, common, domain, booking, home, tours, tourDetail },
+  tr: { account, auth, common, domain, booking, guides, home, tours, tourDetail },
 } as const
 
 export type Namespace = keyof (typeof resources)['tr']

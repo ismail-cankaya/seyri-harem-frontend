@@ -1,0 +1,18 @@
+{
+  "lead": "Hac ve umrenin adımlarını, ihramı ve yolculuk öncesi hazırlıkları sade bir dille anlatan yazılar.",
+  "filter": "Konu",
+  "all": "Tümü",
+  "categories": {
+    "hac": "Hac",
+    "umre": "Umre",
+    "ihram": "İhram"
+  },
+  "minutes": "{{count}} dk okuma",
+  "back": "Bilgi Merkezi",
+  "related": "İlgili yazılar",
+  "cta": {
+    "title": "Yolculuğa hazır mısınız?",
+    "body": "Yaklaşan umre turlarını takvimde görün, size uyan tarihi seçin.",
+    "button": "Tur takvimini aç"
+  }
+}
