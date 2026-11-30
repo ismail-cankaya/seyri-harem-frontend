@@ -81,6 +81,21 @@ describe('home journey', () => {
     expect(steps[0]).toHaveTextContent('1')
     expect(steps[4]).toHaveTextContent('Dönüşten sonra')
   })
+
+  it('opens one step at a time like an accordion', async () => {
+    renderRoute('/')
+    const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
+    const first = within(section).getByRole('button', { name: /Turunuzu seçin/ })
+    const third = within(section).getByRole('button', { name: /Hazırlık/ })
+    expect(first).toHaveAttribute('aria-expanded', 'true')
+    expect(third).toHaveAttribute('aria-expanded', 'false')
+
+    third.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(third).toHaveAttribute('aria-expanded', 'true')
+    expect(first).toHaveAttribute('aria-expanded', 'false')
+    expect(within(section).getByText(/vize evrakı/)).toBeVisible()
+  })
 })
 
 describe('home sections', () => {
