@@ -38,5 +38,47 @@
         "body": "Kafileyle bağımız sürer: hatıra fotoğrafları, buluşmalar ve bir sonraki yolculuğa hazırlık."
       }
     ]
+  },
+  "packages": {
+    "title": "Üç paket, aynı özen",
+    "intro": "Paketler otel, Harem'e mesafe ve oda seçeneklerinde ayrılır. Rehberlik, vize ve transferler hepsinde aynıdır.",
+    "feature": "Özellik",
+    "recommended": "Önerdiğimiz paket",
+    "seeTours": "{{name}} turlarını gör",
+    "fixedNote": "Premium pakette oda tipi sabittir; yalnızca kişi sayısını seçersiniz."
+  },
+  "trust": {
+    "title": "Pendik’teki ofisimizden Harem’e",
+    "body": "Seyr-i Harem Turizm, İstanbul Pendik'teki ofisinden hacı adaylarını Medine ve Mekke'ye götürüyor. Rehber hocalarımız her ziyarette kafilenin başında.",
+    "facts": {
+      "office": "Ofis",
+      "officeValue": "Kaynarca Mah., Pendik / İstanbul. Kapımız 08:30–23:30 arası açık.",
+      "license": "Belge",
+      "licenseValue": "TÜRSAB belge numarası eklenecek.",
+      "payment": "Ödeme",
+      "paymentValue": "%50 peşinat, kalanı vade farksız 3 taksit.",
+      "guidance": "Rehberlik",
+      "guidanceValue": "Her kafilede rehber hoca, sesli rehber sistemi ve kafile başkanı."
+    },
+    "photo": "Fotoğraf: Yeşil yelekli kafile, Kabe avlusunda toplu fotoğraf (dikey)"
+  },
+  "team": {
+    "title": "Yolda yanınızda olanlar",
+    "intro": "Rehber hocalarımız ve kafile başkanlarımız ziyaretlerin her adımını anlatır, sorularınızı yerinde cevaplar.",
+    "photo": "Fotoğraf: {{name}}, portre"
+  },
+  "testimonials": {
+    "title": "Misafirlerimiz anlatıyor",
+    "placeholder": "Örnek metin",
+    "placeholderNote": "Bu bölümdeki yorumlar yer tutucudur; misafirlerimizin izniyle gerçek yorumlar eklenecek."
+  },
+  "instagram": {
+    "title": "Kafilelerimizden kareler",
+    "follow": "Instagram'da takip edin",
+    "photo": "Instagram gönderisi {{index}}"
+  },
+  "faq": {
+    "title": "Sık sorulanlar",
+    "all": "Tüm soruları gör"
   }
 }

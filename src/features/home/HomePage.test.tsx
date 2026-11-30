@@ -48,3 +48,32 @@ describe('home journey', () => {
     expect(steps[4]).toHaveTextContent('Dönüşten sonra')
   })
 })
+
+describe('home sections', () => {
+  it('compares the three packages and links each to its tours', async () => {
+    renderRoute('/')
+    const section = await screen.findByRole('region', { name: i18n.t('home:packages.title') })
+    const table = await within(section).findByRole('table')
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(4)
+    expect(within(table).getByRole('link', { name: 'Premium turlarını gör' })).toHaveAttribute(
+      'href',
+      '/umre-turlari?package=premium',
+    )
+  })
+
+  it('labels placeholder testimonials as samples', async () => {
+    renderRoute('/')
+    expect(await screen.findByText(i18n.t('home:testimonials.placeholderNote'))).toBeInTheDocument()
+  })
+
+  it('previews four questions and links to the faq page', async () => {
+    renderRoute('/')
+    const section = await screen.findByRole('region', { name: i18n.t('home:faq.title') })
+    await within(section).findByText('Fiyata neler dahil?')
+    expect(section.querySelectorAll('details')).toHaveLength(4)
+    expect(within(section).getByRole('link', { name: i18n.t('home:faq.all') })).toHaveAttribute(
+      'href',
+      '/sss',
+    )
+  })
+})

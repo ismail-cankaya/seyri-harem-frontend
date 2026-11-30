@@ -1,0 +1,30 @@
+import { useTranslation } from 'react-i18next'
+import { PhotoPlaceholder, Section } from '@/shared/ui'
+
+const FACTS = ['office', 'license', 'payment', 'guidance'] as const
+
+/** Verifiable facts only: address, licence, payment terms, who guides (design principles). */
+export function TrustSection() {
+  const { t } = useTranslation('home')
+  return (
+    <Section tone="surface">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-6">
+          <h2 className="text-display-sm md:text-display-md">{t('trust.title')}</h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">{t('trust.body')}</p>
+          <dl className="mt-10 divide-y divide-border border-y border-border">
+            {FACTS.map((fact) => (
+              <div key={fact} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6">
+                <dt className="text-sm text-ink-muted">{t(`trust.facts.${fact}`)}</dt>
+                <dd>{t(`trust.facts.${fact}Value`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="lg:col-span-5 lg:col-start-8">
+          <PhotoPlaceholder caption={t('trust.photo')} ratio="4/5" className="bg-bg" />
+        </div>
+      </div>
+    </Section>
+  )
+}
