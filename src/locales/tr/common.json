@@ -1,0 +1,25 @@
+{
+  "brand": {
+    "name": "Seyr-i Harem",
+    "suffix": "Turizm",
+    "tagline": "Birlikte Vuslata Yolculuk"
+  },
+  "actions": {
+    "close": "Kapat",
+    "back": "Geri",
+    "continue": "Devam et",
+    "decrease": "Azalt",
+    "increase": "Artır",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
+  "notFound": {
+    "title": "Bu sayfa bulunamadı",
+    "body": "Adres değişmiş ya da yanlış yazılmış olabilir. Turlara veya anasayfaya buradan dönebilirsiniz.",
+    "toHome": "Anasayfaya dön",
+    "toTours": "Umre turlarını gör"
+  },
+  "draft": {
+    "pageInProgress": "Bu sayfa taslak aşamasında; içerik sonraki adımlarda eklenecek."
+  }
+}
