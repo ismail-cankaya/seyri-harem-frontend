@@ -7,9 +7,16 @@ import { cn } from '@/shared/lib/cn'
 import { monthKey as toMonthKey, todayISO } from '@/shared/lib/date'
 import { useLocalizedHref } from '@/shared/routing'
 import { Button, Container, Sheet } from '@/shared/ui'
-import { parseSearch, searchToQuery, seatedOf, type TourSearch } from '../model/search'
+import {
+  parseSearch,
+  searchToQuery,
+  seatedOf,
+  type ToursBy,
+  type TourSearch,
+} from '../model/search'
 import { monthsWithTours, upcomingTours } from '../model/upcoming'
 import { AvailabilityCalendar } from '../ui/AvailabilityCalendar'
+import { PackagesView } from '../ui/PackagesView'
 import { TourSearchForm } from '../ui/TourSearchForm'
 import { ToursList } from '../ui/ToursList'
 import { TourSummary } from '../ui/TourSummary'
@@ -89,66 +96,92 @@ export function ToursPage() {
       <h1 className="text-display-sm md:text-display-md">{t('common:pages.tours')}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">{t('page.intro')}</p>
 
-      <div className="mt-8 rounded-xl bg-surface p-5 md:p-6">
-        <TourSearchForm
-          key={params.toString()}
-          initial={search}
-          months={months}
-          onSearch={(next) => update({ ...next, view: search.view })}
-        />
-      </div>
+      <fieldset className="m-0 mt-8 inline-flex gap-1 rounded-full border border-border bg-surface-raised p-1.5">
+        <legend className="sr-only">{t('page.by.label')}</legend>
+        {(['package', 'date'] as const satisfies ToursBy[]).map((by) => (
+          <button
+            key={by}
+            type="button"
+            aria-pressed={search.by === by}
+            onClick={() => update({ by })}
+            className={cn(
+              'rounded-full px-5 py-2.5 text-sm font-medium transition-colors md:px-7 md:text-base',
+              search.by === by ? 'bg-primary text-on-primary' : 'text-ink-muted hover:text-ink',
+            )}
+          >
+            {t(`page.by.${by}`)}
+          </button>
+        ))}
+      </fieldset>
 
-      <div className="mt-10 flex items-center justify-between gap-4">
-        <p className="text-sm text-ink-muted tabular">
-          {t('page.count', { count: listed.length })}
-        </p>
-        <fieldset className="m-0 flex gap-1 rounded-full border border-border p-1">
-          <legend className="sr-only">{t('page.views')}</legend>
-          {(['calendar', 'list'] as const).map((view) => (
-            <button
-              key={view}
-              type="button"
-              aria-pressed={search.view === view}
-              onClick={() => update({ view })}
-              className={cn(
-                'rounded-full px-4 py-1.5 text-sm',
-                search.view === view
-                  ? 'bg-primary text-on-primary'
-                  : 'text-ink-muted hover:text-ink',
-              )}
-            >
-              {t(`page.${view}`)}
-            </button>
-          ))}
-        </fieldset>
-      </div>
-
-      <div className="mt-6">
-        {isPending ? (
-          <div aria-busy="true" className="h-96 animate-pulse rounded-xl bg-surface" />
-        ) : listed.length === 0 && search.view === 'list' ? (
-          <EmptyState onClear={() => update({ month: null, package: null })} />
-        ) : search.view === 'list' ? (
-          <ToursList tours={listed} search={search} />
-        ) : (
-          <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
-            <AvailabilityCalendar
-              monthKey={calendarMonth}
-              onMonthChange={(month) => update({ month })}
-              minMonth={firstMonth}
-              tours={byPackage}
-              selected={selected}
-              seated={seated}
-              onSelect={select}
+      {search.by === 'package' ? (
+        <div className="mt-10">
+          <PackagesView tours={upcoming} />
+        </div>
+      ) : (
+        <>
+          <div className="mt-8 rounded-xl bg-surface p-5 md:p-6">
+            <TourSearchForm
+              key={params.toString()}
+              initial={search}
+              months={months}
+              onSearch={(next) => update({ ...next, view: search.view, by: 'date' })}
             />
-            <aside aria-label={t('page.selectedTitle')} className="hidden lg:block">
-              <div className="sticky top-24 rounded-xl border border-border bg-surface-raised p-6">
-                {summary ?? <p className="text-ink-muted">{t('page.selectHint')}</p>}
-              </div>
-            </aside>
           </div>
-        )}
-      </div>
+
+          <div className="mt-10 flex items-center justify-between gap-4">
+            <p className="text-sm text-ink-muted tabular">
+              {t('page.count', { count: listed.length })}
+            </p>
+            <fieldset className="m-0 flex gap-1 rounded-full border border-border p-1">
+              <legend className="sr-only">{t('page.views')}</legend>
+              {(['calendar', 'list'] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  aria-pressed={search.view === view}
+                  onClick={() => update({ view })}
+                  className={cn(
+                    'rounded-full px-4 py-1.5 text-sm',
+                    search.view === view
+                      ? 'bg-primary text-on-primary'
+                      : 'text-ink-muted hover:text-ink',
+                  )}
+                >
+                  {t(`page.${view}`)}
+                </button>
+              ))}
+            </fieldset>
+          </div>
+
+          <div className="mt-6">
+            {isPending ? (
+              <div aria-busy="true" className="h-96 animate-pulse rounded-xl bg-surface" />
+            ) : listed.length === 0 && search.view === 'list' ? (
+              <EmptyState onClear={() => update({ month: null, package: null })} />
+            ) : search.view === 'list' ? (
+              <ToursList tours={listed} search={search} />
+            ) : (
+              <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
+                <AvailabilityCalendar
+                  monthKey={calendarMonth}
+                  onMonthChange={(month) => update({ month })}
+                  minMonth={firstMonth}
+                  tours={byPackage}
+                  selected={selected}
+                  seated={seated}
+                  onSelect={select}
+                />
+                <aside aria-label={t('page.selectedTitle')} className="hidden lg:block">
+                  <div className="sticky top-24 rounded-xl border border-border bg-surface-raised p-6">
+                    {summary ?? <p className="text-ink-muted">{t('page.selectHint')}</p>}
+                  </div>
+                </aside>
+              </div>
+            )}
+          </div>
+        </>
+      )}
 
       <Sheet
         open={sheetOpen && !isDesktop && Boolean(selected)}

@@ -34,8 +34,9 @@ describe('page metadata', () => {
       await waitFor(() => expect(document.title).not.toBe(''))
       // Exactly one <title>: the layout's default or the page's own.
       expect(document.head.querySelectorAll('title')).toHaveLength(1)
-      // Account pages redirect signed-out visitors to the login page; they share its title here.
-      if (!['account', 'accountBooking', 'accountProfile'].includes(key))
+      // Account pages redirect signed-out visitors to the login page and the old packages page
+      // redirects to the tours page; they share the target's title here.
+      if (!['account', 'accountBooking', 'accountProfile', 'packages'].includes(key))
         titles.set(key, document.title)
       const robots = document.head.querySelector('meta[name="robots"]')?.getAttribute('content')
       if (['booking', 'login', 'account', 'bookingLookup'].includes(key)) {

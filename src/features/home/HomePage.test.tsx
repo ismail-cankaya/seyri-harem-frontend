@@ -116,7 +116,7 @@ describe('home sections', () => {
     expect(within(premium).getByText(/\$/)).toBeInTheDocument()
     expect(within(premium).getByRole('link', { name: 'Premium turlarını gör' })).toHaveAttribute(
       'href',
-      '/umre-turlari?package=premium',
+      '/umre-turlari?by=date&package=premium',
     )
   })
 

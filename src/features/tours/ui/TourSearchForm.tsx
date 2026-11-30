@@ -33,8 +33,10 @@ export function TourSearchForm({
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    if (onSearch) onSearch(search)
-    else void navigate(localizedHref('tours', {}, { query: searchToQuery(search) }))
+    // Searching by month and party size is a date search: open the calendar.
+    const next = { ...search, by: 'date' as const }
+    if (onSearch) onSearch(next)
+    else void navigate(localizedHref('tours', {}, { query: searchToQuery(next) }))
   }
 
   return (

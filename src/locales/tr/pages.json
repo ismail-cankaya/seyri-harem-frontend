@@ -1,23 +1,4 @@
 {
-  "packages": {
-    "lead": "Üç paketin farkı otel, Harem'e mesafe ve oda seçeneklerindedir. Vize, uçuş, transfer ve rehberlik hepsinde aynıdır.",
-    "roomsTitle": "Odanızı nasıl seçersiniz?",
-    "modes": {
-      "private": {
-        "title": "Özel oda",
-        "body": "Odanın tamamı sizin. Aile ya da kendi grubunuzla kalırsınız; fiyat oda başıdır."
-      },
-      "shared": {
-        "title": "Paylaşımlı yatak",
-        "body": "Kişi başı yatak alırsınız; odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız."
-      },
-      "fixed": {
-        "title": "Sabit paket",
-        "body": "Premium gibi bazı paketlerde oda tipi ve özellikleri bellidir; yalnızca kişi sayısını seçersiniz."
-      }
-    },
-    "cta": "Tur takvimini aç"
-  },
   "faq": {
     "lead": "Aklınıza takılan bir soru burada yoksa WhatsApp'tan yazın; mesai saatleri içinde yanıtlıyoruz.",
     "categories": {

@@ -11,10 +11,9 @@ import { Wordmark } from './Wordmark'
 
 const NAV_ITEMS: Array<{
   to: RouteKey
-  label: 'tours' | 'packages' | 'guides' | 'about' | 'contact'
+  label: 'tours' | 'guides' | 'about' | 'contact'
 }> = [
   { to: 'tours', label: 'tours' },
-  { to: 'packages', label: 'packages' },
   { to: 'guides', label: 'guides' },
   { to: 'about', label: 'about' },
   { to: 'contact', label: 'contact' },

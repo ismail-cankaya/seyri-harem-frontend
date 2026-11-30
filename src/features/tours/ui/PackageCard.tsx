@@ -157,7 +157,7 @@ export function PackageCard({
             )}
             <LocalizedLink
               to="tours"
-              query={{ package: pkg.tier }}
+              query={{ by: 'date', package: pkg.tier }}
               className={buttonClasses(pkg.recommended ? 'primary' : 'outline', 'md', 'w-full')}
             >
               {t('packages.seeTours', { name: pkg.name })}

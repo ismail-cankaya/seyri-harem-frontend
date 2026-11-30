@@ -3,6 +3,9 @@ import type { RouteQuery } from '@/shared/routing'
 
 export type TourView = 'calendar' | 'list'
 
+/** Tours page mode: browse by package (default) or by date on the calendar/list. */
+export type ToursBy = 'package' | 'date'
+
 /** Tour search state; lives in the URL query (ADR-0006: English, language-neutral keys). */
 export type TourSearch = {
   month: string | null
@@ -11,6 +14,7 @@ export type TourSearch = {
   children: number
   infants: number
   view: TourView
+  by: ToursBy
 }
 
 export const DEFAULT_SEARCH: TourSearch = {
@@ -20,6 +24,7 @@ export const DEFAULT_SEARCH: TourSearch = {
   children: 0,
   infants: 0,
   view: 'calendar',
+  by: 'package',
 }
 
 export const GUEST_LIMITS = {
@@ -34,6 +39,16 @@ function clampInt(value: string | null, min: number, max: number, fallback: numb
   const parsed = Number.parseInt(value ?? '', 10)
   if (Number.isNaN(parsed)) return fallback
   return Math.min(max, Math.max(min, parsed))
+}
+
+/**
+ * `?by=` wins; older links that carry a month or the list view (phase 1) open the date view.
+ * Everything else opens the packages.
+ */
+function parseBy(params: URLSearchParams): ToursBy {
+  const by = params.get('by')
+  if (by === 'date' || by === 'package') return by
+  return params.has('month') || params.get('view') === 'list' ? 'date' : 'package'
 }
 
 export function parseSearch(params: URLSearchParams): TourSearch {
@@ -51,12 +66,14 @@ export function parseSearch(params: URLSearchParams): TourSearch {
     children: clampInt(params.get('children'), 0, GUEST_LIMITS.children.max, 0),
     infants: clampInt(params.get('infants'), 0, GUEST_LIMITS.infants.max, 0),
     view: params.get('view') === 'list' ? 'list' : 'calendar',
+    by: parseBy(params),
   }
 }
 
 /** Query for `href('tours', …)`; defaults are left out to keep shared links short. */
 export function searchToQuery(search: TourSearch): RouteQuery {
   return {
+    by: search.by === 'date' ? 'date' : undefined,
     month: search.month,
     package: search.package,
     adults: search.adults === DEFAULT_SEARCH.adults ? undefined : search.adults,

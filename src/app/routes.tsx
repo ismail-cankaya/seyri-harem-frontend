@@ -15,7 +15,7 @@ const pages: Record<RouteKey, PageLoader> = {
   home: () => import('@/features/home').then((m) => m.HomePage),
   tours: () => import('@/features/tours').then((m) => m.ToursPage),
   tourDetail: () => import('@/features/tours').then((m) => m.TourDetailPage),
-  packages: () => import('@/features/packages').then((m) => m.PackagesPage),
+  packages: () => import('@/features/tours').then((m) => m.PackagesRedirect),
   booking: () => import('@/features/booking').then((m) => m.BookingPage),
   bookingConfirmation: () => import('@/features/booking').then((m) => m.BookingConfirmationPage),
   bookingLookup: () => import('@/features/booking').then((m) => m.BookingLookupPage),

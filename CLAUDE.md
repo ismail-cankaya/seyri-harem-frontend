@@ -22,8 +22,8 @@ Bir UI değişikliği ayrıca `npm run dev` ile 375 px ve 1440 px genişlikte ta
 
 ```
 src/app/              ziyaretçi uygulama kabuğu: provider'lar, router, layout
-src/features/         ziyaretçi iş alanları: home, tours, packages, booking, auth, account,
-                      guides, faq, about, contact, legal
+src/features/         ziyaretçi iş alanları: home, tours, booking, auth, account,
+                      guides, faq, about, contact, legal (paketler Faz 2'de tours içine taşındı)
   <feature>/api  model  ui  pages  index.ts
 src/admin/            admin kabuğu (/admin, ayrı lazy bundle)
   features/<ad>/      dashboard, calendar, bookings, tours, manifest, rooming, payments, customers,

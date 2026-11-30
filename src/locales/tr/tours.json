@@ -21,7 +21,7 @@
     "book": "Oda seç"
   },
   "page": {
-    "intro": "Tarihleri firmamız belirler; siz takvimden size uyan turu seçersiniz. Fiyatlar kişi başıdır, oda tipine göre değişir.",
+    "intro": "Önce size uygun paketi seçin ya da doğrudan takvimden tarihinize bakın. Fiyatlar kişi başıdır, oda tipine göre değişir.",
     "views": "Görünüm",
     "calendar": "Takvim",
     "list": "Liste",
@@ -44,7 +44,12 @@
     "clearFilters": "Filtreleri temizle",
     "summarySheet": "Tur özeti",
     "count_one": "{{count}} tur",
-    "count_other": "{{count}} tur"
+    "count_other": "{{count}} tur",
+    "by": {
+      "label": "Turları nasıl görmek istersiniz?",
+      "package": "Pakete göre",
+      "date": "Tarihe göre"
+    }
   },
   "list": {
     "dates": "Tarih",
@@ -61,6 +66,21 @@
     "seeTours": "{{name}} turlarını gör",
     "departures": "Yaklaşan tarihler",
     "noDepartures": "Bu pakette şu an satışta tarih yok.",
-    "allDates": "{{name}}: tüm tarihler takvimde"
+    "allDates": "{{name}}: tüm tarihler takvimde",
+    "roomsTitle": "Odanızı nasıl seçersiniz?",
+    "modes": {
+      "private": {
+        "title": "Özel oda",
+        "body": "Odanın tamamı sizin. Aile ya da kendi grubunuzla kalırsınız; fiyat oda başıdır."
+      },
+      "shared": {
+        "title": "Paylaşımlı yatak",
+        "body": "Kişi başı yatak alırsınız; odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız."
+      },
+      "fixed": {
+        "title": "Sabit paket",
+        "body": "Premium gibi bazı paketlerde oda tipi ve özellikleri bellidir; yalnızca kişi sayısını seçersiniz."
+      }
+    }
   }
 }
