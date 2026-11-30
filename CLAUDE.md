@@ -1,6 +1,10 @@
 # seyri-harem-frontend
 
-Seyr-i Harem Turizm'in ziyaretçi sitesi: React 19 + Vite + TypeScript + Tailwind CSS v4. Sitenin tek hedefi ziyaretçiyi **umre talebine** (başvuru formu veya WhatsApp) götürmektir; her sayfa bu hedefe bir tıkla ulaşır.
+Seyr-i Harem Turizm'in ziyaretçi sitesi ve admin paneli: React 19 + Vite + TypeScript + Tailwind CSS v4. Ziyaretçi turları ve fiyatları görür, üye olarak ya da misafir olarak **rezervasyon** yapar, bir **referans kodu** alır ve ödeme için WhatsApp'tan ulaşır. Admin `/admin` altındaki panelden rezervasyonları, doluluğu, yolcuları ve ödemeleri yönetir.
+
+Tasarım ölçütü: modern ve profesyonel; şablon ya da yapay zekâ üretimi izlenimi vermez. Her UI işi `../seyri-harem-docs/design/principles.md` kontrol listesinden geçer.
+
+Commit ve PR metinlerine Claude etiketi eklenmez (`Co-Authored-By: Claude`, `Claude-Session`, "Generated with Claude Code" yasak).
 
 Kararlar, tasarım ve faz promptları `../seyri-harem-docs` reposundadır. Bir faza başlamadan önce oradaki promptu oku: `prompts/frontend/phase-NN-*.md`. Prompt adımları sırasıyla uygulanır; her adım bir commit'tir.
 
@@ -14,21 +18,28 @@ npm run lint && npm run typecheck && npm test && npm run format:check
 
 Bir UI değişikliği ayrıca `npm run dev` ile 375 px ve 1440 px genişlikte tarayıcıda kontrol edilir. Definition of Done ve git kuralları: `../seyri-harem-docs/workflow.md`.
 
-## Mimari (ADR-0002)
+## Mimari (ADR-0002, ADR-0004)
 
 ```
-src/app/        uygulama kabuğu: provider'lar, router, layout
-src/features/   iş alanları: home, tours, packages, inquiry, faq, knowledge, about, contact, legal
+src/app/              ziyaretçi uygulama kabuğu: provider'lar, router, layout
+src/features/         ziyaretçi iş alanları: home, tours, packages, booking, auth, account,
+                      faq, knowledge, about, contact, legal
   <feature>/api  model  ui  pages  index.ts
-src/shared/     iş alanından bağımsız: ui, api, lib, hooks, config
-src/locales/tr/ görünen metinler
-src/styles/     tokens.css (tema token'ları)
-src/mocks/      mock adaptörün fixture'ları
+src/admin/            admin kabuğu (/admin, ayrı lazy bundle)
+  features/<ad>/      dashboard, calendar, bookings, tours, manifest, payments, customers,
+                      content, settings
+src/entities/         iki tarafın paylaştığı alan modelleri: tour, booking, passenger, payment, user
+src/shared/           iş alanından bağımsız: ui, api, lib, hooks, config
+src/locales/tr/       görünen metinler
+src/styles/           tokens.css (tema token'ları)
+src/mocks/            mock adaptörün fixture'ları
 ```
 
-- Bir feature'a dışarıdan yalnızca `@/features/<ad>` (o feature'ın `index.ts` dosyası) üzerinden erişilir. Feature içinde göreli import kullanılır.
-- `shared/` yalnızca kendini ve harici paketleri import eder.
-- Bu iki sınır `.oxlintrc.json` içindeki `no-restricted-imports` kuralıyla denetlenir; oxlint'te `patterns` için `group` glob'u çalışmaz, `regex` kullan.
+Bağımlılık yönü: `app`, `admin` → `features`, `admin/features` → `entities` → `shared`.
+
+- Bir feature'a dışarıdan yalnızca public API'si (`@/features/<ad>`, `@/admin/features/<ad>`, yani `index.ts`) üzerinden erişilir. Feature içinde göreli import kullanılır.
+- Ziyaretçi ve admin tarafı birbirini import etmez; ikisinin de ihtiyaç duyduğu tip, şema ve hesap (fiyat, doluluk, durum geçişi) `entities/` içine konur.
+- Sınırlar `.oxlintrc.json` içindeki `no-restricted-imports` kuralıyla denetlenir. oxlint'te `patterns` için `group` glob'u çalışmaz, `regex` kullan. Bir `overrides` bloğu kuralı tümden değiştirdiği için derin import desenleri her blokta tekrar yer alır.
 - `@/` alias'ı `src/`'yi gösterir.
 
 ## Veri
@@ -37,6 +48,9 @@ src/mocks/      mock adaptörün fixture'ları
 - Hook'lar `shared/api` adaptörünü kullanır: `VITE_API_MODE=mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 3'te eklenir).
 - Telefon, WhatsApp, adres, e-posta ve sosyal linkler yalnızca `shared/config/site.ts` içinde tanımlanır; `tel:` ve `wa.me` linkleri bu dosyadan üretilir.
 - Tarih ve para birimi `Intl` ile `tr-TR` biçiminde gösterilir. Geçmiş tarihli turlar listelerde gösterilmez.
+- Rezervasyon durumları, referans kodu biçimi, doluluk kuralı ve ödeme talimatı tipleri `../seyri-harem-docs/adr/0003-booking-and-payment.md` dosyasındadır. Ödeme adımı `instruction.type` değerine göre bir bileşen kayıt tablosundan çizilir; yeni ödeme yöntemi = yeni bileşen + kayıt.
+- Oturum sunucudaki HttpOnly çerezdedir (Sanctum). Token veya kişisel veri `localStorage`'a yazılmaz; mock adaptör taslak aşamasında istisnadır.
+- `/admin` rota koruması yalnızca kullanıcı deneyimi içindir; asıl yetki kontrolü backend'dedir.
 
 ## Stil ve metin
 
