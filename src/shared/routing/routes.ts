@@ -1,0 +1,58 @@
+import type { Locale } from './locales'
+
+/**
+ * Public route keys. Code never writes a path literal; it links by key (ADR-0006).
+ * Admin routes are English, unprefixed and live in the admin router, not here.
+ */
+export const ROUTE_KEYS = [
+  'home',
+  'tours',
+  'tourDetail',
+  'packages',
+  'booking',
+  'bookingConfirmation',
+  'bookingLookup',
+  'login',
+  'register',
+  'forgotPassword',
+  'account',
+  'accountBooking',
+  'accountProfile',
+  'guides',
+  'guideDetail',
+  'faq',
+  'about',
+  'contact',
+  'privacy',
+  'dataProtection',
+  'distanceSales',
+] as const
+
+export type RouteKey = (typeof ROUTE_KEYS)[number]
+
+/** Path table per locale. Add a column here to enable a new language. */
+export const ROUTE_PATHS: Record<Locale, Record<RouteKey, string>> = {
+  tr: {
+    home: '/',
+    tours: '/umre-turlari',
+    tourDetail: '/umre-turlari/:slug',
+    packages: '/paketler',
+    booking: '/rezervasyon/:tourSlug',
+    bookingConfirmation: '/rezervasyon/onay/:reference',
+    bookingLookup: '/rezervasyon-sorgula',
+    login: '/giris',
+    register: '/kayit',
+    forgotPassword: '/sifremi-unuttum',
+    account: '/hesabim',
+    accountBooking: '/hesabim/rezervasyonlar/:reference',
+    accountProfile: '/hesabim/profil',
+    guides: '/bilgi-merkezi',
+    guideDetail: '/bilgi-merkezi/:slug',
+    faq: '/sss',
+    about: '/hakkimizda',
+    contact: '/iletisim',
+    privacy: '/gizlilik-politikasi',
+    dataProtection: '/kvkk-aydinlatma-metni',
+    distanceSales: '/mesafeli-satis-sozlesmesi',
+  },
+}

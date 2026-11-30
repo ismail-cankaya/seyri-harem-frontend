@@ -1,0 +1,52 @@
+import type { ComponentType } from 'react'
+import type { RouteObject } from 'react-router'
+import { LOCALES, ROUTE_KEYS, routePattern, type RouteKey } from '@/shared/routing'
+import { SiteLayout } from './layouts/SiteLayout'
+import { NotFoundPage } from './pages/NotFoundPage'
+
+type PageLoader = () => Promise<ComponentType>
+
+/**
+ * Route key → lazily loaded page. Each feature is its own chunk; pages are imported through the
+ * feature's public API (ADR-0002).
+ */
+const pages: Record<RouteKey, PageLoader> = {
+  home: () => import('@/features/home').then((m) => m.HomePage),
+  tours: () => import('@/features/tours').then((m) => m.ToursPage),
+  tourDetail: () => import('@/features/tours').then((m) => m.TourDetailPage),
+  packages: () => import('@/features/packages').then((m) => m.PackagesPage),
+  booking: () => import('@/features/booking').then((m) => m.BookingPage),
+  bookingConfirmation: () => import('@/features/booking').then((m) => m.BookingConfirmationPage),
+  bookingLookup: () => import('@/features/booking').then((m) => m.BookingLookupPage),
+  login: () => import('@/features/auth').then((m) => m.LoginPage),
+  register: () => import('@/features/auth').then((m) => m.RegisterPage),
+  forgotPassword: () => import('@/features/auth').then((m) => m.ForgotPasswordPage),
+  account: () => import('@/features/account').then((m) => m.AccountPage),
+  accountBooking: () => import('@/features/account').then((m) => m.AccountBookingPage),
+  accountProfile: () => import('@/features/account').then((m) => m.AccountProfilePage),
+  guides: () => import('@/features/guides').then((m) => m.GuidesPage),
+  guideDetail: () => import('@/features/guides').then((m) => m.GuideDetailPage),
+  faq: () => import('@/features/faq').then((m) => m.FaqPage),
+  about: () => import('@/features/about').then((m) => m.AboutPage),
+  contact: () => import('@/features/contact').then((m) => m.ContactPage),
+  privacy: () => import('@/features/legal').then((m) => m.PrivacyPage),
+  dataProtection: () => import('@/features/legal').then((m) => m.DataProtectionPage),
+  distanceSales: () => import('@/features/legal').then((m) => m.DistanceSalesPage),
+}
+
+/** Public site routes for every enabled locale, built from the localized path table. */
+export const routes: RouteObject[] = [
+  {
+    Component: SiteLayout,
+    children: [
+      ...LOCALES.flatMap((locale) =>
+        ROUTE_KEYS.map((key): RouteObject => ({
+          id: `${locale}:${key}`,
+          path: routePattern(key, locale),
+          lazy: async () => ({ Component: await pages[key]() }),
+        })),
+      ),
+      { path: '*', Component: NotFoundPage },
+    ],
+  },
+]

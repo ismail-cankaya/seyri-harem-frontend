@@ -21,5 +21,28 @@
   },
   "draft": {
     "pageInProgress": "Bu sayfa taslak aşamasında; içerik sonraki adımlarda eklenecek."
+  },
+  "pages": {
+    "home": "Anasayfa",
+    "tours": "Umre turları",
+    "tourDetail": "Tur detayı",
+    "packages": "Paketler",
+    "booking": "Rezervasyon",
+    "bookingConfirmation": "Rezervasyonunuz alındı",
+    "bookingLookup": "Rezervasyon sorgula",
+    "login": "Giriş yap",
+    "register": "Üye ol",
+    "forgotPassword": "Şifremi unuttum",
+    "account": "Hesabım",
+    "accountBooking": "Rezervasyon detayı",
+    "accountProfile": "Profil bilgilerim",
+    "guides": "Bilgi Merkezi",
+    "guideDetail": "Rehber yazısı",
+    "faq": "Sıkça sorulan sorular",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "privacy": "Gizlilik politikası",
+    "dataProtection": "KVKK aydınlatma metni",
+    "distanceSales": "Mesafeli satış sözleşmesi"
   }
 }
