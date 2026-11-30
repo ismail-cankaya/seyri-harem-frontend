@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { RouteObject } from 'react-router'
-import { LOCALES, ROUTE_KEYS, routePattern, type RouteKey } from '@/shared/routing'
+import { LOCALES, ROUTE_KEYS, routePattern, type Locale, type RouteKey } from '@/shared/routing'
+import { RequireAuth } from './guards/RequireAuth'
 import { SiteLayout } from './layouts/SiteLayout'
 import { NotFoundPage } from './pages/NotFoundPage'
 
@@ -34,19 +35,30 @@ const pages: Record<RouteKey, PageLoader> = {
   distanceSales: () => import('@/features/legal').then((m) => m.DistanceSalesPage),
 }
 
+/** Pages that need a signed-in user. */
+const PROTECTED: ReadonlySet<RouteKey> = new Set(['account', 'accountBooking', 'accountProfile'])
+
+function route(key: RouteKey, locale: Locale): RouteObject {
+  return {
+    id: `${locale}:${key}`,
+    path: routePattern(key, locale),
+    lazy: async () => ({ Component: await pages[key]() }),
+  }
+}
+
 /** Public site routes for every enabled locale, built from the localized path table. */
 export const routes: RouteObject[] = [
   {
     Component: SiteLayout,
     HydrateFallback: () => null,
     children: [
-      ...LOCALES.flatMap((locale) =>
-        ROUTE_KEYS.map((key): RouteObject => ({
-          id: `${locale}:${key}`,
-          path: routePattern(key, locale),
-          lazy: async () => ({ Component: await pages[key]() }),
-        })),
-      ),
+      ...LOCALES.flatMap((locale) => [
+        ...ROUTE_KEYS.filter((key) => !PROTECTED.has(key)).map((key) => route(key, locale)),
+        {
+          Component: RequireAuth,
+          children: [...PROTECTED].map((key) => route(key, locale)),
+        },
+      ]),
       { path: '*', Component: NotFoundPage },
     ],
   },

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Menu, Phone } from 'lucide-react'
+import { useSessionQuery } from '@/entities/api'
 import { site, telHref } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
 import { LocalizedLink, LocalizedNavLink, type RouteKey } from '@/shared/routing'
@@ -22,6 +23,9 @@ export function SiteHeader() {
   const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
+  const { data: user } = useSessionQuery()
+  const accountTo: RouteKey = user ? 'account' : 'login'
+  const accountLabel = user ? t('nav.account') : t('nav.login')
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
@@ -65,10 +69,10 @@ export function SiteHeader() {
             {t('nav.lookup')}
           </LocalizedLink>
           <LocalizedLink
-            to="login"
+            to={accountTo}
             className="hidden text-sm text-ink-muted hover:text-ink md:block"
           >
-            {t('nav.login')}
+            {accountLabel}
           </LocalizedLink>
           <span className="hidden sm:block">
             <LocalizedLink to="tours" className={buttonClasses('primary', 'sm')}>
@@ -109,8 +113,8 @@ export function SiteHeader() {
               </LocalizedLink>
             </li>
             <li className="border-b border-border">
-              <LocalizedLink to="login" onClick={closeMenu} className="block py-4 text-lg">
-                {t('nav.login')}
+              <LocalizedLink to={accountTo} onClick={closeMenu} className="block py-4 text-lg">
+                {accountLabel}
               </LocalizedLink>
             </li>
           </ul>

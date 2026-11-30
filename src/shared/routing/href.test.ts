@@ -36,3 +36,14 @@ describe('href', () => {
     expect(new Set(paths).size).toBe(paths.length)
   })
 })
+
+describe('safeReturnTo', () => {
+  it('keeps same-site paths and rejects everything else', async () => {
+    const { safeReturnTo } = await import('./returnTo')
+    expect(safeReturnTo('/hesabim', '/')).toBe('/hesabim')
+    expect(safeReturnTo('//evil.test', '/')).toBe('/')
+    expect(safeReturnTo('https://evil.test', '/')).toBe('/')
+    expect(safeReturnTo(String.raw`/\evil.test`, '/')).toBe('/')
+    expect(safeReturnTo(null, '/hesabim')).toBe('/hesabim')
+  })
+})
