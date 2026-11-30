@@ -1,0 +1,66 @@
+/*
+ * Design tokens. Source of truth: seyri-harem-docs/design/design-tokens.md
+ * Components use only the Tailwind utilities mapped in index.css (bg-bg, text-ink, bg-accent ...).
+ * The active theme is set on <html data-theme="haremeyn|europe">.
+ */
+
+:root,
+[data-theme='haremeyn'] {
+  /* Marble ground, stone surfaces, Haram green, kiswah brass */
+  --sh-bg: #f3f2ed;
+  --sh-surface: #e7e4da;
+  --sh-surface-raised: #ffffff;
+  --sh-ink: #14211b;
+  --sh-ink-muted: #56615a;
+  --sh-border: #d6d2c4;
+  --sh-primary: #12402f;
+  --sh-primary-hover: #0c2f22;
+  --sh-on-primary: #f3f2ed;
+  --sh-on-primary-muted: #b9c6bd;
+  --sh-accent: #9c7a35;
+  --sh-accent-hover: #846629;
+  --sh-accent-ink: #6e5524;
+  --sh-on-accent: #ffffff;
+  --sh-success: #2e7d4f;
+  --sh-warning: #a15c07;
+  --sh-danger: #b3261e;
+  --sh-whatsapp: #1f8f4e;
+
+  --sh-font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --sh-font-body: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --sh-heading-case: none;
+  --sh-heading-tracking: -0.015em;
+  --sh-heading-weight: 420;
+
+  --sh-radius-sm: 10px;
+  --sh-radius-card: 18px;
+  --sh-radius-xl: 28px;
+}
+
+[data-theme='europe'] {
+  /* seyri-harem.de reference values */
+  --sh-bg: #ffffff;
+  --sh-surface: #f3f3f3;
+  --sh-surface-raised: #ffffff;
+  --sh-ink: #121212;
+  --sh-ink-muted: #5c5c5c;
+  --sh-border: #e5e5e5;
+  --sh-primary: #121212;
+  --sh-primary-hover: #2c2c2c;
+  --sh-on-primary: #ffffff;
+  --sh-on-primary-muted: #b5b5b5;
+  --sh-accent: #987e2f;
+  --sh-accent-hover: #7f6827;
+  --sh-accent-ink: #6b5820;
+  --sh-on-accent: #ffffff;
+
+  --sh-font-display: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --sh-font-body: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --sh-heading-case: uppercase;
+  --sh-heading-tracking: 0;
+  --sh-heading-weight: 700;
+
+  --sh-radius-sm: 12px;
+  --sh-radius-card: 24px;
+  --sh-radius-xl: 32px;
+}
