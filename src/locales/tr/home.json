@@ -12,5 +12,31 @@
     "all": "Tüm tur takvimi",
     "loading": "Turlar yükleniyor",
     "empty": "Şu an satışta olan tur yok. Yeni tarihler için WhatsApp'tan yazabilirsiniz."
+  },
+  "journey": {
+    "title": "Umre yolculuğunuz beş adımda",
+    "intro": "İlk kez gidiyor olsanız da süreç bellidir. Her adımda kimin ne yapacağını baştan söylüyoruz.",
+    "steps": [
+      {
+        "title": "Turunuzu seçin",
+        "body": "Takvimden tarihinizi ve odanızı seçin. Rezervasyonu tamamladığınızda bir referans kodu alırsınız."
+      },
+      {
+        "title": "Ödeme planını konuşalım",
+        "body": "Referans kodunuzla WhatsApp’tan yazın; peşinatı ve vade farksız taksitleri birlikte netleştirelim."
+      },
+      {
+        "title": "Hazırlık",
+        "body": "Vize işlemlerinizi biz yürütürüz. Yolculuktan önce umre semineri yapar, ihram ve seyahat setinizi teslim ederiz."
+      },
+      {
+        "title": "Yolculuk",
+        "body": "Medine ve Mekke’de rehber hocalarımız kafilenin başında. Ziyaretler, ibadet ve dinlenme programı önceden belli."
+      },
+      {
+        "title": "Dönüşten sonra",
+        "body": "Kafileyle bağımız sürer: hatıra fotoğrafları, buluşmalar ve bir sonraki yolculuğa hazırlık."
+      }
+    ]
   }
 }

@@ -37,3 +37,14 @@ describe('home hero', () => {
     expect(new URLSearchParams(router.state.location.search).get('children')).toBe('1')
   })
 })
+
+describe('home journey', () => {
+  it('lists the five steps in order', async () => {
+    renderRoute('/')
+    const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
+    const steps = within(section).getAllByRole('listitem')
+    expect(steps).toHaveLength(5)
+    expect(steps[0]).toHaveTextContent('1')
+    expect(steps[4]).toHaveTextContent('Dönüşten sonra')
+  })
+})
