@@ -2,7 +2,8 @@ import '@/shared/i18n'
 import '@testing-library/jest-dom/vitest'
 import { cleanup, configure } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
-import { resetMockDb } from '@/entities/api'
+// Test-only reset of the in-memory mock database.
+import { resetMockDb } from '@/entities/api/mock/db'
 
 // Lazy route chunks load slower when the whole suite runs in parallel.
 configure({ asyncUtilTimeout: 3000 })

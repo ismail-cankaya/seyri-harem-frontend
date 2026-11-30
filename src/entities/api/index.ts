@@ -8,5 +8,4 @@ export {
   type TourWithAvailability,
 } from './client'
 export { api } from './instance'
-export { resetMockDb } from './mock/db'
 export * from './queries'
