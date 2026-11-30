@@ -15,7 +15,11 @@
         "patterns": [
           {
             "regex": "^@/features/[^/]+/",
-            "message": "Feature'lara yalnızca public API üzerinden erişin: '@/features/<ad>' (bkz. docs ADR-0002)."
+            "message": "Feature içine derin import yapılmaz; public API kullanın: @/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+          },
+          {
+            "regex": "^@/admin/features/[^/]+/",
+            "message": "Admin feature içine derin import yapılmaz; public API kullanın: @/admin/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
           }
         ]
       }
@@ -30,8 +34,88 @@
           {
             "patterns": [
               {
+                "regex": "^@/features/[^/]+/",
+                "message": "Feature içine derin import yapılmaz; public API kullanın: @/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/features/[^/]+/",
+                "message": "Admin feature içine derin import yapılmaz; public API kullanın: @/admin/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/(features|admin|app|entities)(/|$)",
+                "message": "shared/ yalnızca kendini ve harici paketleri import eder (bkz. docs ADR-0002, ADR-0004)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/entities/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/features/[^/]+/",
+                "message": "Feature içine derin import yapılmaz; public API kullanın: @/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/features/[^/]+/",
+                "message": "Admin feature içine derin import yapılmaz; public API kullanın: @/admin/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/(features|admin|app)(/|$)",
+                "message": "entities/ yalnızca shared/ katmanını import eder (bkz. docs ADR-0002, ADR-0004)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/features/[^/]+/",
+                "message": "Feature içine derin import yapılmaz; public API kullanın: @/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/features/[^/]+/",
+                "message": "Admin feature içine derin import yapılmaz; public API kullanın: @/admin/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/(admin|app)(/|$)",
+                "message": "Ziyaretçi feature’ları admin veya app katmanını import etmez (bkz. docs ADR-0002, ADR-0004)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/admin/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/features/[^/]+/",
+                "message": "Feature içine derin import yapılmaz; public API kullanın: @/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/features/[^/]+/",
+                "message": "Admin feature içine derin import yapılmaz; public API kullanın: @/admin/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
                 "regex": "^@/(features|app)(/|$)",
-                "message": "shared/ katmanı feature veya app katmanını import edemez (bkz. docs ADR-0002)."
+                "message": "Admin, ziyaretçi feature’larını veya app katmanını import etmez; ortak kodu entities/ katmanına taşıyın (bkz. docs ADR-0002, ADR-0004)."
               }
             ]
           }
