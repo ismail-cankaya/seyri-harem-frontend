@@ -44,5 +44,51 @@
     "privacy": "Gizlilik politikası",
     "dataProtection": "KVKK aydınlatma metni",
     "distanceSales": "Mesafeli satış sözleşmesi"
+  },
+  "skipToContent": "İçeriğe geç",
+  "nav": {
+    "label": "Ana menü",
+    "tours": "Umre turları",
+    "packages": "Paketler",
+    "guides": "Bilgi Merkezi",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "lookup": "Rezervasyon sorgula",
+    "login": "Giriş yap",
+    "account": "Hesabım",
+    "bookCta": "Tur takvimi",
+    "openMenu": "Menüyü aç",
+    "menuTitle": "Menü",
+    "callUs": "Bizi arayın"
+  },
+  "announcement": {
+    "text": "24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim.",
+    "link": "Kampanya koşulları",
+    "dismiss": "Kampanya şeridini kapat"
+  },
+  "whatsapp": {
+    "floating": "WhatsApp'tan yazın",
+    "defaultMessage": "Merhaba, umre turlarınız hakkında bilgi almak istiyorum."
+  },
+  "footer": {
+    "about": "Mekke ve Medine'ye rehberli umre yolculukları. Pendik, İstanbul.",
+    "tours": "Turlar",
+    "company": "Kurumsal",
+    "contact": "İletişim",
+    "upcoming": "Tur takvimi",
+    "packages": "Paketler",
+    "guides": "Bilgi Merkezi",
+    "faq": "Sıkça sorulan sorular",
+    "aboutUs": "Hakkımızda",
+    "lookup": "Rezervasyon sorgula",
+    "hours": "Her gün {{opens}}–{{closes}}",
+    "tursab": "TÜRSAB belge no: {{number}}",
+    "tursabPending": "TÜRSAB belge no: eklenecek",
+    "rights": "© {{year}} Seyr-i Harem Turizm. Tüm hakları saklıdır.",
+    "legal": "Yasal",
+    "privacy": "Gizlilik",
+    "dataProtection": "KVKK",
+    "distanceSales": "Mesafeli satış",
+    "instagram": "Instagram"
   }
 }

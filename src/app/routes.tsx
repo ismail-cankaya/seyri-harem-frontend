@@ -38,6 +38,7 @@ const pages: Record<RouteKey, PageLoader> = {
 export const routes: RouteObject[] = [
   {
     Component: SiteLayout,
+    HydrateFallback: () => null,
     children: [
       ...LOCALES.flatMap((locale) =>
         ROUTE_KEYS.map((key): RouteObject => ({

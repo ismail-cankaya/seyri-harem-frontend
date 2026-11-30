@@ -1,0 +1,50 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { i18n } from '@/shared/i18n'
+import { routes } from '../routes'
+
+function renderHome() {
+  const router = createMemoryRouter(routes, { initialEntries: ['/'] })
+  render(<RouterProvider router={router} />)
+}
+
+describe('SiteLayout', () => {
+  beforeEach(() => window.sessionStorage.clear())
+
+  it('links phone and whatsapp to the configured number', async () => {
+    renderHome()
+    const footer = await screen.findByRole('contentinfo')
+    expect(within(footer).getByRole('link', { name: '0505 769 07 51' })).toHaveAttribute(
+      'href',
+      'tel:+905057690751',
+    )
+    const whatsappLinks = screen.getAllByRole('link', { name: i18n.t('whatsapp.floating') })
+    expect(whatsappLinks).toHaveLength(2)
+    for (const link of whatsappLinks) {
+      expect(link.getAttribute('href')).toContain('https://wa.me/905057690751?text=')
+    }
+  })
+
+  it('opens the mobile menu and closes it with Escape, returning focus', async () => {
+    renderHome()
+    const trigger = await screen.findByRole('button', { name: i18n.t('nav.openMenu') })
+    await userEvent.click(trigger)
+    const dialog = screen.getByRole('dialog', { name: i18n.t('nav.menuTitle') })
+    expect(within(dialog).getByRole('link', { name: i18n.t('nav.tours') })).toHaveAttribute(
+      'href',
+      '/umre-turlari',
+    )
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+  })
+
+  it('lets visitors dismiss the campaign strip', async () => {
+    renderHome()
+    await userEvent.click(
+      await screen.findByRole('button', { name: i18n.t('announcement.dismiss') }),
+    )
+    expect(screen.queryByText(i18n.t('announcement.text'))).not.toBeInTheDocument()
+  })
+})

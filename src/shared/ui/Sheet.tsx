@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 
@@ -65,7 +66,8 @@ export function Sheet({
 
   if (!open) return null
 
-  return (
+  // Portalled to <body> so ancestors with transforms/filters cannot become the containing block.
+  return createPortal(
     <div className="fixed inset-0 z-50">
       <div aria-hidden className="absolute inset-0 bg-ink/45" onClick={onClose} />
       <dialog
@@ -74,9 +76,10 @@ export function Sheet({
         aria-modal="true"
         aria-label={title}
         className={cn(
-          'absolute m-0 flex max-h-none max-w-none flex-col border-0 bg-bg p-0 text-ink shadow-card',
-          side === 'bottom' && 'inset-x-0 bottom-0 max-h-[85dvh] rounded-t-xl',
-          side === 'right' && 'inset-y-0 right-0 w-[min(24rem,90vw)]',
+          'absolute m-0 flex max-w-none flex-col border-0 bg-bg p-0 text-ink shadow-card',
+          side === 'bottom' &&
+            'inset-x-0 top-auto bottom-0 h-auto max-h-[85dvh] w-full rounded-t-xl',
+          side === 'right' && 'inset-y-0 right-0 left-auto h-dvh max-h-none w-[min(24rem,90vw)]',
         )}
       >
         <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
@@ -92,6 +95,7 @@ export function Sheet({
         </div>
         <div className="overflow-y-auto px-5 py-5">{children}</div>
       </dialog>
-    </div>
+    </div>,
+    document.body,
   )
 }
