@@ -23,12 +23,13 @@ Bir UI değişikliği ayrıca `npm run dev` ile 375 px ve 1440 px genişlikte ta
 ```
 src/app/              ziyaretçi uygulama kabuğu: provider'lar, router, layout
 src/features/         ziyaretçi iş alanları: home, tours, packages, booking, auth, account,
-                      faq, knowledge, about, contact, legal
+                      guides, faq, about, contact, legal
   <feature>/api  model  ui  pages  index.ts
 src/admin/            admin kabuğu (/admin, ayrı lazy bundle)
-  features/<ad>/      dashboard, calendar, bookings, tours, manifest, payments, customers,
+  features/<ad>/      dashboard, calendar, bookings, tours, manifest, rooming, payments, customers,
                       content, settings
-src/entities/         iki tarafın paylaştığı alan modelleri: tour, booking, passenger, payment, user
+src/entities/         iki tarafın paylaştığı alan modelleri ve saf hesaplar: tour, room, extra,
+                      booking, passenger, payment, user (müsaitlik, fiyatlama, durum geçişi)
 src/shared/           iş alanından bağımsız: ui, api, lib, hooks, config
 src/locales/tr/       görünen metinler
 src/styles/           tokens.css (tema token'ları)
@@ -42,13 +43,17 @@ Bağımlılık yönü: `app`, `admin` → `features`, `admin/features` → `enti
 - Sınırlar `.oxlintrc.json` içindeki `no-restricted-imports` kuralıyla denetlenir. oxlint'te `patterns` için `group` glob'u çalışmaz, `regex` kullan. Bir `overrides` bloğu kuralı tümden değiştirdiği için derin import desenleri her blokta tekrar yer alır.
 - `@/` alias'ı `src/`'yi gösterir.
 
+## Rotalar
+
+Rota yolları ve query parametre adları **İngilizce**dir (`/tours`, `/booking/:tourSlug?step=rooms`, `/account`, `/admin/bookings`); görünen metinler Türkçedir. Tur ve yazı slug'ları içerikten gelir. Rota listesi faz promptlarındadır.
+
 ## Veri
 
 - UI veriyi yalnızca feature'ın `api/` klasöründeki TanStack Query hook'larından alır; `fetch` bileşen içinde çağrılmaz.
 - Hook'lar `shared/api` adaptörünü kullanır: `VITE_API_MODE=mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 3'te eklenir).
 - Telefon, WhatsApp, adres, e-posta ve sosyal linkler yalnızca `shared/config/site.ts` içinde tanımlanır; `tel:` ve `wa.me` linkleri bu dosyadan üretilir.
 - Tarih ve para birimi `Intl` ile `tr-TR` biçiminde gösterilir. Geçmiş tarihli turlar listelerde gösterilmez.
-- Rezervasyon durumları, referans kodu biçimi, doluluk kuralı ve ödeme talimatı tipleri `../seyri-harem-docs/adr/0003-booking-and-payment.md` dosyasındadır. Ödeme adımı `instruction.type` değerine göre bir bileşen kayıt tablosundan çizilir; yeni ödeme yöntemi = yeni bileşen + kayıt.
+- Rezervasyon durumları, referans kodu biçimi ve ödeme talimatı tipleri `../seyri-harem-docs/adr/0003-booking-and-payment.md`; takvim, oda modu (`selectable` / `fixed`), oda envanteri ve müsaitlik kuralları `../seyri-harem-docs/adr/0005-hotel-style-booking-and-rooms.md` dosyasındadır. Müsaitlik ve fiyat yalnızca `entities` içindeki saf fonksiyonlarla hesaplanır; site ve admin aynı fonksiyonu kullanır. Ödeme adımı `instruction.type` değerine göre bir bileşen kayıt tablosundan çizilir; yeni ödeme yöntemi = yeni bileşen + kayıt.
 - Oturum sunucudaki HttpOnly çerezdedir (Sanctum). Token veya kişisel veri `localStorage`'a yazılmaz; mock adaptör taslak aşamasında istisnadır.
 - `/admin` rota koruması yalnızca kullanıcı deneyimi içindir; asıl yetki kontrolü backend'dedir.
 
