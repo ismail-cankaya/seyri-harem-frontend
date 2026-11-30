@@ -1,0 +1,45 @@
+{
+  "back": "Tüm turlar",
+  "completed": "Bu tur tamamlandı. Yaklaşan tarihler için tur takvimine göz atın.",
+  "closed": "Bu tur rezervasyona kapalı.",
+  "departure": "{{city}} kalkışlı, {{airline}}",
+  "highlights": "Öne çıkanlar",
+  "rooms": {
+    "title": "Odalar ve fiyatlar",
+    "intro": "Odanın tamamını ailenize ya da grubunuza ayırabilir, ya da kişi başı yatak alıp odayı aynı cinsiyetten misafirlerle paylaşabilirsiniz.",
+    "fixedIntro": "Bu pakette oda tipi ve özellikleri sabittir. Rezervasyonda yalnızca kişi sayısını seçersiniz.",
+    "capacity": "{{count}} yatak",
+    "private": "Özel oda",
+    "privateNote": "odanın tamamı, kişi başı {{perPerson}}",
+    "shared": "Paylaşımlı yatak",
+    "sharedNote": "kişi başı, aynı cinsiyetle",
+    "package": "Paket fiyatı",
+    "packageNote": "kişi başı",
+    "child": "Çocuk (2–11 yaş)",
+    "infant": "Bebek (0–1 yaş)",
+    "roomsLeft_one": "{{count}} oda kaldı",
+    "roomsLeft_other": "{{count}} oda kaldı",
+    "bedsLeft": "Paylaşımlı: {{male}} erkek, {{female}} kadın yatağı",
+    "soldOut": "Bu oda tipi doldu"
+  },
+  "payment": {
+    "title": "Ödeme planı",
+    "body": "Toplam tutarın %{{deposit}}'i peşinat olarak alınır, kalan tutar vade farksız {{count}} eşit taksitte ödenir. Ödemeyi rezervasyon sonrasında referans kodunuzla WhatsApp üzerinden planlarız.",
+    "example": "Örnek: {{price}} için {{deposit}} peşinat, ardından {{count}} × {{installment}}"
+  },
+  "includes": "Fiyata dahil",
+  "excludes": "Fiyata dahil değil",
+  "itinerary": "Gün gün program",
+  "day": "{{day}}. gün",
+  "visits": "Ziyaret edilecek yerler",
+  "extras": {
+    "title": "Ek hizmetler",
+    "intro": "Rezervasyon sırasında isterseniz ekleyebilirsiniz."
+  },
+  "hotels": "Konaklama",
+  "panel": {
+    "from": "Kişi başı",
+    "cta": "Oda seç",
+    "note": "Ödeme şimdi alınmaz. Rezervasyon sonunda referans kodunuzu alır, ödemeyi WhatsApp'tan planlarsınız."
+  }
+}

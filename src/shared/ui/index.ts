@@ -5,6 +5,7 @@ export { buttonClasses, type ButtonSize, type ButtonVariant } from './buttonClas
 export { Card } from './Card'
 export { Container } from './Container'
 export { Checkbox, Field, Input, Select, Textarea } from './Field'
+export { NotFound } from './NotFound'
 export { NumberStepper } from './NumberStepper'
 export { PhotoPlaceholder } from './PhotoPlaceholder'
 export { Section, type SectionTone } from './Section'

@@ -1,0 +1,41 @@
+import { screen, within } from '@testing-library/react'
+import { i18n } from '@/shared/i18n'
+import { renderRoute } from '@/test/renderRoute'
+
+describe('tour detail page', () => {
+  it('shows dates, room prices and the booking CTA with the chosen guests', async () => {
+    renderRoute('/umre-turlari/ocak-umresi-2027?adults=3')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Ocak Umresi' }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByText('5–24 Ocak 2027').length).toBeGreaterThan(0)
+    const rooms = screen.getByRole('region', { name: i18n.t('tourDetail:rooms.title') })
+    expect(within(rooms).getByRole('heading', { name: '2 kişilik oda' })).toBeInTheDocument()
+    expect(within(rooms).getAllByText('3.600 $').length).toBeGreaterThan(0)
+    const ctas = screen.getAllByRole('link', { name: i18n.t('tourDetail:panel.cta') })
+    expect(ctas[0]).toHaveAttribute(
+      'href',
+      '/rezervasyon/ocak-umresi-2027?adults=3&children=0&infants=0',
+    )
+  })
+
+  it('explains fixed packages', async () => {
+    renderRoute('/umre-turlari/ramazan-premium-umresi-2027')
+    expect(await screen.findByText(i18n.t('tourDetail:rooms.fixedIntro'))).toBeInTheDocument()
+  })
+
+  it('closes booking on full and completed tours', async () => {
+    renderRoute('/umre-turlari/kasim-umresi-2026')
+    expect(await screen.findByText(i18n.t('tourDetail:completed'))).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: i18n.t('tourDetail:panel.cta') }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('renders 404 for an unknown tour', async () => {
+    renderRoute('/umre-turlari/olmayan-tur')
+    expect(
+      await screen.findByRole('heading', { name: i18n.t('notFound.title') }),
+    ).toBeInTheDocument()
+  })
+})
