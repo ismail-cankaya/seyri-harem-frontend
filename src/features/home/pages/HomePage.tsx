@@ -4,7 +4,7 @@ import { FaqPreview } from '../ui/FaqPreview'
 import { HeroSlideshow } from '../ui/HeroSlideshow'
 import { InstagramStrip } from '../ui/InstagramStrip'
 import { JourneySteps } from '../ui/JourneySteps'
-import { PackagesComparison } from '../ui/PackagesComparison'
+import { PackagesShowcase } from '../ui/PackagesShowcase'
 import { TeamSection } from '../ui/TeamSection'
 import { Testimonials } from '../ui/Testimonials'
 import { TrustSection } from '../ui/TrustSection'
@@ -23,7 +23,7 @@ export function HomePage() {
       <HeroSlideshow />
       <JourneySteps />
       <VuslatIntro />
-      <PackagesComparison />
+      <PackagesShowcase />
       <TrustSection />
       <TeamSection />
       <Testimonials />

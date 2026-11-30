@@ -52,5 +52,15 @@
     "nights": "Süre",
     "price": "Fiyat",
     "places": "Yer durumu"
+  },
+  "packages": {
+    "recommended": "Önerdiğimiz paket",
+    "from": "Kişi başı",
+    "perPerson": "’dan başlayan",
+    "next": "Sıradaki tarih: {{date}}",
+    "seeTours": "{{name}} turlarını gör",
+    "departures": "Yaklaşan tarihler",
+    "noDepartures": "Bu pakette şu an satışta tarih yok.",
+    "allDates": "{{name}}: tüm tarihler takvimde"
   }
 }

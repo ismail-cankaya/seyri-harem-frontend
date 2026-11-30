@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { PackagesComparison } from '@/features/home'
+import { PackagesShowcase } from '@/features/home'
 import { LocalizedLink } from '@/shared/routing'
 import { buttonClasses, Container, Section } from '@/shared/ui'
 
@@ -15,7 +15,7 @@ export function PackagesPage() {
           {t('packages.lead')}
         </p>
       </Container>
-      <PackagesComparison />
+      <PackagesShowcase />
       <Section tone="surface" title={t('packages.roomsTitle')}>
         <dl className="divide-y divide-border border-y border-border">
           {MODES.map((mode) => (

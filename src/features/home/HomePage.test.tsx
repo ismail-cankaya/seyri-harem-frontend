@@ -106,12 +106,15 @@ describe('home journey', () => {
 })
 
 describe('home sections', () => {
-  it('compares the three packages and links each to its tours', async () => {
+  it('shows the three packages as cards with prices and links to their tours', async () => {
     renderRoute('/')
     const section = await screen.findByRole('region', { name: i18n.t('home:packages.title') })
-    const table = await within(section).findByRole('table')
-    expect(within(table).getAllByRole('columnheader')).toHaveLength(4)
-    expect(within(table).getByRole('link', { name: 'Premium turlarını gör' })).toHaveAttribute(
+    const cards = await within(section).findAllByRole('article')
+    expect(cards).toHaveLength(3)
+    const premium = within(section).getByRole('article', { name: 'Premium' })
+    expect(within(premium).getByRole('img')).toHaveAccessibleName(i18n.t('photos.packagePremium'))
+    expect(within(premium).getByText(/\$/)).toBeInTheDocument()
+    expect(within(premium).getByRole('link', { name: 'Premium turlarını gör' })).toHaveAttribute(
       'href',
       '/umre-turlari?package=premium',
     )

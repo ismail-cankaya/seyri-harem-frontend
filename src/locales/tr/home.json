@@ -89,10 +89,8 @@
   },
   "packages": {
     "title": "Üç paket, aynı özen",
-    "intro": "Paketler otel, Harem'e mesafe ve oda seçeneklerinde ayrılır. Rehberlik, vize ve transferler hepsinde aynıdır.",
-    "feature": "Özellik",
-    "recommended": "Önerdiğimiz paket",
-    "seeTours": "{{name}} turlarını gör",
+    "intro": "Paketler otel, Harem’e mesafe ve oda seçeneklerinde ayrılır. Rehberlik, vize ve transferler hepsinde aynıdır.",
+    "compare": "Paketleri ve tarihleri karşılaştırın",
     "fixedNote": "Premium pakette oda tipi sabittir; yalnızca kişi sayısını seçersiniz."
   },
   "trust": {
