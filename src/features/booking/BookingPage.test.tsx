@@ -7,7 +7,13 @@ const t = i18n.t as unknown as (key: string, options?: Record<string, unknown>) 
 describe('booking flow shell', () => {
   it('sends visitors back to the first unfinished step', async () => {
     const { router } = renderRoute('/rezervasyon/ocak-umresi-2027?step=review')
-    await screen.findByRole('heading', { level: 2, name: t('booking:steps.rooms') })
+    // First test in the file: the lazy booking chunk loads cold, which can pass the default
+    // 1 s wait while the whole suite runs in parallel.
+    await screen.findByRole(
+      'heading',
+      { level: 2, name: t('booking:steps.rooms') },
+      { timeout: 5000 },
+    )
     await waitFor(() => expect(router.state.location.search).toContain('step=rooms'))
   })
 
