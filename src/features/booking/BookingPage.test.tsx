@@ -26,3 +26,48 @@ describe('booking flow shell', () => {
     expect(await screen.findByRole('heading', { name: t('notFound.title') })).toBeInTheDocument()
   })
 })
+
+describe('rooms step', () => {
+  it('builds a private room and a shared bed, pricing both', async () => {
+    const userEvent = (await import('@testing-library/user-event')).default
+    renderRoute('/rezervasyon/ocak-umresi-2027')
+    const add = await screen.findByRole('button', { name: '2 kişilik oda: özel oda sayısı: Artır' })
+    expect(screen.getByRole('button', { name: t('booking:nav.continue') })).toBeDisabled()
+
+    await userEvent.click(add)
+    await userEvent.click(screen.getByRole('button', { name: '1. oda, Bebek: Artır' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: '4 kişilik oda, Kadın yatağı: Artır' }),
+    )
+
+    expect(screen.getByText('Seçiminiz: 3 yetişkin, 1 bebek')).toBeInTheDocument()
+    const summary = screen.getByRole('complementary', { name: t('booking:summary.title') })
+    // 3.600 (double, private) + 300 (infant) + 1.400 (shared bed) = 5.300 $
+    expect(within(summary).getByText('5.300 $')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: t('booking:nav.continue') })).toBeEnabled()
+  })
+
+  it('keeps each private room within its capacity', async () => {
+    const userEvent = (await import('@testing-library/user-event')).default
+    renderRoute('/rezervasyon/ocak-umresi-2027')
+    await userEvent.click(
+      await screen.findByRole('button', { name: '2 kişilik oda: özel oda sayısı: Artır' }),
+    )
+    expect(screen.getByRole('button', { name: '1. oda, Yetişkin: Artır' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: '1. oda, Çocuk: Artır' })).toBeDisabled()
+  })
+
+  it('stops at the places left on the tour', async () => {
+    const userEvent = (await import('@testing-library/user-event')).default
+    renderRoute('/rezervasyon/aralik-umresi-2026')
+    // Both double rooms of this tour are sold out.
+    expect(
+      await screen.findByRole('button', { name: '2 kişilik oda: özel oda sayısı: Artır' }),
+    ).toBeDisabled()
+    const addBed = screen.getByRole('button', { name: '4 kişilik oda, Erkek yatağı: Artır' })
+    for (let i = 0; i < 12 && !addBed.hasAttribute('disabled'); i += 1)
+      await userEvent.click(addBed)
+    expect(addBed).toBeDisabled()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})

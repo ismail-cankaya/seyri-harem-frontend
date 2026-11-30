@@ -11,6 +11,7 @@ import { LocalizedLink } from '@/shared/routing'
 import { Button, Container, NotFound, Sheet, Stepper } from '@/shared/ui'
 import { parseStep, STEPS, useSelection, type Step } from '../model/draft'
 import { PriceSummary } from '../ui/PriceSummary'
+import { RoomsStep } from '../ui/steps/RoomsStep'
 
 export function BookingPage() {
   const { t } = useTranslation('booking')
@@ -50,7 +51,7 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
   const party = parseSearch(params)
   const [summaryOpen, setSummaryOpen] = useState(false)
 
-  const { selection } = useSelection(tour.slug, () => ({
+  const { selection, setSelection } = useSelection(tour.slug, () => ({
     rooms: tour.roomMode === 'fixed' ? allocateFixed(tour, party) : [],
     extras: [],
   }))
@@ -122,7 +123,16 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
             {t(`steps.${step}`)}
           </h2>
           <div className="mt-6">
-            <p className="text-ink-muted">{t('common:draft.pageInProgress')}</p>
+            {step === 'rooms' ? (
+              <RoomsStep
+                tour={tour}
+                rooms={selection.rooms}
+                searched={party}
+                onChange={(rooms) => setSelection({ ...selection, rooms })}
+              />
+            ) : (
+              <p className="text-ink-muted">{t('common:draft.pageInProgress')}</p>
+            )}
           </div>
           <div className="mt-10 flex justify-between gap-4 border-t border-border pt-6">
             {previous ? (

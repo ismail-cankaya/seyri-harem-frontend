@@ -19,6 +19,35 @@
     "toTour": "Tur sayfasına dön"
   },
   "closed": "Bu tur şu an rezervasyona açık değil.",
+  "rooms": {
+    "intro": "Odanın tamamını ailenize ayırabilir ya da kişi başı yatak alıp odayı aynı cinsiyetten misafirlerle paylaşabilirsiniz. Aile ve karışık gruplar özel oda seçer.",
+    "fixedIntro": "Bu pakette oda tipi sabittir. Kaç kişi gideceğinizi seçin; odaları biz yerleştiririz.",
+    "searched": "Aramanız: {{guests}}",
+    "selected": "Seçiminiz: {{guests}}",
+    "nothingSelected": "Henüz oda seçmediniz.",
+    "private": "Özel oda",
+    "privateHint": "Odanın tamamı sizin, {{price}} / oda",
+    "privateCount": "{{room}}: özel oda sayısı",
+    "privateCountShort": "Oda sayısı",
+    "capacity": "{{count}} yatak",
+    "roomN": "{{n}}. oda",
+    "shared": "Paylaşımlı yatak",
+    "sharedHint": "Kişi başı {{price}}, aynı cinsiyetle",
+    "male": "Erkek yatağı",
+    "female": "Kadın yatağı",
+    "adults": "Yetişkin",
+    "children": "Çocuk",
+    "infants": "Bebek",
+    "fixedRooms": "Yerleşim: {{rooms}}",
+    "errors": {
+      "empty": "En az bir kişi seçin.",
+      "noAdult": "Rezervasyonda en az bir yetişkin olmalı.",
+      "roomCapacity": "Bu odaya sığmayacak kadar kişi seçtiniz.",
+      "infantWithoutAdult": "Her bebek bir yetişkinle aynı odada kalır.",
+      "unavailable": "Seçiminiz bu turda kalan yeri aşıyor. Oda tipini ya da sayısını değiştirin.",
+      "other": "Seçiminizi kontrol edin."
+    }
+  },
   "summary": {
     "title": "Fiyat özeti",
     "empty": "Oda seçtiğinizde fiyat burada hesaplanır.",
