@@ -1,12 +1,5 @@
-import { useTranslation } from 'react-i18next'
-import { Container } from '@/shared/ui'
+import { LegalDocument } from '../ui/LegalDocument'
 
 export function PrivacyPage() {
-  const { t } = useTranslation()
-  return (
-    <Container className="py-16 md:py-24">
-      <h1 className="text-display-sm md:text-display-md">{t('pages.privacy')}</h1>
-      <p className="mt-4 max-w-prose text-ink-muted">{t('draft.pageInProgress')}</p>
-    </Container>
-  )
+  return <LegalDocument doc="privacy" />
 }

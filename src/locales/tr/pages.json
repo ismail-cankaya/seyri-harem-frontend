@@ -1,0 +1,94 @@
+{
+  "packages": {
+    "lead": "Üç paketin farkı otel, Harem'e mesafe ve oda seçeneklerindedir. Vize, uçuş, transfer ve rehberlik hepsinde aynıdır.",
+    "roomsTitle": "Odanızı nasıl seçersiniz?",
+    "modes": {
+      "private": {
+        "title": "Özel oda",
+        "body": "Odanın tamamı sizin. Aile ya da kendi grubunuzla kalırsınız; fiyat oda başıdır."
+      },
+      "shared": {
+        "title": "Paylaşımlı yatak",
+        "body": "Kişi başı yatak alırsınız; odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız."
+      },
+      "fixed": {
+        "title": "Sabit paket",
+        "body": "Premium gibi bazı paketlerde oda tipi ve özellikleri bellidir; yalnızca kişi sayısını seçersiniz."
+      }
+    },
+    "cta": "Tur takvimini aç"
+  },
+  "faq": {
+    "lead": "Aklınıza takılan bir soru burada yoksa WhatsApp'tan yazın; mesai saatleri içinde yanıtlıyoruz.",
+    "categories": {
+      "general": "Genel",
+      "payment": "Ödeme ve iptal",
+      "travel": "Yolculuk ve konaklama",
+      "documents": "Pasaport ve vize",
+      "campaign": "Kampanyalar"
+    },
+    "anchors": {
+      "general": "genel",
+      "payment": "odeme",
+      "travel": "yolculuk",
+      "documents": "belgeler",
+      "campaign": "kampanya"
+    },
+    "ask": "Sorunuzu WhatsApp'tan sorun"
+  },
+  "about": {
+    "lead": "Seyr-i Harem Turizm, İstanbul Pendik'teki ofisinden hacı adaylarını Medine ve Mekke'ye götüren bir umre organizasyon firmasıdır.",
+    "story": [
+      "Hac ve umre, yalnızca bir yolculuk değil; kalbin, ruhun ve niyetin Allah'a yöneldiği bir arınmadır. Bu yolculuğu misafirlerimiz için sade, düzenli ve huzurlu kılmak işimizin özüdür.",
+      "Vize işlemlerinden uçuşa, otelden ziyaret programına kadar her adımı biz planlarız. Medine ve Mekke'de rehber hocalarımız kafilenin başındadır; sorularınızı yerinde cevaplar, ibadetlerinizi rahatça yerine getirmeniz için yol gösterirler."
+    ],
+    "photo": "Fotoğraf: Pendik ofisi ya da kafile uğurlaması (yatay)",
+    "factsTitle": "Bilgiler",
+    "office": "Ofis",
+    "hours": "Çalışma saatleri",
+    "license": "Belge",
+    "licensePending": "TÜRSAB belge numarası eklenecek."
+  },
+  "contact": {
+    "lead": "Bize en hızlı WhatsApp'tan ulaşırsınız. Ofisimize gelmek isterseniz önceden aramanız yeterli.",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp",
+    "whatsappCta": "WhatsApp'tan yazın",
+    "email": "E-posta",
+    "address": "Adres",
+    "hours": "Çalışma saatleri",
+    "hoursValue": "Her gün {{opens}}–{{closes}}",
+    "instagram": "Instagram",
+    "map": "Seyr-i Harem Turizm ofisinin haritadaki konumu",
+    "directions": "Yol tarifi al"
+  },
+  "legal": {
+    "draft": "Taslak: Bu metin, şirketin hukuk danışmanı tarafından hazırlanacak metinle değiştirilecektir. Aşağıdaki başlıklar metnin kapsayacağı konuları gösterir.",
+    "updated": "Son güncelleme: taslak",
+    "sections": {
+      "privacy": [
+        "Hangi verileri topluyoruz",
+        "Verileri hangi amaçla kullanıyoruz",
+        "Çerezler",
+        "Verilerin saklanma süresi",
+        "Bize nasıl ulaşırsınız"
+      ],
+      "dataProtection": [
+        "Veri sorumlusu",
+        "İşlenen kişisel veriler (kimlik, iletişim, pasaport bilgileri)",
+        "İşleme amaçları ve hukuki sebepler",
+        "Verilerin aktarıldığı kişiler (havayolu, otel, konsolosluk)",
+        "KVKK madde 11 kapsamındaki haklarınız",
+        "Başvuru yolları"
+      ],
+      "distanceSales": [
+        "Taraflar",
+        "Sözleşmenin konusu ve tur bilgileri",
+        "Fiyat, peşinat ve taksitler",
+        "Cayma hakkı ve iptal koşulları",
+        "Tur programında değişiklik",
+        "Uyuşmazlıkların çözümü"
+      ]
+    }
+  }
+}
