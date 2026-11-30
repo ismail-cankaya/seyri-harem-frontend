@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearchParams } from 'react-router'
-import { ApiError, useTourQuery, type TourWithAvailability } from '@/entities/api'
+import { ApiError, useSessionQuery, useTourQuery, type TourWithAvailability } from '@/entities/api'
 import {
   allocateFixed,
   priceBooking,
@@ -12,13 +12,23 @@ import { isBookable } from '@/entities/tour'
 import { parseSearch } from '@/features/tours'
 import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
+import { formatTrMobile } from '@/shared/lib/phone'
 import { LocalizedLink } from '@/shared/routing'
 import { Button, Container, NotFound, Sheet, Stepper } from '@/shared/ui'
+import type { ContactInput, ContactValues } from '../model/contact'
 import { parseStep, STEPS, useSelection, type Step } from '../model/draft'
-import { PriceSummary } from '../ui/PriceSummary'
-import { ExtrasStep } from '../ui/steps/ExtrasStep'
-import { RoomsStep } from '../ui/steps/RoomsStep'
 import { clampExtras } from '../model/extras'
+import { guestSlots, reconcileGuests, type GuestDraft } from '../model/guests'
+import { PriceSummary } from '../ui/PriceSummary'
+import { ContactStep } from '../ui/steps/ContactStep'
+import { ExtrasStep } from '../ui/steps/ExtrasStep'
+import { GuestsStep } from '../ui/steps/GuestsStep'
+import { RoomsStep } from '../ui/steps/RoomsStep'
+
+const FORM_ID: Partial<Record<Step, string>> = {
+  guests: 'booking-guests-form',
+  contact: 'booking-contact-form',
+}
 
 export function BookingPage() {
   const { t } = useTranslation('booking')
@@ -56,12 +66,19 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
   const [params, setParams] = useSearchParams()
   const step = parseStep(params.get('step'))
   const party = parseSearch(params)
+  const { data: user = null } = useSessionQuery()
   const [summaryOpen, setSummaryOpen] = useState(false)
 
+  // Rooms and extras persist per tour; guest identity and contact live in memory only.
   const { selection, setSelection } = useSelection(tour.slug, () => ({
     rooms: tour.roomMode === 'fixed' ? allocateFixed(tour, party) : [],
     extras: [],
   }))
+  const [guests, setGuests] = useState<{ drafts: GuestDraft[]; savedFor: string | null }>({
+    drafts: [],
+    savedFor: null,
+  })
+  const [contact, setContact] = useState<ContactValues | null>(null)
 
   const seated = seatedGuests(selection.rooms)
   const extras = useMemo(
@@ -72,14 +89,18 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
     () => priceBooking(tour, selection.rooms, extras),
     [tour, selection.rooms, extras],
   )
+  const slots = useMemo(() => guestSlots(selection.rooms), [selection.rooms])
+  const slotsKey = JSON.stringify(slots)
+  const guestDrafts = reconcileGuests(guests.drafts, slots)
 
   const done: Record<Step, boolean> = {
     rooms:
       selection.rooms.length > 0 &&
       validateAgainstAvailability(tour, tour.availability, selection.rooms).length === 0,
     extras: true,
-    guests: false,
-    contact: false,
+    // Guest details count only for the room selection they were entered for.
+    guests: guests.savedFor === slotsKey,
+    contact: contact !== null,
     review: false,
   }
   // Later steps open only after the earlier ones are complete.
@@ -94,8 +115,8 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
 
   useEffect(() => {
     if (!reachable) goTo(firstOpen, true)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- redirect only when reachability changes
-  }, [reachable, firstOpen])
+    // Redirect only when reachability changes.
+  }, [reachable, firstOpen]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -104,6 +125,22 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
   const index = STEPS.indexOf(step)
   const next = STEPS[index + 1]
   const previous = STEPS[index - 1]
+  const formId = FORM_ID[step]
+
+  const firstAdult = guestDrafts.find((_, i) => slots[i]?.ageGroup === 'adult')
+  const contactInitial: ContactInput = contact
+    ? { ...contact, phone: formatTrMobile(contact.phone) }
+    : {
+        fullName:
+          user?.fullName ??
+          (firstAdult?.firstName ? `${firstAdult.firstName} ${firstAdult.lastName}`.trim() : ''),
+        phone: user ? formatTrMobile(user.phone) : '',
+        email: user?.email ?? '',
+        createAccount: false,
+        password: '',
+        dataProtection: false,
+        distanceSales: false,
+      }
 
   return (
     <Container className="pt-8 pb-28 md:pt-12 lg:pb-16">
@@ -135,21 +172,48 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
             {t(`steps.${step}`)}
           </h2>
           <div className="mt-6">
-            {step === 'rooms' ? (
+            {step === 'rooms' && (
               <RoomsStep
                 tour={tour}
                 rooms={selection.rooms}
                 searched={party}
                 onChange={(rooms) => setSelection({ ...selection, rooms })}
               />
-            ) : step === 'extras' ? (
+            )}
+            {step === 'extras' && (
               <ExtrasStep
                 tour={tour}
                 extras={extras}
                 seated={seated}
-                onChange={(next) => setSelection({ ...selection, extras: next })}
+                onChange={(nextExtras) => setSelection({ ...selection, extras: nextExtras })}
               />
-            ) : (
+            )}
+            {step === 'guests' && (
+              <GuestsStep
+                key={slotsKey}
+                formId={FORM_ID.guests as string}
+                tour={tour}
+                rooms={selection.rooms}
+                slots={slots}
+                initial={guestDrafts}
+                onDone={(drafts) => {
+                  setGuests({ drafts, savedFor: slotsKey })
+                  goTo('contact')
+                }}
+              />
+            )}
+            {step === 'contact' && (
+              <ContactStep
+                formId={FORM_ID.contact as string}
+                user={user}
+                initial={contactInitial}
+                onDone={(values) => {
+                  setContact(values)
+                  goTo('review')
+                }}
+              />
+            )}
+            {step === 'review' && (
               <p className="text-ink-muted">{t('common:draft.pageInProgress')}</p>
             )}
           </div>
@@ -161,11 +225,16 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
             ) : (
               <span />
             )}
-            {next && (
-              <Button onClick={() => goTo(next)} disabled={!done[step]}>
-                {t('nav.continue')}
-              </Button>
-            )}
+            {next &&
+              (formId ? (
+                <Button type="submit" form={formId}>
+                  {t('nav.continue')}
+                </Button>
+              ) : (
+                <Button onClick={() => goTo(next)} disabled={!done[step]}>
+                  {t('nav.continue')}
+                </Button>
+              ))}
           </div>
         </section>
 

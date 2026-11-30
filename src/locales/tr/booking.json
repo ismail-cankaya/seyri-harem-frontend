@@ -19,6 +19,55 @@
     "toTour": "Tur sayfasına dön"
   },
   "closed": "Bu tur şu an rezervasyona açık değil.",
+  "guests": {
+    "intro": "Bilgileri pasaporttaki gibi yazın. Vize başvurusu bu bilgilerle yapılır.",
+    "guestN": "{{n}}. misafir",
+    "group": {
+      "adult": "Yetişkin",
+      "child": "Çocuk (2–11)",
+      "infant": "Bebek (0–1)"
+    },
+    "room": "{{room}}",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "birthDate": "Doğum tarihi",
+    "gender": "Cinsiyet",
+    "choose": "Seçin",
+    "genderFixed": "Paylaşımlı yatak seçiminize göre",
+    "nationality": "Uyruk",
+    "passportNumber": "Pasaport numarası",
+    "passportExpiry": "Pasaport son geçerlilik tarihi",
+    "passportWarning": "Pasaportunuz {{date}} tarihinden önce bitiyor. Suudi Arabistan dönüşten itibaren 6 ay geçerlilik ister; yenilemeniz gerekebilir.",
+    "errors": {
+      "required": "Bu alan zorunlu.",
+      "name": "En az 2 harf yazın.",
+      "date": "Geçerli bir tarih girin.",
+      "future": "Doğum tarihi bugünden sonra olamaz.",
+      "ageMismatch": "Bu misafir kalkış tarihinde {{group}} grubunda olmalı.",
+      "passport": "Pasaport numarası 6–12 harf veya rakamdır.",
+      "expired": "Pasaport kalkıştan önce bitiyor."
+    }
+  },
+  "contact": {
+    "intro": "Rezervasyonla ilgili sizinle bu bilgilerden iletişim kurarız.",
+    "fullName": "Ad soyad",
+    "phone": "Cep telefonu (WhatsApp)",
+    "email": "E-posta",
+    "emailHint": "Rezervasyon özetini e-postayla göndeririz.",
+    "signedIn": "Rezervasyon {{email}} hesabınıza bağlanacak.",
+    "createAccount": "Bu bilgilerle üye ol, rezervasyonumu hesabımda takip edeyim",
+    "password": "Şifre",
+    "dataProtection": "<notice>KVKK aydınlatma metnini</notice> okudum; misafirlerin kişisel verilerinin rezervasyon ve vize işlemleri için işlenmesini kabul ediyorum.",
+    "distanceSales": "<notice>Mesafeli satış sözleşmesini</notice> okudum ve kabul ediyorum.",
+    "errors": {
+      "required": "Bu alan zorunlu.",
+      "phone": "Geçerli bir cep telefonu girin, örneğin 0532 123 45 67.",
+      "email": "Geçerli bir e-posta adresi girin.",
+      "emailForAccount": "Üye olmak için e-posta gerekli.",
+      "password": "Şifre en az 8 karakter olmalı.",
+      "consent": "Devam etmek için onaylayın."
+    }
+  },
   "extras": {
     "intro": "İsteğe bağlı hizmetler. Eklemek istemiyorsanız bu adımı geçebilirsiniz.",
     "quantityPerPerson": "Kaç kişi için",

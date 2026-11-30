@@ -88,3 +88,47 @@ describe('extras step', () => {
     expect(within(summary).getByText('7.170 $')).toBeInTheDocument()
   })
 })
+
+describe('guest and contact steps', () => {
+  it('validates each traveller, then collects contact details and consents', async () => {
+    const userEvent = (await import('@testing-library/user-event')).default
+    const { router } = renderRoute('/rezervasyon/ocak-umresi-2027')
+    await userEvent.click(
+      await screen.findByRole('button', { name: '4 kişilik oda, Kadın yatağı: Artır' }),
+    )
+    const next = () =>
+      userEvent.click(screen.getByRole('button', { name: t('booking:nav.continue') }))
+    await next() // rooms → extras
+    await next() // extras → guests
+
+    await screen.findByRole('heading', { level: 2, name: t('booking:steps.guests') })
+    // Shared bed: gender is fixed to the bed that was chosen.
+    expect(screen.getByLabelText(/Cinsiyet/)).toHaveDisplayValue('Kadın')
+    await next()
+    expect(await screen.findAllByText(t('booking:guests.errors.name'))).toHaveLength(2)
+
+    await userEvent.type(screen.getByLabelText(/^Ad/), 'Ayşe')
+    await userEvent.type(screen.getByLabelText(/^Soyad/), 'Yılmaz')
+    await userEvent.type(screen.getByLabelText(/Doğum tarihi/), '2020-05-01') // a child
+    await userEvent.type(screen.getByLabelText(/Pasaport numarası/), 'U1234567')
+    await userEvent.type(screen.getByLabelText(/son geçerlilik/), '2027-03-01')
+    expect(screen.getByText(/Pasaportunuz .* tarihinden önce bitiyor/)).toBeInTheDocument()
+    await next()
+    expect(
+      await screen.findByText('Bu misafir kalkış tarihinde Yetişkin grubunda olmalı.'),
+    ).toBeInTheDocument()
+
+    await userEvent.clear(screen.getByLabelText(/Doğum tarihi/))
+    await userEvent.type(screen.getByLabelText(/Doğum tarihi/), '1980-04-12')
+    await next()
+    // (The footer also has an "İletişim" heading, so wait for the form field itself.)
+    expect(await screen.findByLabelText(/Ad soyad/)).toHaveValue('Ayşe Yılmaz')
+
+    await next()
+    expect(await screen.findAllByText(t('booking:contact.errors.consent'))).toHaveLength(2)
+    await userEvent.type(screen.getByLabelText(/Cep telefonu/), '0532 111 22 33')
+    for (const box of screen.getAllByRole('checkbox').slice(1)) await userEvent.click(box)
+    await next()
+    await waitFor(() => expect(router.state.location.search).toContain('step=review'))
+  })
+})
