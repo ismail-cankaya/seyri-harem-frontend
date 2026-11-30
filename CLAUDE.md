@@ -45,7 +45,10 @@ Bağımlılık yönü: `app`, `admin` → `features`, `admin/features` → `enti
 
 ## Rotalar
 
-Rota yolları ve query parametre adları **İngilizce**dir (`/tours`, `/booking/:tourSlug?step=rooms`, `/account`, `/admin/bookings`); görünen metinler Türkçedir. Tur ve yazı slug'ları içerikten gelir. Rota listesi faz promptlarındadır.
+Kural: `../seyri-harem-docs/adr/0006-localized-routes.md`.
+
+- Ziyaretçi yolları **dile göre yerelleştirilir**: TR ön eksiz ve Türkçe (`/umre-turlari/:slug`), diğer diller ön ekli (`/en/tours/:slug`). Admin yolları her zaman İngilizce ve ön eksizdir (`/admin/bookings`). Query parametre adları dilden bağımsız İngilizcedir (`?month=`, `?step=`, `?returnTo=`).
+- Kodda yol metni yazılmaz. Her sayfanın bir rota anahtarı vardır; yol tablosu `shared/config/routes.ts` içindedir. Linkler `href('tourDetail', { slug })` ve `LocalizedLink` ile üretilir. Yeni sayfa = tabloya her etkin dil için bir satır.
 
 ## Veri
 
