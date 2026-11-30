@@ -23,6 +23,7 @@ import { PriceSummary } from '../ui/PriceSummary'
 import { ContactStep } from '../ui/steps/ContactStep'
 import { ExtrasStep } from '../ui/steps/ExtrasStep'
 import { GuestsStep } from '../ui/steps/GuestsStep'
+import { ReviewStep } from '../ui/steps/ReviewStep'
 import { RoomsStep } from '../ui/steps/RoomsStep'
 
 const FORM_ID: Partial<Record<Step, string>> = {
@@ -70,7 +71,7 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
   const [summaryOpen, setSummaryOpen] = useState(false)
 
   // Rooms and extras persist per tour; guest identity and contact live in memory only.
-  const { selection, setSelection } = useSelection(tour.slug, () => ({
+  const { selection, setSelection, clear } = useSelection(tour.slug, () => ({
     rooms: tour.roomMode === 'fixed' ? allocateFixed(tour, party) : [],
     extras: [],
   }))
@@ -213,8 +214,17 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
                 }}
               />
             )}
-            {step === 'review' && (
-              <p className="text-ink-muted">{t('common:draft.pageInProgress')}</p>
+            {step === 'review' && contact && (
+              <ReviewStep
+                tour={tour}
+                rooms={selection.rooms}
+                extras={extras}
+                slots={slots}
+                guests={guestDrafts}
+                contact={contact}
+                onEdit={(target) => goTo(target)}
+                onCreated={clear}
+              />
             )}
           </div>
           <div className="mt-10 flex justify-between gap-4 border-t border-border pt-6">

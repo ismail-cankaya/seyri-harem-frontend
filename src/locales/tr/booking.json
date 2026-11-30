@@ -19,6 +19,59 @@
     "toTour": "Tur sayfasına dön"
   },
   "closed": "Bu tur şu an rezervasyona açık değil.",
+  "review": {
+    "intro": "Bilgileri kontrol edin. Onayladığınızda yerleriniz sizin adınıza ayrılır ve bir referans kodu alırsınız.",
+    "tour": "Tur",
+    "stay": "Konaklama",
+    "extras": "Ek hizmetler",
+    "noExtras": "Ek hizmet yok",
+    "guests": "Misafirler",
+    "contact": "İletişim",
+    "account": "Rezervasyonla birlikte üyelik oluşturulacak.",
+    "edit": "Düzenle",
+    "submit": "Rezervasyonu tamamla",
+    "submitting": "Rezervasyon oluşturuluyor",
+    "errors": {
+      "unavailable": "Bu arada seçtiğiniz yerlerin bir kısmı doldu. Oda seçiminizi güncelleyin.",
+      "toRooms": "Oda seçimine dön",
+      "emailTaken": "Bu e-posta ile kayıtlı bir hesap var. Giriş yapıp devam edebilir ya da üyelik seçeneğini kaldırabilirsiniz.",
+      "generic": "Rezervasyon oluşturulamadı. Lütfen tekrar deneyin ya da WhatsApp'tan bize yazın."
+    }
+  },
+  "confirmation": {
+    "lead": "Yerleriniz sizin adınıza ayrıldı. Ödemeyi planlamak için referans kodunuzla bize yazın.",
+    "reference": "Referans kodunuz",
+    "copy": "Kodu kopyala",
+    "copied": "Kopyalandı",
+    "status": "Durum",
+    "holdUntil": "Yerleriniz {{date}} saatine kadar tutulur.",
+    "nextSteps": "Bundan sonra",
+    "steps": [
+      "Aşağıdaki düğmeyle WhatsApp'tan yazın; mesajınız referans kodunuzla hazır gelir.",
+      "Peşinat ve taksit tarihlerini birlikte netleştirelim; peşinat alındığında rezervasyonunuz kesinleşir.",
+      "Vize için pasaport fotoğrafı ve vesikalık fotoğrafı sizden isteriz."
+    ],
+    "summary": "Rezervasyon özeti",
+    "lookup": "Rezervasyonunuzu daha sonra referans kodu ve telefonunuzla sorgulayabilirsiniz.",
+    "toLookup": "Rezervasyon sorgula",
+    "toAccount": "Hesabımda gör"
+  },
+  "instruction": {
+    "whatsapp": {
+      "title": "WhatsApp ile ödeme",
+      "body": "Ödemeyi şu an WhatsApp üzerinden planlıyoruz. Mesajınız aşağıdaki gibi hazır gelir; göndermeniz yeterli.",
+      "cta": "WhatsApp'tan yaz",
+      "preview": "Hazır mesaj"
+    },
+    "bank_transfer": {
+      "title": "Havale / EFT",
+      "body": "Bu ödeme yöntemi yakında."
+    },
+    "redirect": {
+      "title": "Online ödeme",
+      "body": "Bu ödeme yöntemi yakında."
+    }
+  },
   "guests": {
     "intro": "Bilgileri pasaporttaki gibi yazın. Vize başvurusu bu bilgilerle yapılır.",
     "guestN": "{{n}}. misafir",

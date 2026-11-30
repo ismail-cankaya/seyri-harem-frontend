@@ -132,3 +132,39 @@ describe('guest and contact steps', () => {
     await waitFor(() => expect(router.state.location.search).toContain('step=review'))
   })
 })
+
+describe('review and confirmation', () => {
+  it('books a shared bed end to end and shows the reference with a whatsapp message', async () => {
+    const userEvent = (await import('@testing-library/user-event')).default
+    const { router } = renderRoute('/rezervasyon/ocak-umresi-2027')
+    const next = () =>
+      userEvent.click(screen.getByRole('button', { name: t('booking:nav.continue') }))
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: '4 kişilik oda, Kadın yatağı: Artır' }),
+    )
+    await next()
+    await next()
+    await userEvent.type(await screen.findByLabelText(/^Ad/), 'Ayşe')
+    await userEvent.type(screen.getByLabelText(/^Soyad/), 'Yılmaz')
+    await userEvent.type(screen.getByLabelText(/Doğum tarihi/), '1980-04-12')
+    await userEvent.type(screen.getByLabelText(/Pasaport numarası/), 'U1234567')
+    await userEvent.type(screen.getByLabelText(/son geçerlilik/), '2030-01-01')
+    await next()
+    await userEvent.type(await screen.findByLabelText(/Cep telefonu/), '0532 111 22 33')
+    for (const box of screen.getAllByRole('checkbox').slice(1)) await userEvent.click(box)
+    await next()
+
+    const submit = await screen.findByRole('button', { name: t('booking:review.submit') })
+    expect(screen.getAllByText('Ayşe Yılmaz', { exact: false }).length).toBeGreaterThan(0)
+    await userEvent.click(submit)
+
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/rezervasyon\/onay\/SH-/))
+    const reference = router.state.location.pathname.split('/').pop()!
+    expect(await screen.findByText(reference)).toBeInTheDocument()
+    expect(screen.getByText(t('domain:bookingStatus.pending_payment'))).toBeInTheDocument()
+    const whatsapp = screen.getByRole('link', { name: t('booking:instruction.whatsapp.cta') })
+    expect(decodeURIComponent(whatsapp.getAttribute('href')!)).toContain(reference)
+    expect(decodeURIComponent(whatsapp.getAttribute('href')!)).toContain('Ocak Umresi')
+  })
+})
