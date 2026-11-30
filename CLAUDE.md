@@ -28,9 +28,10 @@ src/features/         ziyaretçi iş alanları: home, tours, packages, booking, 
 src/admin/            admin kabuğu (/admin, ayrı lazy bundle)
   features/<ad>/      dashboard, calendar, bookings, tours, manifest, rooming, payments, customers,
                       content, settings
-src/entities/         iki tarafın paylaştığı alan modelleri ve saf hesaplar: tour, room, extra,
-                      booking, passenger, payment, user (müsaitlik, fiyatlama, durum geçişi)
-src/shared/           iş alanından bağımsız: ui, api, lib, hooks, config
+src/entities/         iki tarafın paylaştığı alan modelleri ve saf hesaplar: tour, booking,
+                      passenger, payment, user, content (müsaitlik, fiyatlama, durum geçişi)
+  api/                API istemcisi (mock/http adaptör) ve ortak TanStack Query hook'ları
+src/shared/           iş alanından bağımsız: ui, lib, hooks, config, routing, i18n, seo
 src/locales/tr/       görünen metinler
 src/styles/           tokens.css (tema token'ları)
 src/mocks/            mock adaptörün fixture'ları
@@ -48,12 +49,12 @@ Bağımlılık yönü: `app`, `admin` → `features`, `admin/features` → `enti
 Kural: `../seyri-harem-docs/adr/0006-localized-routes.md`.
 
 - Ziyaretçi yolları **dile göre yerelleştirilir**: TR ön eksiz ve Türkçe (`/umre-turlari/:slug`), diğer diller ön ekli (`/en/tours/:slug`). Admin yolları her zaman İngilizce ve ön eksizdir (`/admin/bookings`). Query parametre adları dilden bağımsız İngilizcedir (`?month=`, `?step=`, `?returnTo=`).
-- Kodda yol metni yazılmaz. Her sayfanın bir rota anahtarı vardır; yol tablosu `shared/config/routes.ts` içindedir. Linkler `href('tourDetail', { slug })` ve `LocalizedLink` ile üretilir. Yeni sayfa = tabloya her etkin dil için bir satır.
+- Kodda yol metni yazılmaz. Her sayfanın bir rota anahtarı vardır; yol tablosu `shared/routing/routes.ts` içindedir. Linkler `href('tourDetail', { slug })` ve `LocalizedLink` ile üretilir. Yeni sayfa = tabloya her etkin dil için bir satır.
 
 ## Veri
 
-- UI veriyi yalnızca feature'ın `api/` klasöründeki TanStack Query hook'larından alır; `fetch` bileşen içinde çağrılmaz.
-- Hook'lar `shared/api` adaptörünü kullanır: `VITE_API_MODE=mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 3'te eklenir).
+- UI veriyi yalnızca `@/entities/api` içindeki TanStack Query hook'larından alır; `fetch` bileşen içinde çağrılmaz. API istemcisi alan tiplerini kullandığı için `shared` değil `entities` katmanındadır.
+- Adaptör `VITE_API_MODE` ile seçilir ve ilk çağrıda lazy yüklenir: `mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock veri ilk yükleme paketine girmemeli. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 3'te eklenir).
 - Telefon, WhatsApp, adres, e-posta ve sosyal linkler yalnızca `shared/config/site.ts` içinde tanımlanır; `tel:` ve `wa.me` linkleri bu dosyadan üretilir.
 - Tarih ve para birimi `Intl` ile `tr-TR` biçiminde gösterilir. Geçmiş tarihli turlar listelerde gösterilmez.
 - Rezervasyon durumları, referans kodu biçimi ve ödeme talimatı tipleri `../seyri-harem-docs/adr/0003-booking-and-payment.md`; takvim, oda modu (`selectable` / `fixed`), oda envanteri ve müsaitlik kuralları `../seyri-harem-docs/adr/0005-hotel-style-booking-and-rooms.md` dosyasındadır. Müsaitlik ve fiyat yalnızca `entities` içindeki saf fonksiyonlarla hesaplanır; site ve admin aynı fonksiyonu kullanır. Ödeme adımı `instruction.type` değerine göre bir bileşen kayıt tablosundan çizilir; yeni ödeme yöntemi = yeni bileşen + kayıt.
@@ -63,15 +64,23 @@ Kural: `../seyri-harem-docs/adr/0006-localized-routes.md`.
 ## Stil ve metin
 
 - Renk, font, yarıçap ve gölge yalnızca tasarım token'larından gelir (`bg-surface`, `text-ink`, `bg-accent`…). Token tablosu: `../seyri-harem-docs/design/design-tokens.md`. Tema `<html data-theme="haremeyn|europe">` ile seçilir.
-- Görünen her metin `src/locales/tr/*.json` dosyalarındadır ve `useTranslation` ile okunur; bileşende Türkçe metin yazılmaz.
+- Görünen her metin `src/locales/tr/<namespace>.json` dosyalarındadır ve `useTranslation` ile okunur; bileşende Türkçe metin yazılmaz. Yeni namespace `shared/i18n/resources.ts` içine eklenir. Trans etiketlerinde HTML eleman adı (`<link>`) kullanma, `<notice>` gibi bir ad seç.
 - Animasyonlar `prefers-reduced-motion` ayarına uyar.
 
 ## Erişilebilirlik ve SEO
 
 - Sayfa başına tek `h1`, sıralı başlıklar, semantik landmark'lar (`header`, `nav`, `main`, `footer`).
 - Her görselde anlamlı `alt` (dekoratifse `alt=""`); ekranın altındaki görseller `loading="lazy"`, hero görseli `fetchpriority="high"`.
-- Her rota kendi title, description ve canonical etiketini ayarlar.
+- Sayfa başına tam bir `<PageMeta>` (title, description, canonical, hreflang, JSON-LD). Varsayılanı `app/layouts/RouteMeta` rota anahtarından basar; dinamik başlıklı ya da 404 gösterebilen sayfalar `RouteMeta` içindeki `OWN_META` listesine eklenir ve kendi `PageMeta`'sını basar. Kişisel ve işlem sayfaları `noindex`.
 
 ## Test
 
-Vitest + Testing Library. Test dosyası test ettiği dosyanın yanında durur (`TourCard.test.tsx`). Davranışı kullanıcı gözünden test et: rollerle (`getByRole`) sorgula, uygulama detayını değil.
+Vitest + Testing Library. Test dosyası test ettiği dosyanın yanında durur. Davranışı kullanıcı gözünden test et: rollerle (`getByRole`) sorgula, uygulama detayını değil.
+
+- Sayfa testleri `@/test/renderRoute` ile gerçek rota ağacını render eder. Sayfalar lazy yüklenir: `findBy…` ile bekle.
+- Test ortamında "bugün" 30 Kasım 2026'ya sabittir (`src/test/setup.ts`); mock veritabanı ve tarayıcı deposu her testten sonra sıfırlanır.
+- Footer da `h2` başlıklar içerir ("İletişim" gibi); bir adımın yüklendiğini başlıkla değil, o adımın form alanıyla bekle.
+
+## Geliştirme ortamı
+
+- Windows'ta dosyayı `cat > dosya` ile yazmak Vite HMR'ı bozabilir (boş dosya görülür, eski modül önbellekte kalır). Dosyaları tek seferde yaz; sayfa "does not provide an export" hatası verirse dev sunucusunu yeniden başlat.
