@@ -4,5 +4,37 @@
     "private": "{{count}} × {{room}} (özel)",
     "shared": "{{count}} yatak, {{room}} ({{gender}}, paylaşımlı)",
     "fixed": "{{count}} × {{room}}"
+  },
+  "steps": {
+    "label": "Rezervasyon adımları",
+    "rooms": "Oda ve misafirler",
+    "extras": "Ek hizmetler",
+    "guests": "Misafir bilgileri",
+    "contact": "İletişim",
+    "review": "Özet ve onay"
+  },
+  "nav": {
+    "back": "Geri",
+    "continue": "Devam et",
+    "toTour": "Tur sayfasına dön"
+  },
+  "closed": "Bu tur şu an rezervasyona açık değil.",
+  "summary": {
+    "title": "Fiyat özeti",
+    "empty": "Oda seçtiğinizde fiyat burada hesaplanır.",
+    "lines": {
+      "privateRoom": "{{count}} × {{room}}, özel",
+      "sharedBed": "{{count}} yatak, {{room}}, paylaşımlı",
+      "packageAdult": "{{count}} yetişkin, {{room}}",
+      "child": "{{count}} çocuk",
+      "infant": "{{count}} bebek",
+      "extra": "{{name}} × {{count}}"
+    },
+    "total": "Toplam",
+    "deposit": "Peşinat (%{{rate}})",
+    "installments": "Kalan: {{count}} taksit",
+    "installment": "{{index}}. taksit",
+    "noPaymentNow": "Şimdi ödeme alınmaz. Rezervasyon sonunda referans kodunuzla WhatsApp'tan ödemeyi planlarız.",
+    "show": "Özeti gör"
   }
 }
