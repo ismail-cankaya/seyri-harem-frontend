@@ -4,6 +4,7 @@ import { useConfirmationQuery, useSessionQuery } from '@/entities/api'
 import { describeGuests, describeRooms } from '@/entities/booking'
 import { LocalizedLink } from '@/shared/routing'
 import { Badge, buttonClasses, Container, NotFound } from '@/shared/ui'
+import { PageMeta } from '@/shared/seo'
 import { CopyButton } from '../ui/CopyButton'
 import { PaymentInstructionView } from '../ui/instructions/registry'
 import { PriceSummary } from '../ui/PriceSummary'
@@ -36,6 +37,11 @@ export function BookingConfirmationPage() {
 
   return (
     <Container className="py-12 md:py-16">
+      <PageMeta
+        title={t('common:pages.bookingConfirmation')}
+        description={t('confirmation.lead')}
+        noindex
+      />
       <h1 className="text-display-sm md:text-display-md">
         {t('common:pages.bookingConfirmation')}
       </h1>

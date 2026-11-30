@@ -1,8 +1,11 @@
 import '@/shared/i18n'
 import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 import { resetMockDb } from '@/entities/api'
+
+// Lazy route chunks load slower when the whole suite runs in parallel.
+configure({ asyncUtilTimeout: 3000 })
 
 // Freeze "today" so tour dates (upcoming vs past) stay deterministic. Only Date is faked;
 // timers keep running so the mock API's setTimeout responses still resolve.

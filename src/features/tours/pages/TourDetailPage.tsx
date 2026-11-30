@@ -9,6 +9,9 @@ import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
 import { LocalizedLink } from '@/shared/routing'
 import { Container, NotFound, PhotoPlaceholder } from '@/shared/ui'
+import { site } from '@/shared/config/site'
+import { href } from '@/shared/routing'
+import { PageMeta, touristTripJsonLd } from '@/shared/seo'
 import { parseSearch } from '../model/search'
 import { BookingPanel } from '../ui/BookingPanel'
 import { RoomCards } from '../ui/RoomCards'
@@ -48,6 +51,22 @@ export function TourDetailPage() {
 
   return (
     <article className="pb-24 lg:pb-0">
+      <PageMeta
+        title={`${tour.title}, ${formatDateRange(tour.startDate, tour.endDate)}`}
+        description={tour.summary}
+        jsonLd={[
+          touristTripJsonLd({
+            name: tour.title,
+            description: tour.summary,
+            url: `${site.url}${href('tourDetail', { slug: tour.slug })}`,
+            startDate: tour.startDate,
+            endDate: tour.endDate,
+            lowPrice: price,
+            currency: tour.currency,
+            soldOut: tour.availability.status === 'full',
+          }),
+        ]}
+      />
       <Container className="pt-8 md:pt-12">
         <LocalizedLink
           to="tours"

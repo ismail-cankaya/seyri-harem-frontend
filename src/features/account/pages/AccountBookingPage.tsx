@@ -4,6 +4,7 @@ import { ChevronLeft } from 'lucide-react'
 import { useMyBookingQuery } from '@/entities/api'
 import { BookingDetail } from '@/features/booking'
 import { LocalizedLink } from '@/shared/routing'
+import { PageMeta } from '@/shared/seo'
 import { Container, NotFound } from '@/shared/ui'
 
 export function AccountBookingPage() {
@@ -15,6 +16,11 @@ export function AccountBookingPage() {
 
   return (
     <Container className="py-12 md:py-16">
+      <PageMeta
+        title={`${t('common:pages.accountBooking')} ${reference}`}
+        description={t('common:pages.account')}
+        noindex
+      />
       <LocalizedLink
         to="account"
         className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink"

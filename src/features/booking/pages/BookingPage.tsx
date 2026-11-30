@@ -14,6 +14,7 @@ import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
 import { formatTrMobile } from '@/shared/lib/phone'
 import { LocalizedLink } from '@/shared/routing'
+import { PageMeta } from '@/shared/seo'
 import { Button, Container, NotFound, Sheet, Stepper } from '@/shared/ui'
 import type { ContactInput, ContactValues } from '../model/contact'
 import { parseStep, STEPS, useSelection, type Step } from '../model/draft'
@@ -32,7 +33,7 @@ const FORM_ID: Partial<Record<Step, string>> = {
 }
 
 export function BookingPage() {
-  const { t } = useTranslation('booking')
+  const { t } = useTranslation(['booking', 'common'])
   const { tourSlug = '' } = useParams()
   const { data: tour, error, isPending } = useTourQuery(tourSlug)
 
@@ -59,7 +60,16 @@ export function BookingPage() {
       </Container>
     )
   }
-  return <BookingFlow tour={tour} />
+  return (
+    <>
+      <PageMeta
+        title={`${t('common:pages.booking')}: ${tour.title}`}
+        description={tour.summary}
+        noindex
+      />
+      <BookingFlow tour={tour} />
+    </>
+  )
 }
 
 function BookingFlow({ tour }: { tour: TourWithAvailability }) {

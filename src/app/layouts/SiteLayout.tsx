@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration } from 'react-router'
 import { AnnouncementBar } from './AnnouncementBar'
 import { FloatingWhatsApp } from './FloatingWhatsApp'
+import { RouteMeta } from './RouteMeta'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 
@@ -15,6 +16,7 @@ export function SiteLayout() {
       >
         {t('skipToContent')}
       </a>
+      <RouteMeta />
       <AnnouncementBar />
       <SiteHeader />
       <main id="content" className="flex-1">

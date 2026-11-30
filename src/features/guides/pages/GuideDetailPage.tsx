@@ -4,6 +4,7 @@ import { ChevronLeft } from 'lucide-react'
 import { useGuideQuery, useGuidesQuery } from '@/entities/api'
 import { LocalizedLink } from '@/shared/routing'
 import { buttonClasses, Container, NotFound } from '@/shared/ui'
+import { PageMeta } from '@/shared/seo'
 
 export function GuideDetailPage() {
   const { t } = useTranslation('guides')
@@ -26,6 +27,7 @@ export function GuideDetailPage() {
 
   return (
     <article>
+      <PageMeta title={guide.title} description={guide.summary} />
       <Container className="py-12 md:py-16">
         <LocalizedLink
           to="guides"

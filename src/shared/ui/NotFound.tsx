@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { LocalizedLink } from '@/shared/routing'
+import { PageMeta } from '@/shared/seo'
 import { buttonClasses } from './buttonClasses'
 import { Container } from './Container'
 
@@ -8,6 +9,7 @@ export function NotFound() {
   const { t } = useTranslation()
   return (
     <Container className="py-24 md:py-36">
+      <PageMeta title={t('notFound.title')} description={t('notFound.body')} noindex />
       <p className="text-sm text-ink-muted tabular">404</p>
       <h1 className="mt-3 text-display-sm md:text-display-md">{t('notFound.title')}</h1>
       <p className="mt-4 max-w-prose text-lg text-ink-muted">{t('notFound.body')}</p>

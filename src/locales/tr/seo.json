@@ -1,0 +1,18 @@
+{
+  "siteName": "Seyr-i Harem Turizm",
+  "homeTitle": "Seyr-i Harem Turizm | İstanbul'dan rehberli umre turları",
+  "titleTemplate": "{{title}} | Seyr-i Harem Turizm",
+  "descriptions": {
+    "home": "İstanbul'dan Medine ve Mekke'ye rehberli umre turları. Tur takvimi, oda seçenekleri, %50 peşinat ve vade farksız taksit.",
+    "tours": "Yaklaşan umre turlarını takvimde görün: tarihler, Mekke ve Medine'de kalınacak geceler, oda tipine göre fiyatlar ve kalan yer.",
+    "packages": "Ekonomik, Konforlu ve Premium umre paketlerinin otel, Harem'e mesafe ve oda seçeneklerine göre karşılaştırması.",
+    "guides": "Hac, umre ve ihram hakkında sade ve anlaşılır rehber yazıları: tavaf, sa'y, ihramın şartları ve yasakları.",
+    "faq": "Umre turları hakkında sık sorulan sorular: fiyata dahil olanlar, ödeme planı, pasaport ve vize, paylaşımlı oda.",
+    "about": "Seyr-i Harem Turizm: İstanbul Pendik'ten Medine ve Mekke'ye rehberli umre organizasyonu.",
+    "contact": "Seyr-i Harem Turizm iletişim bilgileri: telefon, WhatsApp, e-posta ve Pendik ofis adresi.",
+    "privacy": "Seyr-i Harem Turizm gizlilik politikası.",
+    "dataProtection": "Seyr-i Harem Turizm KVKK aydınlatma metni.",
+    "distanceSales": "Seyr-i Harem Turizm mesafeli satış sözleşmesi.",
+    "default": "Seyr-i Harem Turizm ile rehberli umre yolculuğu."
+  }
+}

@@ -3,15 +3,21 @@ import { useFaqsQuery } from '@/entities/api'
 import type { FaqCategory } from '@/entities/content'
 import { whatsappHref } from '@/shared/config/site'
 import { Accordion, buttonClasses, Container } from '@/shared/ui'
+import { faqPageJsonLd, PageMeta } from '@/shared/seo'
 
 const ORDER: FaqCategory[] = ['general', 'payment', 'travel', 'documents', 'campaign']
 
 export function FaqPage() {
-  const { t } = useTranslation(['pages', 'common'])
+  const { t } = useTranslation(['pages', 'common', 'seo'])
   const { data: faqs = [], isPending } = useFaqsQuery()
 
   return (
     <Container className="py-12 md:py-16">
+      <PageMeta
+        title={t('common:pages.faq')}
+        description={t('seo:descriptions.faq')}
+        jsonLd={faqs.length > 0 ? [faqPageJsonLd(faqs)] : undefined}
+      />
       <h1 className="text-display-sm md:text-display-md">{t('common:pages.faq')}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">{t('faq.lead')}</p>
 
