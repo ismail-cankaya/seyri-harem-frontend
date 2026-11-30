@@ -63,7 +63,7 @@ Kural: `../seyri-harem-docs/adr/0006-localized-routes.md`.
 
 ## Stil ve metin
 
-- Renk, font, yarıçap ve gölge yalnızca tasarım token'larından gelir (`bg-surface`, `text-ink`, `bg-accent`…). Token tablosu: `../seyri-harem-docs/design/design-tokens.md`. Tema `<html data-theme="haremeyn|europe">` ile seçilir.
+- Renk, font, yarıçap ve gölge yalnızca tasarım token'larından gelir (`bg-surface`, `text-ink`, `bg-accent`…). Token tablosu: `../seyri-harem-docs/design/design-tokens.md`. Tek tema vardır (Faz 2): Haremeyn renkleri, Geist ve büyük harf kalın başlıklar.
 - Görünen her metin `src/locales/tr/<namespace>.json` dosyalarındadır ve `useTranslation` ile okunur; bileşende Türkçe metin yazılmaz. Yeni namespace `shared/i18n/resources.ts` içine eklenir. Trans etiketlerinde HTML eleman adı (`<link>`) kullanma, `<notice>` gibi bir ad seç.
 - Animasyonlar `prefers-reduced-motion` ayarına uyar.
 
