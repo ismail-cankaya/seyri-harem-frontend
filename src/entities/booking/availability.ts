@@ -89,6 +89,44 @@ export function getAvailability(
   const active = bookings.filter(isActiveBooking)
   const allocations = active.flatMap((booking) => booking.rooms)
   const seatsUsed = active.reduce((sum, booking) => sum + seatedGuests(booking.rooms), 0)
+  return summarize(tour, allocations, seatsUsed)
+}
+
+/**
+ * Availability after adding `rooms` to what is already sold, computed from the aggregated
+ * numbers alone. The browser uses this to validate a selection live (it never sees other
+ * guests' bookings); the server re-checks with the real bookings.
+ */
+export function projectAvailability(
+  tour: Pick<Tour, 'seatCapacity' | 'rooms' | 'roomMode'>,
+  current: TourAvailability,
+  rooms: RoomAllocation[],
+): TourAvailability {
+  const sold: RoomAllocation[] = current.rooms.flatMap((room) => [
+    ...Array.from({ length: room.privateRoomsUsed }, (): RoomAllocation => ({
+      kind: 'private',
+      roomId: room.roomId,
+      adults: 1,
+      children: 0,
+      infants: 0,
+    })),
+    ...(['male', 'female'] as const)
+      .filter((gender) => room.sharedBeds[gender] > 0)
+      .map((gender): RoomAllocation => ({
+        kind: 'shared',
+        roomId: room.roomId,
+        gender,
+        adults: room.sharedBeds[gender],
+      })),
+  ])
+  return summarize(tour, [...sold, ...rooms], current.seatsUsed + seatedGuests(rooms))
+}
+
+function summarize(
+  tour: Pick<Tour, 'seatCapacity' | 'rooms' | 'roomMode'>,
+  allocations: RoomAllocation[],
+  seatsUsed: number,
+): TourAvailability {
   const seatsFree = tour.seatCapacity - seatsUsed
 
   const rooms = tour.rooms.map((room) =>

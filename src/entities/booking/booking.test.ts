@@ -1,7 +1,7 @@
 import { ageGroupOn, isPassportValidForTrip } from '@/entities/passenger'
 import { startingPrice } from '@/entities/tour'
-import { allocateFixed, validateAllocations } from './allocation'
-import { getAvailability } from './availability'
+import { allocateFixed, validateAgainstAvailability, validateAllocations } from './allocation'
+import { getAvailability, projectAvailability } from './availability'
 import { priceBooking } from './pricing'
 import { generateReference, isValidReference, REFERENCE_ALPHABET } from './reference'
 import { canTransition, statusForPaidAmount } from './status'
@@ -253,5 +253,37 @@ describe('passengers', () => {
   it('requires a passport valid six months after return', () => {
     expect(isPassportValidForTrip('2027-07-24', '2027-01-24')).toBe(true)
     expect(isPassportValidForTrip('2027-07-23', '2027-01-24')).toBe(false)
+  })
+})
+
+describe('projectAvailability (browser-side validation)', () => {
+  const tour = makeTour()
+  const existing = [
+    booked([{ kind: 'private', roomId: 'quad', adults: 3, children: 0, infants: 0 }]),
+    booked([{ kind: 'shared', roomId: 'quad', gender: 'male', adults: 2 }]),
+  ]
+  const current = getAvailability(tour, existing)
+
+  it('matches the server-side calculation for the same selection', () => {
+    const selection = [
+      { kind: 'shared' as const, roomId: 'quad', gender: 'male' as const, adults: 2 },
+    ]
+    const projected = projectAvailability(tour, current, selection)
+    const actual = getAvailability(tour, [...existing, booked(selection)])
+    expect(projected.rooms).toEqual(actual.rooms)
+    expect(projected.seatsUsed).toBe(actual.seatsUsed)
+  })
+
+  it('flags a selection that no longer fits', () => {
+    expect(
+      validateAgainstAvailability(tour, current, [
+        { kind: 'private', roomId: 'quad', adults: 2, children: 0, infants: 0 },
+      ]),
+    ).toEqual([{ code: 'unavailable' }])
+    expect(
+      validateAgainstAvailability(tour, current, [
+        { kind: 'shared', roomId: 'quad', gender: 'male', adults: 2 },
+      ]),
+    ).toEqual([])
   })
 })

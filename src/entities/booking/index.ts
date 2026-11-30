@@ -1,5 +1,7 @@
 export {
   allocateFixed,
+  allocationRuleErrors,
+  validateAgainstAvailability,
   validateAllocations,
   type AllocationError,
   type AllocationErrorCode,
@@ -8,6 +10,7 @@ export {
   fitsParty,
   getAvailability,
   LIMITED_THRESHOLD,
+  projectAvailability,
   type AvailabilityStatus,
   type RoomAvailability,
   type TourAvailability,

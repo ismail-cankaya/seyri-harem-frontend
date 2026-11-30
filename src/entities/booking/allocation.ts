@@ -1,5 +1,5 @@
 import { findRoom, type Tour } from '@/entities/tour'
-import { getAvailability } from './availability'
+import { getAvailability, projectAvailability, type TourAvailability } from './availability'
 import { countGuests, type Booking, type GuestCount, type RoomAllocation } from './model'
 
 export type AllocationErrorCode =
@@ -54,12 +54,41 @@ export function allocateFixed(tour: Pick<Tour, 'rooms'>, party: GuestCount): Roo
 }
 
 /**
- * Validates a guest's room selection against the tour rules and current bookings.
- * Returns every problem so the UI can point at the right room.
+ * Validates a selection against the tour rules and the bookings already made (server side and
+ * mock API). Returns every problem so the UI can point at the right room.
  */
 export function validateAllocations(
   tour: Pick<Tour, 'rooms' | 'roomMode' | 'seatCapacity'>,
   bookings: Array<Pick<Booking, 'status' | 'rooms'>>,
+  rooms: RoomAllocation[],
+): AllocationError[] {
+  const errors = allocationRuleErrors(tour, rooms)
+  if (errors.length === 0) {
+    const after = getAvailability(tour, [...bookings, { status: 'pending_payment', rooms }])
+    if (after.overbooked) errors.push({ code: 'unavailable' })
+  }
+  return errors
+}
+
+/**
+ * The same validation in the browser, which only knows the tour's aggregated availability
+ * (not other guests' bookings).
+ */
+export function validateAgainstAvailability(
+  tour: Pick<Tour, 'rooms' | 'roomMode' | 'seatCapacity'>,
+  availability: TourAvailability,
+  rooms: RoomAllocation[],
+): AllocationError[] {
+  const errors = allocationRuleErrors(tour, rooms)
+  if (errors.length === 0 && projectAvailability(tour, availability, rooms).overbooked) {
+    errors.push({ code: 'unavailable' })
+  }
+  return errors
+}
+
+/** Structural rules that do not depend on other bookings. */
+export function allocationRuleErrors(
+  tour: Pick<Tour, 'rooms' | 'roomMode'>,
   rooms: RoomAllocation[],
 ): AllocationError[] {
   const errors: AllocationError[] = []
@@ -88,10 +117,5 @@ export function validateAllocations(
     if (seated > room.capacity) errors.push({ code: 'roomCapacity', index })
     if (allocation.infants > allocation.adults) errors.push({ code: 'infantWithoutAdult', index })
   })
-
-  if (errors.length === 0) {
-    const after = getAvailability(tour, [...bookings, { status: 'pending_payment', rooms }])
-    if (after.overbooked) errors.push({ code: 'unavailable' })
-  }
   return errors
 }
