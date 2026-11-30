@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { useLocalizedHref } from '@/shared/routing'
 import { AnnouncementBar } from './AnnouncementBar'
 import { FloatingWhatsApp } from './FloatingWhatsApp'
 import { RouteMeta } from './RouteMeta'
@@ -8,6 +9,10 @@ import { SiteHeader } from './SiteHeader'
 
 export function SiteLayout() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const localizedHref = useLocalizedHref()
+  // The home page opens with a full-screen photo; the header floats over it (Europe site).
+  const overlay = pathname === localizedHref('home')
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -17,8 +22,10 @@ export function SiteLayout() {
         {t('skipToContent')}
       </a>
       <RouteMeta />
-      <AnnouncementBar />
-      <SiteHeader />
+      <div className={overlay ? 'fixed inset-x-0 top-0 z-40' : 'sticky top-0 z-40'}>
+        <AnnouncementBar />
+        <SiteHeader overlay={overlay} />
+      </div>
       <main id="content" className="flex-1">
         <Outlet />
       </main>

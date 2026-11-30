@@ -1,4 +1,42 @@
 {
+  "slideshow": {
+    "label": "Tanıtım",
+    "tagline": "Güven · Organizasyon · Maneviyat",
+    "primary": "Umre turlarını inceleyin",
+    "whatsapp": "WhatsApp’tan sorun",
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf",
+    "pause": "Slaytı durdur",
+    "play": "Slaytı oynat",
+    "goTo": "{{index}}. fotoğrafa geç: {{title}}",
+    "counter": "{{current}} / {{total}}",
+    "slides": [
+      {
+        "photo": "heroKaaba",
+        "place": "Mekke-i Mükerreme",
+        "title": "Beytullah’a ilk bakışınız",
+        "body": "Kâbe’yi ilk gördüğünüz an ömür boyu taşıyacağınız bir hatıradır. O ana sizi rehber hocalarımızla birlikte hazırlıyoruz."
+      },
+      {
+        "photo": "heroNabawiCourtyard",
+        "place": "Medine-i Münevvere",
+        "title": "Efendimiz’in şehrinde",
+        "body": "Mescid-i Nebevi’ye yürüme mesafesindeki otellerde konaklama, Ravza ziyareti dahil günlük program."
+      },
+      {
+        "photo": "heroHaramAerial",
+        "place": "Mescid-i Haram",
+        "title": "Her adım önceden belli",
+        "body": "Uçuş, vize, transfer ve konaklama tek elden. Ne zaman nerede olacağınızı yola çıkmadan bilirsiniz."
+      },
+      {
+        "photo": "heroGreenDome",
+        "place": "Yeşil Kubbe",
+        "title": "Haremeyn’e huzurla",
+        "body": "İstanbul’dan Medine ve Mekke’ye; kafilenin başında rehber hocalarımız, yanınızda Seyr-i Harem."
+      }
+    ]
+  },
   "hero": {
     "title": "Birlikte Vuslata Yolculuk",
     "lead": "Hac ve umre yalnızca bir yolculuk değil; kalbin, ruhun ve niyetin Allah'a yöneldiği bir arınmadır. İstanbul'dan Medine ve Mekke'ye, rehber hocalarımızla birlikte.",

@@ -1,12 +1,46 @@
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { i18n } from '@/shared/i18n'
 import { renderRoute } from '@/test/renderRoute'
 
-describe('home hero', () => {
-  it('has a single h1 and lists the next bookable departures, soonest first', async () => {
+describe('home slideshow', () => {
+  it('opens with a full-screen photo slideshow whose title is the page h1', async () => {
     renderRoute('/')
-    expect(await screen.findAllByRole('heading', { level: 1 })).toHaveLength(1)
+    const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
+    expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Beytullah’a ilk bakışınız',
+    )
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(within(show).getAllByRole('img')[0]).toHaveAttribute('fetchpriority', 'high')
+  })
+
+  it('moves with the buttons, the keyboard and the autoplay timer', async () => {
+    renderRoute('/')
+    const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
+    const title = () => within(show).getByRole('heading', { level: 1 })
+
+    await userEvent.click(within(show).getByRole('button', { name: i18n.t('home:slideshow.next') }))
+    expect(title()).toHaveTextContent('Efendimiz’in şehrinde')
+
+    fireEvent.keyDown(show, { key: 'ArrowLeft' })
+    expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
+
+    // The active progress bar's animation drives autoplay. jsdom has no AnimationEvent, so
+    // React listens for the prefixed name there.
+    const bar = within(show).getByTestId('slide-progress')
+    fireEvent(bar, new Event('webkitAnimationEnd', { bubbles: true }))
+    expect(title()).toHaveTextContent('Efendimiz’in şehrinde')
+
+    await userEvent.click(within(show).getByRole('button', { name: /4\. fotoğrafa geç/ }))
+    expect(title()).toHaveTextContent('Haremeyn’e huzurla')
+    await userEvent.click(within(show).getByRole('button', { name: i18n.t('home:slideshow.next') }))
+    expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
+  })
+})
+
+describe('home hero', () => {
+  it('lists the next bookable departures, soonest first', async () => {
+    renderRoute('/')
     const board = (await screen.findByRole('heading', { name: i18n.t('home:board.title') }))
       .parentElement!.parentElement!
     await within(board).findByText('Aralık Umresi')

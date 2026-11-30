@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Menu, Phone } from 'lucide-react'
 import { useSessionQuery } from '@/entities/api'
+import { useScrolled } from '@/shared/hooks/useScrolled'
 import { site, telHref } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
 import { LocalizedLink, LocalizedNavLink, type RouteKey } from '@/shared/routing'
@@ -19,8 +20,11 @@ const NAV_ITEMS: Array<{
   { to: 'contact', label: 'contact' },
 ]
 
-export function SiteHeader() {
+/** `overlay`: transparent over the home hero until the page scrolls, then solid. */
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const { t } = useTranslation()
+  const scrolled = useScrolled()
+  const clear = overlay && !scrolled
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   const { data: user } = useSessionQuery()
@@ -28,9 +32,16 @@ export function SiteHeader() {
   const accountLabel = user ? t('nav.account') : t('nav.login')
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
+    <header
+      className={cn(
+        'border-b transition-colors duration-300',
+        clear
+          ? 'border-on-primary/15 bg-transparent text-on-primary'
+          : 'border-border bg-bg/95 text-ink backdrop-blur-sm',
+      )}
+    >
       <Container className="flex h-18 items-center gap-6">
-        <Wordmark />
+        <Wordmark inverse={clear} />
 
         <nav aria-label={t('nav.label')} className="ml-6 hidden lg:block">
           <ul className="flex gap-7 text-[0.9375rem]">
@@ -40,10 +51,16 @@ export function SiteHeader() {
                   to={item.to}
                   className={({ isActive }) =>
                     cn(
-                      'py-2 transition-colors hover:text-ink',
-                      isActive
-                        ? 'text-ink underline decoration-accent decoration-2 underline-offset-8'
-                        : 'text-ink-muted',
+                      'py-2 transition-colors',
+                      clear ? 'hover:text-on-primary' : 'hover:text-ink',
+                      isActive && 'underline decoration-accent decoration-2 underline-offset-8',
+                      clear
+                        ? isActive
+                          ? 'text-on-primary'
+                          : 'text-on-primary/80'
+                        : isActive
+                          ? 'text-ink'
+                          : 'text-ink-muted',
                     )
                   }
                 >
@@ -57,25 +74,37 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 md:gap-4">
           <a
             href={telHref()}
-            className="hidden items-center gap-2 text-sm text-ink-muted tabular hover:text-ink xl:flex"
+            className={cn(
+              'hidden items-center gap-2 text-sm tabular xl:flex',
+              clear ? 'text-on-primary/80 hover:text-on-primary' : 'text-ink-muted hover:text-ink',
+            )}
           >
             <Phone aria-hidden className="size-4 text-accent" />
             {site.phone.display}
           </a>
           <LocalizedLink
             to="bookingLookup"
-            className="hidden text-sm text-ink-muted hover:text-ink md:block"
+            className={cn(
+              'hidden text-sm md:block',
+              clear ? 'text-on-primary/80 hover:text-on-primary' : 'text-ink-muted hover:text-ink',
+            )}
           >
             {t('nav.lookup')}
           </LocalizedLink>
           <LocalizedLink
             to={accountTo}
-            className="hidden text-sm text-ink-muted hover:text-ink md:block"
+            className={cn(
+              'hidden text-sm md:block',
+              clear ? 'text-on-primary/80 hover:text-on-primary' : 'text-ink-muted hover:text-ink',
+            )}
           >
             {accountLabel}
           </LocalizedLink>
           <span className="hidden sm:block">
-            <LocalizedLink to="tours" className={buttonClasses('primary', 'sm')}>
+            <LocalizedLink
+              to="tours"
+              className={buttonClasses(clear ? 'inverse' : 'primary', 'sm')}
+            >
               {t('nav.bookCta')}
             </LocalizedLink>
           </span>
@@ -84,7 +113,10 @@ export function SiteHeader() {
             onClick={() => setMenuOpen(true)}
             aria-label={t('nav.openMenu')}
             aria-expanded={menuOpen}
-            className="grid size-11 place-items-center rounded-full hover:bg-ink/5 lg:hidden"
+            className={cn(
+              'grid size-11 place-items-center rounded-full lg:hidden',
+              clear ? 'hover:bg-on-primary/10' : 'hover:bg-ink/5',
+            )}
           >
             <Menu aria-hidden className="size-6" />
           </button>

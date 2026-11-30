@@ -33,15 +33,15 @@ export const photos = {
       source: `${COMMONS}The_Kaaba_during_Hajj_-_edited.jpg`,
     },
   },
-  heroNabawiDusk: {
-    src: '/images/hero-nabawi-dusk.webp',
-    portrait: '/images/hero-nabawi-dusk-portrait.webp',
-    width: 2400,
-    height: 1600,
+  heroNabawiCourtyard: {
+    src: '/images/hero-nabawi-courtyard.webp',
+    portrait: '/images/hero-nabawi-courtyard-portrait.webp',
+    width: 2000,
+    height: 1500,
     credit: {
-      author: 'Ayman Zaid',
-      license: 'CC BY-SA 4.0',
-      source: `${COMMONS}Al_Masjid_an_Nabawi_3.jpg`,
+      author: 'Indonesiagood',
+      license: 'CC BY 4.0',
+      source: `${COMMONS}Masjid_Nabawi_(Umroh_Ramadhan_2023)-1.jpg`,
     },
   },
   heroHaramAerial: {
@@ -113,7 +113,7 @@ export const photos = {
     credit: {
       author: 'Indonesiagood',
       license: 'CC BY 4.0',
-      source: `${COMMONS}Masjid_Nabawi_(Umroh_Ramadhan_2023)-1.jpg`,
+      source: `${COMMONS}Masjid_Nabawi_(Umroh_Ramadhan_2023)-4.jpg`,
     },
   },
   packageEconomy: {

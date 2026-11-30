@@ -24,9 +24,9 @@ export function Hero() {
 
       <Container className="grid gap-10 pt-14 pb-10 md:pt-20 lg:grid-cols-12 lg:gap-12 lg:pt-24">
         <div className="flex flex-col justify-center lg:col-span-7">
-          <h1 id="hero-title" className="max-w-[14ch] text-display-md md:text-display-lg">
+          <h2 id="hero-title" className="max-w-[14ch] text-display-md md:text-display-lg">
             {t('hero.title')}
-          </h1>
+          </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-on-primary-muted">
             {t('hero.lead')}
           </p>

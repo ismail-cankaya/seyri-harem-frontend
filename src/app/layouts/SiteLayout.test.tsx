@@ -42,7 +42,7 @@ describe('SiteLayout', () => {
     renderHome()
     const footer = await screen.findByRole('contentinfo')
     await userEvent.click(within(footer).getByText(i18n.t('footer.credits')))
-    const credit = within(footer).getByRole('link', { name: /Ayman Zaid, CC BY-SA 4.0/ })
+    const [credit] = within(footer).getAllByRole('link', { name: /TheHadiRahim, CC0/ })
     expect(credit).toHaveAttribute('href', expect.stringContaining('commons.wikimedia.org'))
   })
 
