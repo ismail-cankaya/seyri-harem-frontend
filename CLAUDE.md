@@ -13,7 +13,7 @@ Kararlar, tasarım ve faz promptları `../seyri-harem-docs` reposundadır. Bir f
 Her commit'ten önce yeşil olmalı:
 
 ```
-npm run lint && npm run typecheck && npm test && npm run format:check
+npm run check
 ```
 
 Bir UI değişikliği ayrıca `npm run dev` ile 375 px ve 1440 px genişlikte tarayıcıda kontrol edilir. Definition of Done ve git kuralları: `../seyri-harem-docs/workflow.md`.
