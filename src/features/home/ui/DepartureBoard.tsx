@@ -24,7 +24,7 @@ export function DepartureBoard({
   return (
     <div className="rounded-xl bg-bg p-5 text-ink shadow-card md:p-7">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-2xl">{t('board.title')}</h2>
+        <h3 className="text-2xl">{t('board.title')}</h3>
         <LocalizedLink
           to="tours"
           className="text-sm text-accent-ink underline-offset-4 hover:underline"

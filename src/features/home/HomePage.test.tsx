@@ -38,7 +38,14 @@ describe('home slideshow', () => {
   })
 })
 
-describe('home hero', () => {
+describe('home vuslat intro', () => {
+  it('follows the slideshow and the journey steps', async () => {
+    renderRoute('/')
+    const vuslat = await screen.findByRole('region', { name: i18n.t('home:vuslat.title') })
+    const journey = screen.getByRole('region', { name: i18n.t('home:journey.title') })
+    expect(journey.compareDocumentPosition(vuslat) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('lists the next bookable departures, soonest first', async () => {
     renderRoute('/')
     const board = (await screen.findByRole('heading', { name: i18n.t('home:board.title') }))
