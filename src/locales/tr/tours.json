@@ -1,0 +1,23 @@
+{
+  "search": {
+    "label": "Tur arama",
+    "month": "Ay",
+    "anyMonth": "Tüm aylar",
+    "package": "Paket",
+    "anyPackage": "Tüm paketler",
+    "guests": "Misafirler",
+    "guestsTitle": "Kaç kişi gidiyorsunuz?",
+    "adults": "Yetişkin",
+    "adultsHint": "12 yaş ve üzeri",
+    "children": "Çocuk",
+    "childrenHint": "2–11 yaş",
+    "infants": "Bebek",
+    "infantsHint": "0–1 yaş, koltuk almaz",
+    "done": "Tamam",
+    "submit": "Turları göster"
+  },
+  "card": {
+    "details": "Turu incele",
+    "book": "Oda seç"
+  }
+}

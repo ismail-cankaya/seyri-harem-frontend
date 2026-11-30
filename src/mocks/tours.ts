@@ -199,7 +199,7 @@ export const tours: Tour[] = [
     seatCapacity: 45,
     roomMode: 'selectable',
     rooms: [
-      room('quad', 'quad', 4, 10, { shared: 1250, private: 4800, child: 950 }, STANDARD_FEATURES),
+      room('quad', 'quad', 4, 10, { shared: 1250, private: 5200, child: 950 }, STANDARD_FEATURES),
     ],
     hotels: [SAMPLE_HOTELS.economyMadinah, SAMPLE_HOTELS.economyMakkah],
     highlights: [],
@@ -219,13 +219,13 @@ export const tours: Tour[] = [
     seatCapacity: 45,
     roomMode: 'selectable',
     rooms: [
-      room('quad', 'quad', 4, 9, { shared: 1300, private: 5000, child: 1000 }, STANDARD_FEATURES),
+      room('quad', 'quad', 4, 9, { shared: 1300, private: 5400, child: 1000 }, STANDARD_FEATURES),
       room(
         'triple',
         'triple',
         3,
         3,
-        { shared: 1450, private: 4200, child: 1100 },
+        { shared: 1450, private: 4500, child: 1100 },
         STANDARD_FEATURES,
       ),
       room('double', 'double', 2, 2, { private: 3200, child: 1200 }, [
@@ -251,7 +251,7 @@ export const tours: Tour[] = [
     seatCapacity: 30,
     roomMode: 'selectable',
     rooms: [
-      room('quad', 'quad', 4, 6, { shared: 1500, private: 5800, child: 1150 }, STANDARD_FEATURES),
+      room('quad', 'quad', 4, 6, { shared: 1500, private: 6200, child: 1150 }, STANDARD_FEATURES),
       room('double', 'double', 2, 3, { private: 3900, child: 1300 }, STANDARD_FEATURES),
     ],
     hotels: [SAMPLE_HOTELS.comfortMadinah, SAMPLE_HOTELS.comfortMakkah],
@@ -272,13 +272,13 @@ export const tours: Tour[] = [
     seatCapacity: 45,
     roomMode: 'selectable',
     rooms: [
-      room('quad', 'quad', 4, 8, { shared: 1400, private: 5400, child: 1050 }, STANDARD_FEATURES),
+      room('quad', 'quad', 4, 8, { shared: 1400, private: 5800, child: 1050 }, STANDARD_FEATURES),
       room(
         'triple',
         'triple',
         3,
         4,
-        { shared: 1550, private: 4500, child: 1150 },
+        { shared: 1550, private: 4800, child: 1150 },
         STANDARD_FEATURES,
       ),
       room('double', 'double', 2, 4, { private: 3600, child: 1300 }, [
@@ -304,13 +304,13 @@ export const tours: Tour[] = [
     seatCapacity: 45,
     roomMode: 'selectable',
     rooms: [
-      room('quad', 'quad', 4, 8, { shared: 1350, private: 5200, child: 1000 }, STANDARD_FEATURES),
+      room('quad', 'quad', 4, 8, { shared: 1350, private: 5600, child: 1000 }, STANDARD_FEATURES),
       room(
         'triple',
         'triple',
         3,
         4,
-        { shared: 1500, private: 4400, child: 1100 },
+        { shared: 1500, private: 4650, child: 1100 },
         STANDARD_FEATURES,
       ),
       room('double', 'double', 2, 4, { private: 3500, child: 1250 }, STANDARD_FEATURES),
@@ -333,13 +333,13 @@ export const tours: Tour[] = [
     seatCapacity: 45,
     roomMode: 'selectable',
     rooms: [
-      room('quad', 'quad', 4, 10, { shared: 1650, private: 6400, child: 1250 }, STANDARD_FEATURES),
+      room('quad', 'quad', 4, 10, { shared: 1650, private: 6800, child: 1250 }, STANDARD_FEATURES),
       room(
         'triple',
         'triple',
         3,
         3,
-        { shared: 1800, private: 5300, child: 1350 },
+        { shared: 1800, private: 5550, child: 1350 },
         STANDARD_FEATURES,
       ),
     ],

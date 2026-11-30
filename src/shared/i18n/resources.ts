@@ -1,13 +1,15 @@
 import booking from '@/locales/tr/booking.json'
 import common from '@/locales/tr/common.json'
 import domain from '@/locales/tr/domain.json'
+import home from '@/locales/tr/home.json'
+import tours from '@/locales/tr/tours.json'
 
 /**
  * Translation resources per locale and namespace. Each feature owns a namespace file in
  * src/locales/<locale>/<namespace>.json; register it here.
  */
 export const resources = {
-  tr: { common, domain, booking },
+  tr: { common, domain, booking, home, tours },
 } as const
 
 export type Namespace = keyof (typeof resources)['tr']

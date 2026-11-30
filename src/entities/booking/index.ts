@@ -32,3 +32,4 @@ export {
   referenceSchema,
 } from './reference'
 export { canTransition, nextStatuses, statusForPaidAmount } from './status'
+export { AvailabilityBadge } from './ui/AvailabilityBadge'

@@ -1,0 +1,16 @@
+{
+  "hero": {
+    "title": "Birlikte Vuslata Yolculuk",
+    "lead": "Hac ve umre yalnızca bir yolculuk değil; kalbin, ruhun ve niyetin Allah'a yöneldiği bir arınmadır. İstanbul'dan Medine ve Mekke'ye, rehber hocalarımızla birlikte.",
+    "next": "Sıradaki kafile {{date}} tarihinde yola çıkıyor.",
+    "searchTitle": "Size uygun turu bulun",
+    "whatsapp": "WhatsApp'tan sorun",
+    "photo": "Fotoğraf: Mescid-i Nebevi, akşam ezanı vakti (geniş açı, yatay)"
+  },
+  "board": {
+    "title": "Sıradaki kalkışlar",
+    "all": "Tüm tur takvimi",
+    "loading": "Turlar yükleniyor",
+    "empty": "Şu an satışta olan tur yok. Yeni tarihler için WhatsApp'tan yazabilirsiniz."
+  }
+}

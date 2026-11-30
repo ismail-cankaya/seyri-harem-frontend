@@ -1,0 +1,39 @@
+import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { i18n } from '@/shared/i18n'
+import { renderRoute } from '@/test/renderRoute'
+
+describe('home hero', () => {
+  it('has a single h1 and lists the next bookable departures, soonest first', async () => {
+    renderRoute('/')
+    expect(await screen.findAllByRole('heading', { level: 1 })).toHaveLength(1)
+    const board = (await screen.findByRole('heading', { name: i18n.t('home:board.title') }))
+      .parentElement!.parentElement!
+    await within(board).findByText('Aralık Umresi')
+    const items = within(board).getAllByRole('listitem')
+    expect(items).toHaveLength(4)
+    // The completed November tour never shows; December is first.
+    expect(items[0]).toHaveTextContent('Aralık Umresi')
+    expect(within(board).queryByText('Kasım Umresi')).not.toBeInTheDocument()
+  })
+
+  it('writes the search into the tours URL', async () => {
+    const { router } = renderRoute('/')
+    const search = await screen.findByRole('form', { name: i18n.t('tours:search.label') })
+    await userEvent.selectOptions(
+      within(search).getByLabelText(i18n.t('tours:search.package')),
+      'premium',
+    )
+    await userEvent.click(
+      within(search).getByRole('button', { name: i18n.t('tours:search.guests') }),
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Çocuk: Artır' }))
+    await userEvent.click(
+      within(search).getByRole('button', { name: i18n.t('tours:search.submit') }),
+    )
+
+    expect(router.state.location.pathname).toBe('/umre-turlari')
+    expect(new URLSearchParams(router.state.location.search).get('package')).toBe('premium')
+    expect(new URLSearchParams(router.state.location.search).get('children')).toBe('1')
+  })
+})

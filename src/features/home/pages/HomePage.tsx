@@ -1,12 +1,9 @@
-import { useTranslation } from 'react-i18next'
-import { Container } from '@/shared/ui'
+import { Hero } from '../ui/Hero'
 
 export function HomePage() {
-  const { t } = useTranslation()
   return (
-    <Container className="py-16 md:py-24">
-      <h1 className="text-display-sm md:text-display-md">{t('pages.home')}</h1>
-      <p className="mt-4 max-w-prose text-ink-muted">{t('draft.pageInProgress')}</p>
-    </Container>
+    <>
+      <Hero />
+    </>
   )
 }

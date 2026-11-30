@@ -119,3 +119,15 @@ describe('mock api', () => {
     expect(mine.map((item) => item.booking.reference)).toEqual([view.booking.reference])
   })
 })
+
+describe('mock tour fixtures', () => {
+  it('never price a private room below the same beds sold one by one', async () => {
+    for (const tour of await mockApi.listTours()) {
+      for (const room of tour.rooms) {
+        if (room.privatePrice !== null && room.sharedPrice !== null) {
+          expect(room.privatePrice).toBeGreaterThanOrEqual(room.sharedPrice * room.capacity)
+        }
+      }
+    }
+  })
+})

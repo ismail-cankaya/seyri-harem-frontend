@@ -27,7 +27,7 @@ export function PhotoPlaceholder({
   return (
     <figure
       className={cn(
-        'relative m-0 flex items-end overflow-hidden rounded-card',
+        'm-0 flex items-end overflow-hidden rounded-card',
         ratios[ratio],
         tone === 'stone' ? 'bg-surface text-ink-muted' : 'bg-primary-hover text-on-primary-muted',
         className,
