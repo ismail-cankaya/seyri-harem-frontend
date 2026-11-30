@@ -1,12 +1,10 @@
-import { render, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createMemoryRouter, RouterProvider } from 'react-router'
 import { i18n } from '@/shared/i18n'
-import { routes } from '../routes'
+import { renderRoute } from '@/test/renderRoute'
 
 function renderHome() {
-  const router = createMemoryRouter(routes, { initialEntries: ['/'] })
-  render(<RouterProvider router={router} />)
+  return renderRoute('/')
 }
 
 describe('SiteLayout', () => {

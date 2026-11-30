@@ -1,0 +1,61 @@
+{
+  "packageTier": {
+    "economy": "Ekonomik",
+    "comfort": "Konforlu",
+    "premium": "Premium"
+  },
+  "roomType": {
+    "quad": "4 kişilik oda",
+    "triple": "3 kişilik oda",
+    "double": "2 kişilik oda",
+    "single": "Tek kişilik oda"
+  },
+  "roomTypeShort": {
+    "quad": "4'lü",
+    "triple": "3'lü",
+    "double": "2'li",
+    "single": "Tek"
+  },
+  "gender": {
+    "male": "Erkek",
+    "female": "Kadın"
+  },
+  "bookingStatus": {
+    "pending_payment": "Ödeme bekleniyor",
+    "deposit_paid": "Peşinat alındı",
+    "paid": "Ödendi",
+    "completed": "Tamamlandı",
+    "cancelled": "İptal edildi",
+    "expired": "Süresi doldu"
+  },
+  "availability": {
+    "available": "Müsait",
+    "limited_one": "Son {{count}} yer",
+    "limited_other": "Son {{count}} yer",
+    "full": "Kontenjan doldu",
+    "unsuitable": "Kişi sayınıza uygun değil"
+  },
+  "extraPricing": {
+    "per_person": "kişi başı",
+    "per_booking": "rezervasyon başı"
+  },
+  "city": {
+    "makkah": "Mekke",
+    "madinah": "Medine"
+  },
+  "nights": "{{count}} gece",
+  "nightsSplit": "{{makkah}} gece Mekke, {{madinah}} gece Medine",
+  "fromPrice": "{{price}}'dan başlayan fiyatlarla",
+  "perPerson": "kişi başı",
+  "perRoom": "oda başı",
+  "guests": {
+    "adults_one": "{{count}} yetişkin",
+    "adults_other": "{{count}} yetişkin",
+    "children_one": "{{count}} çocuk",
+    "children_other": "{{count}} çocuk",
+    "infants_one": "{{count}} bebek",
+    "infants_other": "{{count}} bebek"
+  },
+  "distanceToHaram": "Harem'e {{distance}} m",
+  "stars": "{{count}} yıldızlı"
+}

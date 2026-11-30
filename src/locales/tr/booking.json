@@ -1,0 +1,8 @@
+{
+  "whatsappMessage": "Merhaba, {{reference}} referans kodlu rezervasyonum için ödeme yapmak istiyorum.\nTur: {{tour}} ({{dates}})\nKonaklama: {{rooms}}\nMisafirler: {{guests}}\nToplam: {{total}}, peşinat: {{deposit}}",
+  "roomSummary": {
+    "private": "{{count}} × {{room}} (özel)",
+    "shared": "{{count}} yatak, {{room}} ({{gender}}, paylaşımlı)",
+    "fixed": "{{count}} × {{room}}"
+  }
+}

@@ -1,5 +1,6 @@
 export {
   findRoom,
+  isBookable,
   startingPrice,
   totalNights,
   type ExtraPricing,

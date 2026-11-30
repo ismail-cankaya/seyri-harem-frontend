@@ -89,6 +89,11 @@ export type Tour = {
   photoCaption: string
 }
 
+/** Open for booking: published and departing after `today`. */
+export function isBookable(tour: Pick<Tour, 'status' | 'startDate'>, today: ISODate): boolean {
+  return tour.status === 'published' && tour.startDate > today
+}
+
 export function totalNights(tour: Pick<Tour, 'makkahNights' | 'madinahNights'>): number {
   return tour.makkahNights + tour.madinahNights
 }

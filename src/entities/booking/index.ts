@@ -23,6 +23,7 @@ export {
   type GuestCount,
   type RoomAllocation,
 } from './model'
+export { describeGuests, describeRooms } from './describe'
 export { priceBooking, type PriceBreakdown, type PriceLine, type PriceLineKind } from './pricing'
 export {
   generateReference,
