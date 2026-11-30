@@ -10,6 +10,7 @@ const t = i18n.t as unknown as (key: string, options?: Record<string, unknown>) 
 describe('critical flows', () => {
   it('switches the draft theme and remembers it', async () => {
     render(<ThemeSwitcher />)
+    await userEvent.click(screen.getByRole('button', { name: 'Taslak tema seçimi' }))
     await userEvent.click(screen.getByRole('button', { name: 'B: Europe' }))
     expect(document.documentElement.dataset.theme).toBe('europe')
     expect(window.localStorage.getItem('sh-theme')).toBe('europe')
