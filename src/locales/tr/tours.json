@@ -19,5 +19,38 @@
   "card": {
     "details": "Turu incele",
     "book": "Oda seç"
+  },
+  "page": {
+    "intro": "Tarihleri firmamız belirler; siz takvimden size uyan turu seçersiniz. Fiyatlar kişi başıdır, oda tipine göre değişir.",
+    "views": "Görünüm",
+    "calendar": "Takvim",
+    "list": "Liste",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "weekdays": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+    "legend": {
+      "available": "Müsait",
+      "limited": "Son yerler",
+      "full": "Dolu",
+      "range": "Seçili turun tarihleri"
+    },
+    "dayLabel": "{{date}}: {{tours}}",
+    "selectHint": "Takvimde işaretli bir kalkış gününe dokunun; turun tarihleri ve fiyatı burada görünsün.",
+    "selectedTitle": "Seçtiğiniz tur",
+    "sameDay": "Bu tarihte kalkan turlar",
+    "hotels": "Oteller",
+    "partyFor": "{{guests}} için",
+    "noTours": "Bu filtrelere uygun tur yok.",
+    "clearFilters": "Filtreleri temizle",
+    "summarySheet": "Tur özeti",
+    "count_one": "{{count}} tur",
+    "count_other": "{{count}} tur"
+  },
+  "list": {
+    "dates": "Tarih",
+    "tour": "Tur",
+    "nights": "Süre",
+    "price": "Fiyat",
+    "places": "Yer durumu"
   }
 }

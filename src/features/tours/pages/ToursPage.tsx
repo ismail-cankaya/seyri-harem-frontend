@@ -1,12 +1,175 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Container } from '@/shared/ui'
+import { useNavigate, useSearchParams } from 'react-router'
+import { useToursQuery, type TourWithAvailability } from '@/entities/api'
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
+import { cn } from '@/shared/lib/cn'
+import { monthKey as toMonthKey, todayISO } from '@/shared/lib/date'
+import { useLocalizedHref } from '@/shared/routing'
+import { Button, Container, Sheet } from '@/shared/ui'
+import { parseSearch, searchToQuery, seatedOf, type TourSearch } from '../model/search'
+import { monthsWithTours, upcomingTours } from '../model/upcoming'
+import { AvailabilityCalendar } from '../ui/AvailabilityCalendar'
+import { TourSearchForm } from '../ui/TourSearchForm'
+import { ToursList } from '../ui/ToursList'
+import { TourSummary } from '../ui/TourSummary'
 
 export function ToursPage() {
-  const { t } = useTranslation()
+  const { t } = useTranslation(['tours', 'common'])
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const localizedHref = useLocalizedHref()
+  const search = parseSearch(params)
+  const { data, isPending } = useToursQuery()
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
+
+  const upcoming = upcomingTours(data ?? [])
+  const byPackage = search.package
+    ? upcoming.filter((tour) => tour.packageTier === search.package)
+    : upcoming
+  const seated = seatedOf(search)
+  const months = monthsWithTours(upcoming)
+  const firstMonth = toMonthKey(todayISO())
+  const calendarMonth = search.month ?? months[0] ?? firstMonth
+
+  const update = (next: Partial<TourSearch>) =>
+    void navigate(localizedHref('tours', {}, { query: searchToQuery({ ...search, ...next }) }), {
+      replace: true,
+      preventScrollReset: true,
+    })
+
+  const selected =
+    byPackage.find((tour) => tour.id === selectedId) ??
+    byPackage.find((tour) => toMonthKey(tour.startDate) >= calendarMonth)
+
+  const select = (tour: TourWithAvailability) => {
+    setSelectedId(tour.id)
+    // The summary sits beside the calendar on desktop; phones get it in a bottom sheet.
+    if (!isDesktop) setSheetOpen(true)
+  }
+
+  const listed = search.month
+    ? byPackage.filter((tour) => toMonthKey(tour.startDate) === search.month)
+    : byPackage
+  const sameDay = selected ? byPackage.filter((tour) => tour.startDate === selected.startDate) : []
+
+  const summary = selected && (
+    <>
+      {sameDay.length > 1 && (
+        <div className="mb-6">
+          <p className="text-sm text-ink-muted">{t('page.sameDay')}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {sameDay.map((tour) => (
+              <button
+                key={tour.id}
+                type="button"
+                aria-pressed={tour.id === selected.id}
+                onClick={() => setSelectedId(tour.id)}
+                className={cn(
+                  'rounded-full border px-3 py-1.5 text-sm',
+                  tour.id === selected.id
+                    ? 'border-primary bg-primary text-on-primary'
+                    : 'border-border',
+                )}
+              >
+                {tour.title}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <TourSummary tour={selected} search={search} />
+    </>
+  )
+
   return (
-    <Container className="py-16 md:py-24">
-      <h1 className="text-display-sm md:text-display-md">{t('pages.tours')}</h1>
-      <p className="mt-4 max-w-prose text-ink-muted">{t('draft.pageInProgress')}</p>
+    <Container className="py-12 md:py-16">
+      <h1 className="text-display-sm md:text-display-md">{t('common:pages.tours')}</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">{t('page.intro')}</p>
+
+      <div className="mt-8 rounded-xl bg-surface p-5 md:p-6">
+        <TourSearchForm
+          key={params.toString()}
+          initial={search}
+          months={months}
+          onSearch={(next) => update({ ...next, view: search.view })}
+        />
+      </div>
+
+      <div className="mt-10 flex items-center justify-between gap-4">
+        <p className="text-sm text-ink-muted tabular">
+          {t('page.count', { count: listed.length })}
+        </p>
+        <fieldset className="m-0 flex gap-1 rounded-full border border-border p-1">
+          <legend className="sr-only">{t('page.views')}</legend>
+          {(['calendar', 'list'] as const).map((view) => (
+            <button
+              key={view}
+              type="button"
+              aria-pressed={search.view === view}
+              onClick={() => update({ view })}
+              className={cn(
+                'rounded-full px-4 py-1.5 text-sm',
+                search.view === view
+                  ? 'bg-primary text-on-primary'
+                  : 'text-ink-muted hover:text-ink',
+              )}
+            >
+              {t(`page.${view}`)}
+            </button>
+          ))}
+        </fieldset>
+      </div>
+
+      <div className="mt-6">
+        {isPending ? (
+          <div aria-busy="true" className="h-96 animate-pulse rounded-xl bg-surface" />
+        ) : listed.length === 0 && search.view === 'list' ? (
+          <EmptyState onClear={() => update({ month: null, package: null })} />
+        ) : search.view === 'list' ? (
+          <ToursList tours={listed} search={search} />
+        ) : (
+          <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
+            <AvailabilityCalendar
+              monthKey={calendarMonth}
+              onMonthChange={(month) => update({ month })}
+              minMonth={firstMonth}
+              tours={byPackage}
+              selected={selected}
+              seated={seated}
+              onSelect={select}
+            />
+            <aside aria-label={t('page.selectedTitle')} className="hidden lg:block">
+              <div className="sticky top-24 rounded-xl border border-border bg-surface-raised p-6">
+                {summary ?? <p className="text-ink-muted">{t('page.selectHint')}</p>}
+              </div>
+            </aside>
+          </div>
+        )}
+      </div>
+
+      <Sheet
+        open={sheetOpen && !isDesktop && Boolean(selected)}
+        onClose={() => setSheetOpen(false)}
+        title={t('page.summarySheet')}
+        closeLabel={t('common:actions.close')}
+      >
+        {summary}
+      </Sheet>
     </Container>
+  )
+}
+
+function EmptyState({ onClear }: { onClear: () => void }) {
+  const { t } = useTranslation('tours')
+  return (
+    <div className="rounded-xl border border-dashed border-border p-10 text-center">
+      <p>{t('page.noTours')}</p>
+      <Button variant="outline" className="mt-4" onClick={onClear}>
+        {t('page.clearFilters')}
+      </Button>
+    </div>
   )
 }
