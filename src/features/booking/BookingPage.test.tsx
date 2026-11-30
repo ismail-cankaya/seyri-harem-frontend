@@ -71,3 +71,20 @@ describe('rooms step', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 })
+
+describe('extras step', () => {
+  it('adds per-person and per-booking extras to the total', async () => {
+    const userEvent = (await import('@testing-library/user-event')).default
+    renderRoute('/rezervasyon/ramazan-premium-umresi-2027?adults=2&step=extras')
+    const taif = await screen.findByRole('button', { name: 'Taif turu: Kaç kişi için: Artır' })
+    await userEvent.click(taif)
+    await userEvent.click(taif)
+    expect(taif).toBeDisabled() // two travellers
+    await userEvent.click(
+      screen.getByRole('button', { name: 'VIP havalimanı transferi: Adet: Artır' }),
+    )
+    const summary = screen.getByRole('complementary', { name: t('booking:summary.title') })
+    // 6.800 + 2 × 60 + 250 = 7.170 $
+    expect(within(summary).getByText('7.170 $')).toBeInTheDocument()
+  })
+})

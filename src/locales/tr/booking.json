@@ -19,6 +19,13 @@
     "toTour": "Tur sayfasına dön"
   },
   "closed": "Bu tur şu an rezervasyona açık değil.",
+  "extras": {
+    "intro": "İsteğe bağlı hizmetler. Eklemek istemiyorsanız bu adımı geçebilirsiniz.",
+    "quantityPerPerson": "Kaç kişi için",
+    "quantityPerBooking": "Adet",
+    "quantityLabel": "{{name}}: {{what}}",
+    "none": "Bu tur için ek hizmet tanımlı değil."
+  },
   "rooms": {
     "intro": "Odanın tamamını ailenize ayırabilir ya da kişi başı yatak alıp odayı aynı cinsiyetten misafirlerle paylaşabilirsiniz. Aile ve karışık gruplar özel oda seçer.",
     "fixedIntro": "Bu pakette oda tipi sabittir. Kaç kişi gideceğinizi seçin; odaları biz yerleştiririz.",

@@ -2,7 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearchParams } from 'react-router'
 import { ApiError, useTourQuery, type TourWithAvailability } from '@/entities/api'
-import { allocateFixed, priceBooking, validateAgainstAvailability } from '@/entities/booking'
+import {
+  allocateFixed,
+  priceBooking,
+  seatedGuests,
+  validateAgainstAvailability,
+} from '@/entities/booking'
 import { isBookable } from '@/entities/tour'
 import { parseSearch } from '@/features/tours'
 import { formatDateRange, todayISO } from '@/shared/lib/date'
@@ -11,7 +16,9 @@ import { LocalizedLink } from '@/shared/routing'
 import { Button, Container, NotFound, Sheet, Stepper } from '@/shared/ui'
 import { parseStep, STEPS, useSelection, type Step } from '../model/draft'
 import { PriceSummary } from '../ui/PriceSummary'
+import { ExtrasStep } from '../ui/steps/ExtrasStep'
 import { RoomsStep } from '../ui/steps/RoomsStep'
+import { clampExtras } from '../model/extras'
 
 export function BookingPage() {
   const { t } = useTranslation('booking')
@@ -56,9 +63,14 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
     extras: [],
   }))
 
+  const seated = seatedGuests(selection.rooms)
+  const extras = useMemo(
+    () => clampExtras(tour, selection.extras, seated),
+    [tour, selection.extras, seated],
+  )
   const price = useMemo(
-    () => priceBooking(tour, selection.rooms, selection.extras),
-    [tour, selection],
+    () => priceBooking(tour, selection.rooms, extras),
+    [tour, selection.rooms, extras],
   )
 
   const done: Record<Step, boolean> = {
@@ -129,6 +141,13 @@ function BookingFlow({ tour }: { tour: TourWithAvailability }) {
                 rooms={selection.rooms}
                 searched={party}
                 onChange={(rooms) => setSelection({ ...selection, rooms })}
+              />
+            ) : step === 'extras' ? (
+              <ExtrasStep
+                tour={tour}
+                extras={extras}
+                seated={seated}
+                onChange={(next) => setSelection({ ...selection, extras: next })}
               />
             ) : (
               <p className="text-ink-muted">{t('common:draft.pageInProgress')}</p>
