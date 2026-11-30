@@ -6,7 +6,7 @@
  */
 export type PhotoCredit = {
   author: string
-  license: 'CC0' | 'CC BY 2.0' | 'CC BY 4.0' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
+  license: 'CC0' | 'CC BY 2.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
   source: string
 }
 
@@ -114,6 +114,17 @@ export const photos = {
       author: 'Indonesiagood',
       license: 'CC BY 4.0',
       source: `${COMMONS}Masjid_Nabawi_(Umroh_Ramadhan_2023)-4.jpg`,
+    },
+  },
+  vuslatNabawiNight: {
+    src: '/images/vuslat-nabawi-night.webp',
+    portrait: '/images/vuslat-nabawi-night-portrait.webp',
+    width: 2200,
+    height: 1454,
+    credit: {
+      author: 'Wajahat Mahmood',
+      license: 'CC BY-SA 2.0',
+      source: `${COMMONS}Mosque_of_the_Prophet_Muhammad_at_night.jpg`,
     },
   },
   packageEconomy: {
