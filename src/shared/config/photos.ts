@@ -127,6 +127,16 @@ export const photos = {
       source: `${COMMONS}Mosque_of_the_Prophet_Muhammad_at_night.jpg`,
     },
   },
+  trustKaabaNight: {
+    src: '/images/trust-kaaba-night.webp',
+    width: 1200,
+    height: 1578,
+    credit: {
+      author: 'M sh (شراونة محمد)',
+      license: 'CC BY-SA 4.0',
+      source: `${COMMONS}%D8%A7%D9%84%D9%83%D8%B9%D8%A8%D8%A9_%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%81%D8%A9_%D9%84%D9%8A%D9%84%D8%A7%D9%8B.jpg`,
+    },
+  },
   packageEconomy: {
     src: '/images/package-economy.webp',
     width: 1000,

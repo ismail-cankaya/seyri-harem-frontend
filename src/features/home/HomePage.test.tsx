@@ -120,6 +120,13 @@ describe('home sections', () => {
     )
   })
 
+  it('shows a real photograph next to the trust facts', async () => {
+    renderRoute('/')
+    expect(
+      await screen.findByRole('img', { name: i18n.t('photos.trustKaabaNight') }),
+    ).toBeInTheDocument()
+  })
+
   it('labels placeholder testimonials as samples', async () => {
     renderRoute('/')
     expect(await screen.findByText(i18n.t('home:testimonials.placeholderNote'))).toBeInTheDocument()

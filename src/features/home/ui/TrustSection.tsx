@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { PhotoPlaceholder, Section } from '@/shared/ui'
+import { Photo, Section } from '@/shared/ui'
 
 const FACTS = ['office', 'license', 'payment', 'guidance'] as const
 
@@ -22,7 +22,11 @@ export function TrustSection() {
           </dl>
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
-          <PhotoPlaceholder caption={t('trust.photo')} ratio="4/5" className="bg-bg" />
+          {/* Stand-in until the client's own group photo (green vests, Kaaba courtyard) arrives. */}
+          <Photo
+            name="trustKaabaNight"
+            className="aspect-[4/5] overflow-hidden rounded-xl shadow-card"
+          />
         </div>
       </div>
     </Section>
