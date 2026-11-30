@@ -1,0 +1,153 @@
+/**
+ * Photographs used on the site. Licensed from Wikimedia Commons (CC0, CC BY, CC BY-SA); the
+ * credits are rendered in the footer to meet the attribution terms. When the client's own
+ * archive arrives, replace the files under public/images and update the credit.
+ * Alt texts live in locales/tr/common.json under `photos.<key>`.
+ */
+export type PhotoCredit = {
+  author: string
+  license: 'CC0' | 'CC BY 2.0' | 'CC BY 4.0' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
+  source: string
+}
+
+export type Photo = {
+  src: string
+  width: number
+  height: number
+  /** Centre crop for portrait screens (phones); used by the full-screen hero. */
+  portrait?: string
+  credit: PhotoCredit
+}
+
+const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
+
+export const photos = {
+  heroKaaba: {
+    src: '/images/hero-kaaba.webp',
+    portrait: '/images/hero-kaaba-portrait.webp',
+    width: 1920,
+    height: 1346,
+    credit: {
+      author: 'Adli Wahid (düzenleme: Basile Morin)',
+      license: 'CC BY-SA 4.0',
+      source: `${COMMONS}The_Kaaba_during_Hajj_-_edited.jpg`,
+    },
+  },
+  heroNabawiDusk: {
+    src: '/images/hero-nabawi-dusk.webp',
+    portrait: '/images/hero-nabawi-dusk-portrait.webp',
+    width: 2400,
+    height: 1600,
+    credit: {
+      author: 'Ayman Zaid',
+      license: 'CC BY-SA 4.0',
+      source: `${COMMONS}Al_Masjid_an_Nabawi_3.jpg`,
+    },
+  },
+  heroHaramAerial: {
+    src: '/images/hero-haram-aerial.webp',
+    portrait: '/images/hero-haram-aerial-portrait.webp',
+    width: 1920,
+    height: 1291,
+    credit: {
+      author: 'Saudipics.com',
+      license: 'CC BY-SA 4.0',
+      source: `${COMMONS}Great_Mosque_of_Mecca1.jpg`,
+    },
+  },
+  heroGreenDome: {
+    src: '/images/hero-green-dome.webp',
+    portrait: '/images/hero-green-dome-portrait.webp',
+    width: 2400,
+    height: 1600,
+    credit: {
+      author: 'TheHadiRahim',
+      license: 'CC0',
+      source: `${COMMONS}Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg`,
+    },
+  },
+  stepChoose: {
+    src: '/images/step-choose.webp',
+    width: 1200,
+    height: 800,
+    credit: {
+      author: 'Moataz Egbaria',
+      license: 'CC BY-SA 3.0',
+      source: `${COMMONS}Kaaba,_Makkah5.jpg`,
+    },
+  },
+  stepPlan: {
+    src: '/images/step-plan.webp',
+    width: 1200,
+    height: 817,
+    credit: {
+      author: 'Abdullah Shakoor',
+      license: 'CC0',
+      source: `${COMMONS}Kiswah,_Kaaba_-_7_May_2016.jpg`,
+    },
+  },
+  stepPrepare: {
+    src: '/images/step-prepare.webp',
+    width: 1200,
+    height: 900,
+    credit: {
+      author: 'بلال الدويك',
+      license: 'CC BY-SA 3.0',
+      source: `${COMMONS}Al-Masjid_Al-Nabawi_9.JPG`,
+    },
+  },
+  stepJourney: {
+    src: '/images/step-journey.webp',
+    width: 1200,
+    height: 900,
+    credit: {
+      author: 'Omar Chatriwala',
+      license: 'CC BY 2.0',
+      source: `${COMMONS}Kaaba,_Never_still.jpg`,
+    },
+  },
+  stepReturn: {
+    src: '/images/step-return.webp',
+    width: 1200,
+    height: 900,
+    credit: {
+      author: 'Indonesiagood',
+      license: 'CC BY 4.0',
+      source: `${COMMONS}Masjid_Nabawi_(Umroh_Ramadhan_2023)-1.jpg`,
+    },
+  },
+  packageEconomy: {
+    src: '/images/package-economy.webp',
+    width: 1000,
+    height: 666,
+    credit: {
+      author: 'Moataz Egbaria',
+      license: 'CC BY-SA 3.0',
+      source: `${COMMONS}Kaaba,_Makkah6.jpg`,
+    },
+  },
+  packageComfort: {
+    src: '/images/package-comfort.webp',
+    width: 1000,
+    height: 666,
+    credit: {
+      author: 'TheHadiRahim',
+      license: 'CC0',
+      source: `${COMMONS}Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg`,
+    },
+  },
+  packagePremium: {
+    src: '/images/package-premium.webp',
+    width: 1000,
+    height: 666,
+    credit: {
+      author: 'Moataz Egbaria',
+      license: 'CC BY-SA 3.0',
+      source: `${COMMONS}Kaaba,_Makkah7.jpg`,
+    },
+  },
+} satisfies Record<string, Photo>
+
+export type PhotoKey = keyof typeof photos
+
+export const PHOTO_KEYS = Object.keys(photos) as PhotoKey[]

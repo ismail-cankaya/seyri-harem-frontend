@@ -38,6 +38,14 @@ describe('SiteLayout', () => {
     expect(trigger).toHaveFocus()
   })
 
+  it('credits every photograph with its author, licence and source', async () => {
+    renderHome()
+    const footer = await screen.findByRole('contentinfo')
+    await userEvent.click(within(footer).getByText(i18n.t('footer.credits')))
+    const credit = within(footer).getByRole('link', { name: /Ayman Zaid, CC BY-SA 4.0/ })
+    expect(credit).toHaveAttribute('href', expect.stringContaining('commons.wikimedia.org'))
+  })
+
   it('lets visitors dismiss the campaign strip', async () => {
     renderHome()
     await userEvent.click(

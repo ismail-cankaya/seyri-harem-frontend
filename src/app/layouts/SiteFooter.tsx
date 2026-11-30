@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { PHOTO_KEYS, photos } from '@/shared/config/photos'
 import { site, telHref, whatsappHref } from '@/shared/config/site'
 import { LocalizedLink, type RouteKey } from '@/shared/routing'
 import { Container } from '@/shared/ui'
@@ -95,7 +96,7 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-t border-on-primary/15">
-        <Container className="flex flex-col gap-3 pt-6 pb-24 text-sm text-on-primary-muted md:flex-row md:items-center md:justify-between md:pb-28">
+        <Container className="flex flex-col gap-3 pt-6 pb-4 text-sm text-on-primary-muted md:flex-row md:items-center md:justify-between">
           <p>{t('footer.rights', { year: YEAR })}</p>
           <nav aria-label={t('footer.legal')}>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -116,6 +117,32 @@ export function SiteFooter() {
               </li>
             </ul>
           </nav>
+        </Container>
+        <Container className="pb-24 text-xs text-on-primary-muted md:pb-28">
+          <details>
+            <summary className="cursor-pointer hover:text-on-primary">
+              {t('footer.credits')}
+            </summary>
+            <p className="mt-3">{t('footer.creditsIntro')}</p>
+            <ul className="mt-2 grid gap-1 md:grid-cols-2">
+              {PHOTO_KEYS.map((key) => (
+                <li key={key}>
+                  <a
+                    href={photos[key].credit.source}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-on-primary"
+                  >
+                    {t('footer.creditItem', {
+                      alt: t(`photos.${key}`),
+                      author: photos[key].credit.author,
+                      license: photos[key].credit.license,
+                    })}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </Container>
       </div>
     </footer>
