@@ -8,7 +8,6 @@
     "next": "Sonraki fotoğraf",
     "pause": "Slaytı durdur",
     "play": "Slaytı oynat",
-    "goTo": "{{index}}. fotoğrafa geç: {{title}}",
     "counter": "{{current}} / {{total}}",
     "slides": [
       {

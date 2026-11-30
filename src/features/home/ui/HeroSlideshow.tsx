@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import type { PhotoKey } from '@/shared/config/photos'
@@ -10,15 +10,14 @@ import { buttonClasses, Container, Photo } from '@/shared/ui'
 
 type Slide = { photo: PhotoKey; place: string; title: string; body: string }
 
-/** Seconds each photograph stays; the progress bar and the Ken Burns pull-back follow it. */
+/** Seconds each photograph stays; the Ken Burns pull-back runs a little longer. */
 const SLIDE_SECONDS = 7
 const SWIPE_PX = 48
 
 /**
  * Full-screen opening (Europe site): photographs of the Haramain pull back slowly from a close
- * crop and cross-fade to the next. The progress bar's animation end advances the slide, so
- * pausing the animation pauses the show. With reduced motion there is no movement and no
- * autoplay; visitors step through with the buttons, arrow keys or a swipe.
+ * crop and cross-fade to the next every few seconds. With reduced motion there is no movement
+ * and no autoplay; visitors step through with the buttons, arrow keys or a swipe.
  */
 export function HeroSlideshow() {
   const { t } = useTranslation(['home', 'common'])
@@ -31,6 +30,16 @@ export function HeroSlideshow() {
 
   const go = (next: number) => setIndex((next + slides.length) % slides.length)
   const current = slides[index]
+
+  // Autoplay: a fresh timer per slide, so a manual step restarts the count.
+  useEffect(() => {
+    if (!autoplay) return
+    const timer = window.setTimeout(
+      () => setIndex((i) => (i + 1) % slides.length),
+      SLIDE_SECONDS * 1000,
+    )
+    return () => window.clearTimeout(timer)
+  }, [autoplay, index, slides.length])
 
   // Arrow keys while focus is inside the slideshow; horizontal swipe on touch screens.
   const count = slides.length
@@ -68,7 +77,6 @@ export function HeroSlideshow() {
       aria-label={t('slideshow.label')}
       ref={sectionRef}
       className="relative isolate flex h-svh min-h-[34rem] touch-pan-y flex-col overflow-hidden bg-primary text-on-primary select-none"
-      style={{ '--slide-duration': `${SLIDE_SECONDS}s` } as CSSProperties}
     >
       {/* Photographs, stacked; the active one fades in while it pulls back */}
       <div className="absolute inset-0 -z-10">
@@ -139,40 +147,8 @@ export function HeroSlideshow() {
           </a>
         </div>
 
-        {/* Controls: numbered progress bars, previous/next, pause */}
-        <div className="mt-10 flex items-center gap-4 md:mt-14">
-          <ol className="flex flex-1 gap-2">
-            {slides.map((slide, i) => (
-              <li key={slide.photo} className="flex-1">
-                <button
-                  type="button"
-                  onClick={() => go(i)}
-                  aria-label={t('slideshow.goTo', { index: i + 1, title: slide.title })}
-                  aria-current={i === index ? 'true' : undefined}
-                  className="group block w-full py-3"
-                >
-                  <span className="relative block h-0.5 overflow-hidden bg-on-primary/25">
-                    <span
-                      data-testid={i === index ? 'slide-progress' : undefined}
-                      onAnimationEnd={i === index ? () => go(index + 1) : undefined}
-                      className={cn(
-                        'absolute inset-0 origin-left bg-on-primary',
-                        i < index && 'scale-x-100',
-                        i > index && 'scale-x-0',
-                        i === index &&
-                          (reducedMotion
-                            ? 'scale-x-100'
-                            : cn('animate-progress', paused && '[animation-play-state:paused]')),
-                      )}
-                    />
-                  </span>
-                  <span className="mt-2 hidden text-left text-xs text-on-primary/70 group-hover:text-on-primary md:block">
-                    {slide.place}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
+        {/* Controls: counter, previous/next, pause */}
+        <div className="mt-10 flex items-center justify-end gap-4 md:mt-14">
           <p className="hidden text-sm text-on-primary/70 tabular sm:block">
             {t('slideshow.counter', { current: index + 1, total: slides.length })}
           </p>

@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react'
+import { act, fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { i18n } from '@/shared/i18n'
 import { renderRoute } from '@/test/renderRoute'
@@ -14,7 +14,7 @@ describe('home slideshow', () => {
     expect(within(show).getAllByRole('img')[0]).toHaveAttribute('fetchpriority', 'high')
   })
 
-  it('moves with the buttons, the keyboard and the autoplay timer', async () => {
+  it('moves with the buttons and the keyboard', async () => {
     renderRoute('/')
     const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
     const title = () => within(show).getByRole('heading', { level: 1 })
@@ -25,13 +25,13 @@ describe('home slideshow', () => {
     fireEvent.keyDown(show, { key: 'ArrowLeft' })
     expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
 
-    // The active progress bar's animation drives autoplay. jsdom has no AnimationEvent, so
-    // React listens for the prefixed name there.
-    const bar = within(show).getByTestId('slide-progress')
-    fireEvent(bar, new Event('webkitAnimationEnd', { bubbles: true }))
-    expect(title()).toHaveTextContent('Efendimiz’in şehrinde')
+    // No progress bars or slide labels under the copy (phase 2 feedback).
+    expect(within(show).queryByRole('list')).not.toBeInTheDocument()
+    expect(within(show).queryByText('Mescid-i Haram')).not.toBeInTheDocument()
 
-    await userEvent.click(within(show).getByRole('button', { name: /4\. fotoğrafa geç/ }))
+    await userEvent.click(
+      within(show).getByRole('button', { name: i18n.t('home:slideshow.previous') }),
+    )
     expect(title()).toHaveTextContent('Haremeyn’e huzurla')
     await userEvent.click(within(show).getByRole('button', { name: i18n.t('home:slideshow.next') }))
     expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
@@ -134,5 +134,30 @@ describe('home sections', () => {
       'href',
       '/sss',
     )
+  })
+})
+
+describe('home slideshow autoplay', () => {
+  it('advances to the next photo after a few seconds', async () => {
+    // Fake the slide timer too; keep "today" pinned like src/test/setup.ts does.
+    const today = new Date('2026-11-30T09:00:00Z')
+    vi.useFakeTimers({
+      toFake: ['Date', 'setTimeout', 'clearTimeout'],
+      shouldAdvanceTime: true,
+      now: today,
+    })
+    try {
+      renderRoute('/')
+      const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
+      expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
+        'Beytullah’a ilk bakışınız',
+      )
+      await act(() => vi.advanceTimersByTimeAsync(7000))
+      expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
+        'Efendimiz’in şehrinde',
+      )
+    } finally {
+      vi.useFakeTimers({ toFake: ['Date'], now: today })
+    }
   })
 })
