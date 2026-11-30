@@ -1,0 +1,23 @@
+{
+  "hello": "Merhaba, {{name}}",
+  "bookings": "Rezervasyonlarım",
+  "empty": "Henüz rezervasyonunuz yok. Tur takviminden size uyan tarihi seçebilirsiniz.",
+  "toTours": "Tur takvimine git",
+  "details": "Ayrıntılar",
+  "profile": "Profil bilgilerim",
+  "logout": "Çıkış yap",
+  "back": "Rezervasyonlarım",
+  "profileForm": {
+    "lead": "İletişim bilgilerinizi güncel tutun; rezervasyonlarınızla ilgili size bu numaradan ulaşırız.",
+    "fullName": "Ad soyad",
+    "email": "E-posta",
+    "emailHint": "E-posta adresinizi değiştirmek için bize yazın.",
+    "phone": "Cep telefonu",
+    "save": "Kaydet",
+    "saved": "Bilgileriniz kaydedildi.",
+    "errors": {
+      "required": "Bu alan zorunlu.",
+      "phone": "Geçerli bir cep telefonu girin."
+    }
+  }
+}

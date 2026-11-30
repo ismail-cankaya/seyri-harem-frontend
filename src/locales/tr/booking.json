@@ -19,6 +19,29 @@
     "toTour": "Tur sayfasına dön"
   },
   "closed": "Bu tur şu an rezervasyona açık değil.",
+  "lookup": {
+    "lead": "Rezervasyonunuzun durumunu görmek için referans kodunuzu ve rezervasyonda verdiğiniz telefon numarasını yazın.",
+    "reference": "Referans kodu",
+    "referenceHint": "Örnek: SH-7K4M2Q",
+    "phone": "Cep telefonu",
+    "submit": "Sorgula",
+    "notFound": "Bu bilgilerle eşleşen bir rezervasyon bulamadık. Kodu ve telefon numarasını kontrol edin.",
+    "errors": {
+      "reference": "Referans kodu SH- ile başlar ve 6 karakter içerir.",
+      "phone": "Geçerli bir cep telefonu girin."
+    },
+    "again": "Başka bir rezervasyon sorgula"
+  },
+  "detail": {
+    "status": "Durum",
+    "paid": "Ödenen",
+    "remaining": "Kalan",
+    "holdUntil": "Ödeme bekleniyor; yerler {{date}} saatine kadar tutulur.",
+    "stay": "Konaklama",
+    "guests": "Misafirler",
+    "contactUs": "Bu rezervasyon için WhatsApp'tan yaz",
+    "createdAt": "Oluşturulma: {{date}}"
+  },
   "review": {
     "intro": "Bilgileri kontrol edin. Onayladığınızda yerleriniz sizin adınıza ayrılır ve bir referans kodu alırsınız.",
     "tour": "Tur",
