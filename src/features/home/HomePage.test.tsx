@@ -80,28 +80,34 @@ describe('home vuslat intro', () => {
 })
 
 describe('home journey', () => {
-  it('lists the five steps in order', async () => {
+  it('walks the route from istanbul to medina, mecca and home in five stops', async () => {
     renderRoute('/')
     const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
-    const steps = within(section).getAllByRole('listitem')
-    expect(steps).toHaveLength(5)
-    expect(steps[0]).toHaveTextContent('1')
-    expect(steps[4]).toHaveTextContent('Döndükten sonra')
+    const stops = within(section).getAllByRole('heading', { level: 3 })
+    expect(stops.map((stop) => stop.textContent)).toEqual([
+      'Yerinizi ayırın',
+      'Yola hazırlanın',
+      'Efendimiz’in şehrinde',
+      'Umreniz',
+      'Döndükten sonra',
+    ])
   })
 
-  it('opens one step at a time like an accordion', async () => {
+  it('names the way between the cities', async () => {
     renderRoute('/')
     const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
-    const first = within(section).getByRole('button', { name: /Turunuzu seçin/ })
-    const third = within(section).getByRole('button', { name: /Hazırlık/ })
-    expect(first).toHaveAttribute('aria-expanded', 'true')
-    expect(third).toHaveAttribute('aria-expanded', 'false')
+    expect(within(section).getByText('İstanbul’dan Medine’ye uçuş')).toBeInTheDocument()
+    expect(within(section).getByText(/Zülhuleyfe’de ihrama girip/)).toBeInTheDocument()
+    expect(within(section).getByText(/Cidde’den İstanbul’a uçuş/)).toBeInTheDocument()
+  })
 
-    third.focus()
-    await userEvent.keyboard('{Enter}')
-    expect(third).toHaveAttribute('aria-expanded', 'true')
-    expect(first).toHaveAttribute('aria-expanded', 'false')
-    expect(within(section).getByText(/vize evrakı/)).toBeVisible()
+  it('links to the tour dates', async () => {
+    renderRoute('/')
+    const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
+    expect(within(section).getByRole('link', { name: i18n.t('home:journey.cta') })).toHaveAttribute(
+      'href',
+      '/umre-turlari',
+    )
   })
 })
 

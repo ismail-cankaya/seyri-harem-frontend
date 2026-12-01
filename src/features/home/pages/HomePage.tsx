@@ -3,7 +3,7 @@ import { PageMeta, travelAgencyJsonLd } from '@/shared/seo'
 import { FaqPreview } from '../ui/FaqPreview'
 import { HeroSlideshow } from '../ui/HeroSlideshow'
 import { InstagramStrip } from '../ui/InstagramStrip'
-import { JourneySteps } from '../ui/JourneySteps'
+import { JourneyRoute } from '../ui/JourneyRoute'
 import { PackagesShowcase } from '../ui/PackagesShowcase'
 import { TeamSection } from '../ui/TeamSection'
 import { Testimonials } from '../ui/Testimonials'
@@ -21,7 +21,7 @@ export function HomePage() {
         jsonLd={[travelAgencyJsonLd()]}
       />
       <HeroSlideshow />
-      <JourneySteps />
+      <JourneyRoute />
       <VuslatIntro />
       <PackagesShowcase />
       <TrustSection />

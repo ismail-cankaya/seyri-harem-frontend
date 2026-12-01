@@ -86,26 +86,6 @@ export const photos = {
       source: `${COMMONS}Kiswah,_Kaaba_-_7_May_2016.jpg`,
     },
   },
-  stepPrepare: {
-    src: '/images/step-prepare.webp',
-    width: 1200,
-    height: 900,
-    credit: {
-      author: 'بلال الدويك',
-      license: 'CC BY-SA 3.0',
-      source: `${COMMONS}Al-Masjid_Al-Nabawi_9.JPG`,
-    },
-  },
-  stepJourney: {
-    src: '/images/step-journey.webp',
-    width: 1200,
-    height: 900,
-    credit: {
-      author: 'Omar Chatriwala',
-      license: 'CC BY 2.0',
-      source: `${COMMONS}Kaaba,_Never_still.jpg`,
-    },
-  },
   stepReturn: {
     src: '/images/step-return.webp',
     width: 1200,

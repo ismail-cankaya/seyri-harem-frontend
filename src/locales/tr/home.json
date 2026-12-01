@@ -51,39 +51,73 @@
   },
   "journey": {
     "title": "Umre adım adım",
-    "intro": "İlk kez mi gidiyorsunuz? Merak etmeyin. Tur seçiminden eve dönüşe kadar neyin ne zaman olacağını baştan anlatıyoruz.",
-    "steps": [
+    "intro": "Yolculuğunuz Pendik’teki ofisimizde başlıyor, Medine ve Mekke’den sonra yine İstanbul’da bitiyor. Hangi durakta ne olacağı baştan belli.",
+    "summary": ["İstanbul", "Medine", "Mekke", "İstanbul"],
+    "stops": [
       {
-        "title": "Turunuzu seçin",
-        "body": "Takvimden size uyan tarihi ve odayı seçin. Rezervasyonu bitirince bir referans kodu alırsınız.",
+        "place": "İstanbul",
+        "short": "Kayıt",
+        "title": "Yerinizi ayırın",
+        "body": "Takvimden tarihinizi ve odanızı seçin, bir referans kodu alın. Sonra WhatsApp’tan yazın, ödemeyi birlikte planlayalım.",
         "photo": "stepChoose",
-        "detail": "Tarih, paket ve oda tek ekranda. Dolu tarihler takvimde ayrıca işaretli."
+        "highlights": ["Tarih ve oda seçimi", "Referans kodu", "%50 peşinat, 3 taksit"]
       },
       {
-        "title": "Ödemeyi konuşalım",
-        "body": "Referans kodunuzla WhatsApp’tan yazın, peşinatı ve taksitleri birlikte ayarlayalım.",
+        "place": "İstanbul",
+        "short": "Hazırlık",
+        "title": "Yola hazırlanın",
+        "body": "Vize işlerini biz hallediyoruz. Yola çıkmadan umre semineri yapıyor, ihram ve seyahat setinizi elinize veriyoruz.",
         "photo": "stepPlan",
-        "detail": "%50 peşinat, kalanı vade farksız 3 taksit. Ödeme geldikçe rezervasyonunuzun durumu güncellenir."
+        "highlights": ["Vize bizden", "Umre semineri", "İhram ve seyahat seti"]
       },
       {
-        "title": "Hazırlık",
-        "body": "Vize işlerini biz hallediyoruz. Yola çıkmadan umre semineri yapıyor, ihram ve seyahat setinizi teslim ediyoruz.",
-        "photo": "stepPrepare",
-        "detail": "Pasaport ve vize evrakı, sağlık önerileri, ihram ve seyahat seti; yola çıkmadan seminer."
+        "place": "Medine-i Münevvere",
+        "short": "Medine",
+        "title": "Efendimiz’in şehrinde",
+        "body": "Otelimiz Mescid-i Nebevi’ye yürüme mesafesinde. Hocamızla Ravza’yı ve Medine’nin ziyaret yerlerini birlikte geziyoruz.",
+        "photo": "heroNabawiCourtyard",
+        "highlights": ["Ravza ziyareti", "Kuba ve Kıbleteyn", "Uhud Şehitliği"]
       },
       {
-        "title": "Yolculuk",
-        "body": "Medine’de ve Mekke’de hocamız kafilenin başında. Ziyaretler, ibadet ve dinlenme saatleri önceden belli.",
-        "photo": "stepJourney",
-        "detail": "Medine’de Ravza ve şehir ziyaretleri, Mekke’de umre ve isteğe bağlı Taif turu. Sesli rehber sistemiyle her anlatımı duyarsınız."
+        "place": "Mekke-i Mükerreme",
+        "short": "Mekke",
+        "title": "Umreniz",
+        "body": "Hocamız tavafta ve sa’yde yanınızda. Sonraki günlerde Arafat’ı, Mina’yı, Nur Dağı’nı görüyor, kalan vakti ibadete ayırıyorsunuz.",
+        "photo": "guestTawafNight",
+        "highlights": ["Rehberle tavaf ve sa’y", "Arafat, Mina, Nur Dağı", "İsteğe bağlı Taif turu"]
       },
       {
+        "place": "İstanbul",
+        "short": "Dönüş",
         "title": "Döndükten sonra",
-        "body": "Kafileyle bağımız kopmuyor: hatıra fotoğrafları, buluşmalar ve bir sonraki yolculuğun hazırlığı.",
+        "body": "Kafileyle bağımız kopmuyor. Hatıra fotoğraflarınızı paylaşıyor, buluşmalar düzenliyor, yeni tarihleri önce size haber veriyoruz.",
         "photo": "stepReturn",
-        "detail": "Kafile buluşmaları, hatıra fotoğrafları, yeni turlarda önce size haber."
+        "highlights": ["Kafile buluşmaları", "Hatıra fotoğrafları", "Yeni turlarda önce size haber"]
       }
     ],
+    "legs": [
+      {
+        "mode": "none",
+        "text": ""
+      },
+      {
+        "mode": "none",
+        "text": ""
+      },
+      {
+        "mode": "flight",
+        "text": "İstanbul’dan Medine’ye uçuş"
+      },
+      {
+        "mode": "bus",
+        "text": "Zülhuleyfe’de ihrama girip otobüsle Mekke’ye"
+      },
+      {
+        "mode": "flight",
+        "text": "Veda tavafı, Cidde’den İstanbul’a uçuş"
+      }
+    ],
+    "summaryLabel": "Güzergâh",
     "cta": "Tarihlere bakın"
   },
   "packages": {
