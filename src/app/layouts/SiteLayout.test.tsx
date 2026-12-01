@@ -24,18 +24,60 @@ describe('SiteLayout', () => {
     }
   })
 
-  it('opens the mobile menu and closes it with Escape, returning focus', async () => {
+  it('shows the main links, phone, sign-in and sign-up in the header', async () => {
+    renderHome()
+    const header = await screen.findByRole('banner')
+    const main = within(header).getByRole('navigation', { name: i18n.t('nav.label') })
+    expect(
+      within(main)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual([
+      i18n.t('nav.tours'),
+      i18n.t('nav.guides'),
+      i18n.t('nav.about'),
+      i18n.t('nav.contact'),
+    ])
+    expect(within(header).getByRole('link', { name: i18n.t('nav.login') })).toHaveAttribute(
+      'href',
+      '/giris',
+    )
+    expect(within(header).getByRole('link', { name: i18n.t('nav.register') })).toHaveAttribute(
+      'href',
+      '/kayit',
+    )
+    expect(within(header).getByRole('link', { name: '0505 769 07 51' })).toHaveAttribute(
+      'href',
+      'tel:+905057690751',
+    )
+  })
+
+  it('opens the grouped menu and closes it with Escape, returning focus', async () => {
     renderHome()
     const trigger = await screen.findByRole('button', { name: i18n.t('nav.openMenu') })
     await userEvent.click(trigger)
-    const dialog = screen.getByRole('dialog', { name: i18n.t('nav.menuTitle') })
-    expect(within(dialog).getByRole('link', { name: i18n.t('nav.tours') })).toHaveAttribute(
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    const menu = screen.getByRole('navigation', { name: i18n.t('menu.label') })
+    expect(within(menu).getByRole('link', { name: /Tarih takvimi/ })).toHaveAttribute(
       'href',
-      '/umre-turlari',
+      '/umre-turlari?by=date',
+    )
+    expect(within(menu).getByRole('link', { name: /Rezervasyon sorgula/ })).toHaveAttribute(
+      'href',
+      '/rezervasyon-sorgula',
     )
     await userEvent.keyboard('{Escape}')
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: i18n.t('menu.label') })).not.toBeInTheDocument()
     expect(trigger).toHaveFocus()
+  })
+
+  it('closes the menu when a link in it is followed', async () => {
+    renderHome()
+    await userEvent.click(await screen.findByRole('button', { name: i18n.t('nav.openMenu') }))
+    const menu = screen.getByRole('navigation', { name: i18n.t('menu.label') })
+    await userEvent.click(within(menu).getByRole('link', { name: /Sık sorulan sorular/ }))
+    expect(screen.queryByRole('navigation', { name: i18n.t('menu.label') })).not.toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
   })
 
   it('credits every photograph with its author, licence and source', async () => {

@@ -49,17 +49,54 @@
   "skipToContent": "İçeriğe geç",
   "nav": {
     "label": "Ana menü",
-    "tours": "Umre turları",
+    "tours": "Umre Turları",
     "guides": "Bilgi Merkezi",
     "about": "Hakkımızda",
     "contact": "İletişim",
-    "lookup": "Rezervasyon sorgula",
     "login": "Giriş yap",
+    "register": "Kayıt ol",
     "account": "Hesabım",
-    "bookCta": "Tur takvimi",
+    "menu": "Menü",
     "openMenu": "Menüyü aç",
-    "menuTitle": "Menü",
-    "callUs": "Bizi arayın"
+    "closeMenu": "Menüyü kapat",
+    "callUs": "Bizi arayın: {{phone}}"
+  },
+  "menu": {
+    "label": "Tüm sayfalar",
+    "asideLabel": "Sıradaki kafile ve iletişim",
+    "groups": {
+      "tours": "Turlar",
+      "info": "Bilgi",
+      "company": "Kurumsal"
+    },
+    "links": {
+      "allTours": "Tüm umre turları",
+      "byPackage": "Paketler",
+      "byDate": "Tarih takvimi",
+      "lookup": "Rezervasyon sorgula",
+      "guides": "Bilgi Merkezi",
+      "faq": "Sık sorulan sorular",
+      "about": "Hakkımızda",
+      "contact": "İletişim",
+      "privacy": "Gizlilik politikası",
+      "dataProtection": "KVKK aydınlatma metni",
+      "distanceSales": "Mesafeli satış sözleşmesi"
+    },
+    "descriptions": {
+      "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
+      "byPackage": "Ekonomik, Konfor ve Premium yan yana",
+      "byDate": "Hangi ay kim gidiyor, takvimde görün",
+      "lookup": "Referans kodunuzla durumunuza bakın",
+      "guides": "Umreye hazırlık yazılarımız",
+      "faq": "Aklınıza takılanların cevabı"
+    },
+    "latestGuides": "Son yazılar",
+    "next": {
+      "label": "Sıradaki kafile",
+      "cta": "Turu incele",
+      "empty": "Yeni tarihleri yakında açıyoruz. Haber almak için WhatsApp'tan yazabilirsiniz."
+    },
+    "whatsapp": "WhatsApp'tan yazın"
   },
   "announcement": {
     "text": "24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim.",
