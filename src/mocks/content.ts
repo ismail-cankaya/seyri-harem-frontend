@@ -26,21 +26,21 @@ export const faqs: Faq[] = [
     category: 'payment',
     question: 'Ödemeyi nasıl yapıyorum?',
     answer:
-      'Rezervasyonunuzu tamamladığınızda bir referans kodu alırsınız. Bu kodla WhatsApp’tan bize yazdığınızda ödeme seçeneklerini birlikte netleştiririz. Toplam tutarın %50’si peşinat olarak alınır, kalan tutar vade farksız 3 taksitte ödenir.',
+      'Rezervasyonu bitirince bir referans kodu alırsınız. Bu kodla WhatsApp’tan yazın, ödemeyi birlikte planlayalım. Toplam tutarın %50’si peşinat, kalanı vade farksız 3 taksit.',
   },
   {
     id: 'hold',
     category: 'payment',
     question: 'Rezervasyonum ne kadar süre tutulur?',
     answer:
-      'Ödeme bekleyen rezervasyonlar 48 saat boyunca sizin adınıza ayrılır. Bu süre içinde peşinat alınmazsa yerler yeniden satışa açılır. Ek süreye ihtiyacınız olursa WhatsApp’tan yazmanız yeterli.',
+      'Yerlerinizi 48 saat sizin adınıza tutuyoruz. Bu sürede peşinat gelmezse yerler yeniden satışa açılıyor. Biraz daha zamana ihtiyacınız varsa WhatsApp’tan yazmanız yeterli.',
   },
   {
     id: 'shared-room',
     category: 'travel',
     question: 'Paylaşımlı oda ne demek?',
     answer:
-      'Paylaşımlı odada kişi başı yatak satın alırsınız; odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız. Aile olarak ya da yalnızca kendi grubunuzla kalmak isterseniz odanın tamamını özel oda olarak seçebilirsiniz.',
+      'Paylaşımlı odada kişi başı yatak alırsınız, odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız. Ailenizle ya da sadece kendi grubunuzla kalmak isterseniz odanın tamamını özel oda olarak seçebilirsiniz.',
   },
   {
     id: 'passport',
@@ -54,7 +54,7 @@ export const faqs: Faq[] = [
     category: 'documents',
     question: 'Vize işlemlerini kim yapıyor?',
     answer:
-      'Umre vizesi işlemlerini biz yürütüyoruz. Sizden pasaportunuzun fotoğrafı ve vesikalık fotoğraf istememiz yeterli olur.',
+      'Vize işlerini biz hallediyoruz. Sizden sadece pasaportunuzun fotoğrafını ve bir vesikalık istiyoruz.',
   },
   {
     id: 'children',
@@ -82,7 +82,7 @@ export const faqs: Faq[] = [
     category: 'payment',
     question: 'Rezervasyonumu iptal edebilir miyim?',
     answer:
-      'İptal koşulları mesafeli satış sözleşmesinde yer alır. Kalkıştan önceki süreye göre iade oranları değişir; ayrıntılar için bize WhatsApp’tan ulaşabilirsiniz.',
+      'Edebilirsiniz. İade oranı, kalkışa ne kadar süre kaldığına göre değişiyor; ayrıntılar mesafeli satış sözleşmesinde. Sormak isterseniz WhatsApp’tan yazın.',
   },
 ]
 

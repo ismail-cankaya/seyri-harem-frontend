@@ -21,7 +21,7 @@
     "book": "Oda seç"
   },
   "page": {
-    "intro": "Önce size uygun paketi seçin ya da doğrudan takvimden tarihinize bakın. Fiyatlar kişi başıdır, oda tipine göre değişir.",
+    "intro": "Önce size uyan paketi seçin ya da doğrudan takvimden tarihlere bakın. Fiyatlar kişi başı, odaya göre değişiyor.",
     "views": "Görünüm",
     "calendar": "Takvim",
     "list": "Liste",
@@ -35,18 +35,18 @@
       "range": "Seçili turun tarihleri"
     },
     "dayLabel": "{{date}}: {{tours}}",
-    "selectHint": "Takvimde işaretli bir kalkış gününe dokunun; turun tarihleri ve fiyatı burada görünsün.",
+    "selectHint": "Takvimde işaretli bir güne dokunun, o turun tarihleri ve fiyatı burada görünsün.",
     "selectedTitle": "Seçtiğiniz tur",
     "sameDay": "Bu tarihte kalkan turlar",
     "hotels": "Oteller",
     "partyFor": "{{guests}} için",
-    "noTours": "Bu filtrelere uygun tur yok.",
+    "noTours": "Bu filtrelere uyan bir tur bulamadık.",
     "clearFilters": "Filtreleri temizle",
     "summarySheet": "Tur özeti",
     "count_one": "{{count}} tur",
     "count_other": "{{count}} tur",
     "by": {
-      "label": "Turları nasıl görmek istersiniz?",
+      "label": "Turlara nasıl bakmak istersiniz?",
       "package": "Pakete göre",
       "date": "Tarihe göre"
     }
@@ -65,21 +65,21 @@
     "next": "Sıradaki tarih: {{date}}",
     "seeTours": "{{name}} turlarını gör",
     "departures": "Yaklaşan tarihler",
-    "noDepartures": "Bu pakette şu an satışta tarih yok.",
+    "noDepartures": "Bu pakette şu an kayıt alan tarih yok.",
     "allDates": "{{name}}: tüm tarihler takvimde",
     "roomsTitle": "Odanızı nasıl seçersiniz?",
     "modes": {
       "private": {
         "title": "Özel oda",
-        "body": "Odanın tamamı sizin. Aile ya da kendi grubunuzla kalırsınız; fiyat oda başıdır."
+        "body": "Oda tamamen sizin. Ailenizle ya da kendi grubunuzla kalırsınız, fiyat oda başı."
       },
       "shared": {
         "title": "Paylaşımlı yatak",
-        "body": "Kişi başı yatak alırsınız; odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız."
+        "body": "Kişi başı yatak alırsınız, odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız."
       },
       "fixed": {
         "title": "Sabit paket",
-        "body": "Premium gibi bazı paketlerde oda tipi ve özellikleri bellidir; yalnızca kişi sayısını seçersiniz."
+        "body": "Premium gibi bazı paketlerde oda baştan belli, siz sadece kaç kişi olduğunuzu seçersiniz."
       }
     }
   }

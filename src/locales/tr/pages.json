@@ -1,6 +1,6 @@
 {
   "faq": {
-    "lead": "Aklınıza takılan bir soru burada yoksa WhatsApp'tan yazın; mesai saatleri içinde yanıtlıyoruz.",
+    "lead": "Sorunuzun cevabını burada bulamazsanız WhatsApp'tan yazın, gün içinde dönüyoruz.",
     "categories": {
       "general": "Genel",
       "payment": "Ödeme ve iptal",
@@ -18,20 +18,20 @@
     "ask": "Sorunuzu WhatsApp'tan sorun"
   },
   "about": {
-    "lead": "Seyr-i Harem Turizm, İstanbul Pendik'teki ofisinden hacı adaylarını Medine ve Mekke'ye götüren bir umre organizasyon firmasıdır.",
+    "lead": "Biz Seyr-i Harem Turizm'iz. Pendik'teki ofisimizden misafirlerimizi Medine ve Mekke'ye götürüyoruz.",
     "story": [
-      "Hac ve umre, yalnızca bir yolculuk değil; kalbin, ruhun ve niyetin Allah'a yöneldiği bir arınmadır. Bu yolculuğu misafirlerimiz için sade, düzenli ve huzurlu kılmak işimizin özüdür.",
-      "Vize işlemlerinden uçuşa, otelden ziyaret programına kadar her adımı biz planlarız. Medine ve Mekke'de rehber hocalarımız kafilenin başındadır; sorularınızı yerinde cevaplar, ibadetlerinizi rahatça yerine getirmeniz için yol gösterirler."
+      "Umreye giden birinin aklı ibadetinde olsun, uçak saatinde ya da otel odasında değil. Bütün işimiz bu: yolculuğu sade, düzenli ve huzurlu hale getirmek.",
+      "Vizeden uçuşa, otelden ziyaret programına kadar her şeyi biz ayarlıyoruz. Medine'de ve Mekke'de hocalarımız kafilenin başında; ne gördüğünüzü anlatıyor, sorularınızı orada cevaplıyor, ibadetlerinizi rahatça yapmanız için yol gösteriyorlar."
     ],
     "photo": "Fotoğraf: Pendik ofisi ya da kafile uğurlaması (yatay)",
     "factsTitle": "Bilgiler",
     "office": "Ofis",
     "hours": "Çalışma saatleri",
     "license": "Belge",
-    "licensePending": "TÜRSAB belge numarası eklenecek."
+    "licensePending": "TÜRSAB belge numaramızı yakında ekliyoruz."
   },
   "contact": {
-    "lead": "Bize en hızlı WhatsApp'tan ulaşırsınız. Ofisimize gelmek isterseniz önceden aramanız yeterli.",
+    "lead": "Bize en hızlı WhatsApp'tan ulaşırsınız. Ofise gelmek isterseniz önceden bir arayın, çayımız hazır olsun.",
     "phone": "Telefon",
     "whatsapp": "WhatsApp",
     "whatsappCta": "WhatsApp'tan yazın",

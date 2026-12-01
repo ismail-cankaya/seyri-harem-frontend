@@ -1,13 +1,13 @@
 {
   "back": "Tüm turlar",
-  "completed": "Bu tur tamamlandı. Yaklaşan tarihler için tur takvimine göz atın.",
-  "closed": "Bu tur rezervasyona kapalı.",
+  "completed": "Bu tur tamamlandı. Yaklaşan tarihlere tur sayfasından bakabilirsiniz.",
+  "closed": "Bu tura şu an kayıt almıyoruz.",
   "departure": "{{city}} kalkışlı, {{airline}}",
   "highlights": "Öne çıkanlar",
   "rooms": {
     "title": "Odalar ve fiyatlar",
-    "intro": "Odanın tamamını ailenize ya da grubunuza ayırabilir, ya da kişi başı yatak alıp odayı aynı cinsiyetten misafirlerle paylaşabilirsiniz.",
-    "fixedIntro": "Bu pakette oda tipi ve özellikleri sabittir. Rezervasyonda yalnızca kişi sayısını seçersiniz.",
+    "intro": "Odanın tamamını ailenize ya da grubunuza ayırabilirsiniz. İsterseniz kişi başı yatak alıp odayı aynı cinsiyetten misafirlerle paylaşabilirsiniz.",
+    "fixedIntro": "Bu pakette oda baştan belli. Rezervasyonda sadece kaç kişi olduğunuzu seçiyorsunuz.",
     "capacity": "{{count}} yatak",
     "private": "Özel oda",
     "privateNote": "odanın tamamı, kişi başı {{perPerson}}",
@@ -24,7 +24,7 @@
   },
   "payment": {
     "title": "Ödeme planı",
-    "body": "Toplam tutarın %{{deposit}}'i peşinat olarak alınır, kalan tutar vade farksız {{count}} eşit taksitte ödenir. Ödemeyi rezervasyon sonrasında referans kodunuzla WhatsApp üzerinden planlarız.",
+    "body": "Toplam tutarın %{{deposit}}'ini peşinat olarak alıyoruz, kalanı vade farksız {{count}} eşit taksitte ödüyorsunuz. Rezervasyondan sonra referans kodunuzla WhatsApp'tan yazın, ödemeyi birlikte planlayalım.",
     "example": "Örnek: {{price}} için {{deposit}} peşinat, ardından {{count}} × {{installment}}"
   },
   "includes": "Fiyata dahil",
@@ -34,12 +34,12 @@
   "visits": "Ziyaret edilecek yerler",
   "extras": {
     "title": "Ek hizmetler",
-    "intro": "Rezervasyon sırasında isterseniz ekleyebilirsiniz."
+    "intro": "İsterseniz rezervasyon sırasında ekleyebilirsiniz."
   },
   "hotels": "Konaklama",
   "panel": {
     "from": "Kişi başı",
     "cta": "Oda seç",
-    "note": "Ödeme şimdi alınmaz. Rezervasyon sonunda referans kodunuzu alır, ödemeyi WhatsApp'tan planlarsınız."
+    "note": "Şimdi ödeme yok. Rezervasyonun sonunda referans kodunuzu alıyor, ödemeyi WhatsApp'tan konuşuyoruz."
   }
 }
