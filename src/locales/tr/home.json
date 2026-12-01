@@ -1,8 +1,8 @@
 {
   "slideshow": {
     "label": "Tanıtım",
-    "tagline": "Güven · Organizasyon · Maneviyat",
-    "primary": "Umre turlarını inceleyin",
+    "tagline": "İstanbul’dan Medine ve Mekke’ye",
+    "primary": "Turlara göz atın",
     "whatsapp": "WhatsApp’tan sorun",
     "previous": "Önceki fotoğraf",
     "next": "Sonraki fotoğraf",
@@ -13,102 +13,102 @@
       {
         "photo": "heroKaaba",
         "place": "Mekke-i Mükerreme",
-        "title": "Beytullah’a ilk bakışınız",
-        "body": "Kâbe’yi ilk gördüğünüz an ömür boyu taşıyacağınız bir hatıradır. O ana sizi rehber hocalarımızla birlikte hazırlıyoruz."
+        "title": "Kâbe’yi ilk gördüğünüz an",
+        "body": "O anı unutmazsınız. Oraya varana kadar da, vardıktan sonra da yanınızdayız."
       },
       {
         "photo": "heroNabawiCourtyard",
         "place": "Medine-i Münevvere",
         "title": "Efendimiz’in şehrinde",
-        "body": "Mescid-i Nebevi’ye yürüme mesafesindeki otellerde konaklama, Ravza ziyareti dahil günlük program."
+        "body": "Otelimiz Mescid-i Nebevi’ye yürüme mesafesinde. Ravza ziyareti programın içinde, sıra derdi yok."
       },
       {
         "photo": "heroHaramAerial",
         "place": "Mescid-i Haram",
-        "title": "Her adım önceden belli",
-        "body": "Uçuş, vize, transfer ve konaklama tek elden. Ne zaman nerede olacağınızı yola çıkmadan bilirsiniz."
+        "title": "Her şey baştan belli",
+        "body": "Uçak, vize, transfer, otel… Hepsini biz ayarlıyoruz. Program elinize yola çıkmadan geçiyor."
       },
       {
         "photo": "heroGreenDome",
         "place": "Yeşil Kubbe",
-        "title": "Haremeyn’e huzurla",
-        "body": "İstanbul’dan Medine ve Mekke’ye; kafilenin başında rehber hocalarımız, yanınızda Seyr-i Harem."
+        "title": "İçiniz rahat gidin",
+        "body": "Kafilenin başında rehber hocamız var. Sorunuz olduğunda karşınızda bir tanıdık bulursunuz."
       }
     ]
   },
   "vuslat": {
     "title": "Birlikte Vuslata Yolculuk",
-    "lead": "Hac ve umre yalnızca bir yolculuk değil; kalbin, ruhun ve niyetin Allah'a yöneldiği bir arınmadır. İstanbul'dan Medine ve Mekke'ye, rehber hocalarımızla birlikte.",
-    "next": "Sıradaki kafile {{date}} tarihinde yola çıkıyor.",
-    "searchTitle": "Size uygun turu bulun",
-    "whatsapp": "WhatsApp'tan sorun"
+    "lead": "Yıllardır niyet ettiğiniz o yolculuk için gerisini bize bırakın, siz ibadetinize odaklanın. İstanbul’dan Medine ve Mekke’ye, rehber hocalarımızla birlikte gidiyoruz.",
+    "next": "Sıradaki kafilemiz {{date}} tarihinde yola çıkıyor.",
+    "searchTitle": "Size uyan turu bulalım",
+    "whatsapp": "WhatsApp’tan sorun"
   },
   "board": {
-    "title": "Sıradaki kalkışlar",
-    "all": "Tüm tur takvimi",
+    "title": "Yaklaşan kafileler",
+    "all": "Tüm tarihler",
     "loading": "Turlar yükleniyor",
-    "empty": "Şu an satışta olan tur yok. Yeni tarihler için WhatsApp'tan yazabilirsiniz."
+    "empty": "Şu an kayıt alan bir turumuz yok. Yeni tarihleri öğrenmek için WhatsApp’tan yazabilirsiniz."
   },
   "journey": {
-    "title": "Adım adım umre",
-    "intro": "İlk kez gidiyor olsanız da süreç bellidir. Tur seçiminden dönüşe kadar her adımda kimin ne yapacağını baştan söylüyoruz.",
+    "title": "Umre adım adım",
+    "intro": "İlk kez mi gidiyorsunuz? Merak etmeyin. Tur seçiminden eve dönüşe kadar neyin ne zaman olacağını baştan anlatıyoruz.",
     "steps": [
       {
         "title": "Turunuzu seçin",
-        "body": "Takvimden tarihinizi ve odanızı seçin. Rezervasyonu tamamladığınızda bir referans kodu alırsınız.",
+        "body": "Takvimden size uyan tarihi ve odayı seçin. Rezervasyonu bitirince bir referans kodu alırsınız.",
         "photo": "stepChoose",
-        "detail": "Tarih, paket ve oda tipi tek ekranda; uygun olmayan tarihler takvimde ayrıca işaretlenir."
+        "detail": "Tarih, paket ve oda tek ekranda. Dolu tarihler takvimde ayrıca işaretli."
       },
       {
-        "title": "Ödeme planını konuşalım",
-        "body": "Referans kodunuzla WhatsApp’tan yazın; peşinatı ve vade farksız taksitleri birlikte netleştirelim.",
+        "title": "Ödemeyi konuşalım",
+        "body": "Referans kodunuzla WhatsApp’tan yazın, peşinatı ve taksitleri birlikte ayarlayalım.",
         "photo": "stepPlan",
-        "detail": "%50 peşinat, kalanı vade farksız 3 taksit. Ödeme alındıkça rezervasyon durumunuz güncellenir."
+        "detail": "%50 peşinat, kalanı vade farksız 3 taksit. Ödeme geldikçe rezervasyonunuzun durumu güncellenir."
       },
       {
         "title": "Hazırlık",
-        "body": "Vize işlemlerinizi biz yürütürüz. Yolculuktan önce umre semineri yapar, ihram ve seyahat setinizi teslim ederiz.",
+        "body": "Vize işlerini biz hallediyoruz. Yola çıkmadan umre semineri yapıyor, ihram ve seyahat setinizi teslim ediyoruz.",
         "photo": "stepPrepare",
-        "detail": "Pasaport ve vize evrakı, sağlık önerileri, ihram ve seyahat seti; yolculuktan önce seminer."
+        "detail": "Pasaport ve vize evrakı, sağlık önerileri, ihram ve seyahat seti; yola çıkmadan seminer."
       },
       {
         "title": "Yolculuk",
-        "body": "Medine ve Mekke’de rehber hocalarımız kafilenin başında. Ziyaretler, ibadet ve dinlenme programı önceden belli.",
+        "body": "Medine’de ve Mekke’de hocamız kafilenin başında. Ziyaretler, ibadet ve dinlenme saatleri önceden belli.",
         "photo": "stepJourney",
-        "detail": "Medine’de Ravza ve şehir ziyaretleri, Mekke’de umre ve Taif turu seçeneği; sesli rehber sistemi."
+        "detail": "Medine’de Ravza ve şehir ziyaretleri, Mekke’de umre ve isteğe bağlı Taif turu. Sesli rehber sistemiyle her anlatımı duyarsınız."
       },
       {
-        "title": "Dönüşten sonra",
-        "body": "Kafileyle bağımız sürer: hatıra fotoğrafları, buluşmalar ve bir sonraki yolculuğa hazırlık.",
+        "title": "Döndükten sonra",
+        "body": "Kafileyle bağımız kopmuyor: hatıra fotoğrafları, buluşmalar ve bir sonraki yolculuğun hazırlığı.",
         "photo": "stepReturn",
-        "detail": "Kafile buluşmaları, hatıra fotoğrafları ve bir sonraki yolculuk için öncelikli bilgilendirme."
+        "detail": "Kafile buluşmaları, hatıra fotoğrafları, yeni turlarda önce size haber."
       }
     ],
-    "cta": "Tur takvimini görün"
+    "cta": "Tarihlere bakın"
   },
   "packages": {
-    "title": "Üç paket, aynı özen",
-    "intro": "Paketler otel, Harem’e mesafe ve oda seçeneklerinde ayrılır. Rehberlik, vize ve transferler hepsinde aynıdır.",
+    "title": "Üç paket, aynı ilgi",
+    "intro": "Paketler otel, Harem’e mesafe ve oda seçeneklerinde ayrılıyor. Rehberlik, vize ve transferler hepsinde aynı.",
     "compare": "Paketleri ve tarihleri karşılaştırın",
-    "fixedNote": "Premium pakette oda tipi sabittir; yalnızca kişi sayısını seçersiniz."
+    "fixedNote": "Premium pakette oda tipi sabit, sadece kişi sayısını seçiyorsunuz."
   },
   "trust": {
     "title": "Pendik’teki ofisimizden Harem’e",
-    "body": "Seyr-i Harem Turizm, İstanbul Pendik'teki ofisinden hacı adaylarını Medine ve Mekke'ye götürüyor. Rehber hocalarımız her ziyarette kafilenin başında.",
+    "body": "Pendik’teki ofisimizden kafilelerimizi Medine ve Mekke’ye götürüyoruz. Çayımızı içmeye, aklınıza takılanları sormaya istediğiniz zaman uğrayabilirsiniz.",
     "facts": {
       "office": "Ofis",
-      "officeValue": "Kaynarca Mah., Pendik / İstanbul. Kapımız 08:30–23:30 arası açık.",
+      "officeValue": "Kaynarca Mah., Pendik / İstanbul. Her gün 08:30–23:30 arası açığız.",
       "license": "Belge",
-      "licenseValue": "TÜRSAB belge numarası eklenecek.",
+      "licenseValue": "TÜRSAB belge numaramızı yakında ekliyoruz.",
       "payment": "Ödeme",
       "paymentValue": "%50 peşinat, kalanı vade farksız 3 taksit.",
       "guidance": "Rehberlik",
-      "guidanceValue": "Her kafilede rehber hoca, sesli rehber sistemi ve kafile başkanı."
+      "guidanceValue": "Her kafilede rehber hoca, kafile başkanı ve sesli rehber sistemi."
     }
   },
   "team": {
     "title": "Yolda yanınızda olanlar",
-    "intro": "Rehber hocalarımız ve kafile başkanlarımız ziyaretlerin her adımını anlatır, sorularınızı yerinde cevaplar.",
+    "intro": "Hocalarımız ve kafile başkanlarımız her ziyarette ne gördüğünüzü anlatır, sorularınızı orada cevaplar.",
     "photo": "Fotoğraf: {{name}}, portre"
   },
   "testimonials": {
@@ -120,11 +120,11 @@
   },
   "instagram": {
     "title": "Kafilelerimizden kareler",
-    "follow": "Instagram'da takip edin",
+    "follow": "Instagram’da bizi takip edin",
     "photo": "Instagram gönderisi {{index}}"
   },
   "faq": {
-    "title": "Sık sorulanlar",
-    "all": "Tüm soruları gör"
+    "title": "Aklınıza takılanlar",
+    "all": "Tüm sorular"
   }
 }

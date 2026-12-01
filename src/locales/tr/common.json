@@ -15,13 +15,13 @@
     "copied": "Kopyalandı"
   },
   "notFound": {
-    "title": "Bu sayfa bulunamadı",
-    "body": "Adres değişmiş ya da yanlış yazılmış olabilir. Turlara veya anasayfaya buradan dönebilirsiniz.",
+    "title": "Bu sayfayı bulamadık",
+    "body": "Adres değişmiş ya da yanlış yazılmış olabilir. Turlara ya da anasayfaya buradan dönebilirsiniz.",
     "toHome": "Anasayfaya dön",
-    "toTours": "Umre turlarını gör"
+    "toTours": "Umre turlarına bakın"
   },
   "draft": {
-    "pageInProgress": "Bu sayfa taslak aşamasında; içerik sonraki adımlarda eklenecek."
+    "pageInProgress": "Bu sayfayı hazırlıyoruz, içerik yakında geliyor."
   },
   "pages": {
     "home": "Anasayfa",
@@ -99,7 +99,7 @@
     "whatsapp": "WhatsApp'tan yazın"
   },
   "announcement": {
-    "text": "24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim.",
+    "text": "24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim var.",
     "link": "Kampanya koşulları",
     "dismiss": "Kampanya şeridini kapat"
   },
@@ -108,18 +108,18 @@
     "defaultMessage": "Merhaba, umre turlarınız hakkında bilgi almak istiyorum."
   },
   "footer": {
-    "about": "Mekke ve Medine'ye rehberli umre yolculukları. Pendik, İstanbul.",
+    "about": "Pendik’ten Medine ve Mekke’ye rehberli umre yolculukları.",
     "tours": "Turlar",
     "company": "Kurumsal",
     "contact": "İletişim",
-    "upcoming": "Tur takvimi",
+    "upcoming": "Tur tarihleri",
     "guides": "Bilgi Merkezi",
     "faq": "Sıkça sorulan sorular",
     "aboutUs": "Hakkımızda",
     "lookup": "Rezervasyon sorgula",
     "hours": "Her gün {{opens}}–{{closes}}",
     "tursab": "TÜRSAB belge no: {{number}}",
-    "tursabPending": "TÜRSAB belge no: eklenecek",
+    "tursabPending": "TÜRSAB belge no: yakında eklenecek",
     "rights": "© {{year}} Seyr-i Harem Turizm. Tüm hakları saklıdır.",
     "legal": "Yasal",
     "privacy": "Gizlilik",

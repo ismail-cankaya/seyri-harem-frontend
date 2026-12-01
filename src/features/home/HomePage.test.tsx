@@ -8,7 +8,7 @@ describe('home slideshow', () => {
     renderRoute('/')
     const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
     expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Beytullah’a ilk bakışınız',
+      'Kâbe’yi ilk gördüğünüz an',
     )
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(within(show).getAllByRole('img')[0]).toHaveAttribute('fetchpriority', 'high')
@@ -23,7 +23,7 @@ describe('home slideshow', () => {
     expect(title()).toHaveTextContent('Efendimiz’in şehrinde')
 
     fireEvent.keyDown(show, { key: 'ArrowLeft' })
-    expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
+    expect(title()).toHaveTextContent('Kâbe’yi ilk gördüğünüz an')
 
     // No progress bars or slide labels under the copy (phase 2 feedback).
     expect(within(show).queryByRole('list')).not.toBeInTheDocument()
@@ -32,9 +32,9 @@ describe('home slideshow', () => {
     await userEvent.click(
       within(show).getByRole('button', { name: i18n.t('home:slideshow.previous') }),
     )
-    expect(title()).toHaveTextContent('Haremeyn’e huzurla')
+    expect(title()).toHaveTextContent('İçiniz rahat gidin')
     await userEvent.click(within(show).getByRole('button', { name: i18n.t('home:slideshow.next') }))
-    expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
+    expect(title()).toHaveTextContent('Kâbe’yi ilk gördüğünüz an')
   })
 })
 
@@ -86,7 +86,7 @@ describe('home journey', () => {
     const steps = within(section).getAllByRole('listitem')
     expect(steps).toHaveLength(5)
     expect(steps[0]).toHaveTextContent('1')
-    expect(steps[4]).toHaveTextContent('Dönüşten sonra')
+    expect(steps[4]).toHaveTextContent('Döndükten sonra')
   })
 
   it('opens one step at a time like an accordion', async () => {
@@ -166,7 +166,7 @@ describe('home slideshow autoplay', () => {
       renderRoute('/')
       const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
       expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
-        'Beytullah’a ilk bakışınız',
+        'Kâbe’yi ilk gördüğünüz an',
       )
       await act(() => vi.advanceTimersByTimeAsync(7000))
       expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
