@@ -1,21 +1,38 @@
+import {
+  BookOpen,
+  CalendarDays,
+  FileLock,
+  FilePen,
+  Layers,
+  MessageCircleQuestionMark,
+  Phone,
+  Plane,
+  ShieldCheck,
+  TicketCheck,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import type { RouteKey, RouteQuery } from '@/shared/routing'
 
 /**
  * Site navigation in one place. The header shows `PRIMARY_NAV`; everything else lives in the
- * grouped menu panel. A new page = one line in a group (labels in `common.json` under `menu`).
+ * grouped menu panel. A new page = one line in a group with its icon (labels in `common.json`
+ * under `menu`).
  */
 export type PrimaryNavItem = {
   to: RouteKey
   label: 'tours' | 'guides' | 'about' | 'contact'
+  /** Shown beside the link in the menu panel on phones; the desktop header stays text only. */
+  icon: LucideIcon
   /** Highlighted quietly in the header: the page most visitors come for. */
   featured?: boolean
 }
 
 export const PRIMARY_NAV: PrimaryNavItem[] = [
-  { to: 'tours', label: 'tours', featured: true },
-  { to: 'guides', label: 'guides' },
-  { to: 'about', label: 'about' },
-  { to: 'contact', label: 'contact' },
+  { to: 'tours', label: 'tours', icon: Plane, featured: true },
+  { to: 'guides', label: 'guides', icon: BookOpen },
+  { to: 'about', label: 'about', icon: Users },
+  { to: 'contact', label: 'contact', icon: Phone },
 ]
 
 export type MenuLinkKey =
@@ -37,6 +54,7 @@ export type DescribedLinkKey = 'allTours' | 'byPackage' | 'byDate' | 'lookup' | 
 export type MenuLink = {
   key: MenuLinkKey
   to: RouteKey
+  icon: LucideIcon
   query?: RouteQuery
   /** One-line description shown under the label. */
   description?: DescribedLinkKey
@@ -53,28 +71,40 @@ export const MENU_GROUPS: MenuGroup[] = [
   {
     key: 'tours',
     links: [
-      { key: 'allTours', to: 'tours', description: 'allTours' },
-      { key: 'byPackage', to: 'tours', query: { by: 'package' }, description: 'byPackage' },
-      { key: 'byDate', to: 'tours', query: { by: 'date' }, description: 'byDate' },
-      { key: 'lookup', to: 'bookingLookup', description: 'lookup' },
+      { key: 'allTours', to: 'tours', icon: Plane, description: 'allTours' },
+      {
+        key: 'byPackage',
+        to: 'tours',
+        icon: Layers,
+        query: { by: 'package' },
+        description: 'byPackage',
+      },
+      {
+        key: 'byDate',
+        to: 'tours',
+        icon: CalendarDays,
+        query: { by: 'date' },
+        description: 'byDate',
+      },
+      { key: 'lookup', to: 'bookingLookup', icon: TicketCheck, description: 'lookup' },
     ],
   },
   {
     key: 'info',
     links: [
-      { key: 'guides', to: 'guides', description: 'guides' },
-      { key: 'faq', to: 'faq', description: 'faq' },
+      { key: 'guides', to: 'guides', icon: BookOpen, description: 'guides' },
+      { key: 'faq', to: 'faq', icon: MessageCircleQuestionMark, description: 'faq' },
     ],
     withGuides: true,
   },
   {
     key: 'company',
     links: [
-      { key: 'about', to: 'about' },
-      { key: 'contact', to: 'contact' },
-      { key: 'privacy', to: 'privacy' },
-      { key: 'dataProtection', to: 'dataProtection' },
-      { key: 'distanceSales', to: 'distanceSales' },
+      { key: 'about', to: 'about', icon: Users },
+      { key: 'contact', to: 'contact', icon: Phone },
+      { key: 'privacy', to: 'privacy', icon: ShieldCheck },
+      { key: 'dataProtection', to: 'dataProtection', icon: FileLock },
+      { key: 'distanceSales', to: 'distanceSales', icon: FilePen },
     ],
   },
 ]

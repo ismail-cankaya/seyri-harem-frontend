@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Phone } from 'lucide-react'
+import { ArrowRight, Phone, type LucideIcon } from 'lucide-react'
 import { useGuidesQuery, useToursQuery } from '@/entities/api'
 import { startingPrice } from '@/entities/tour'
 import { upcomingTours } from '@/features/tours'
@@ -59,8 +59,9 @@ export function SiteMenu({
                 <LocalizedLink
                   to={item.to}
                   onClick={onNavigate}
-                  className="flex items-center gap-3 py-2.5 font-display text-2xl font-bold uppercase"
+                  className="group flex items-center gap-4 py-2.5 font-display text-2xl font-bold uppercase"
                 >
+                  <MenuIcon icon={item.icon} large />
                   {t(`nav.${item.label}`)}
                   {item.featured && <span aria-hidden className="size-2 rounded-full bg-accent" />}
                 </LocalizedLink>
@@ -129,6 +130,21 @@ export function SiteMenu({
   )
 }
 
+/** Icon tile beside a menu link; turns green with the link's hover. */
+function MenuIcon({ icon: Icon, large = false }: { icon: LucideIcon; large?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'grid shrink-0 place-items-center rounded-md bg-surface text-accent-ink transition-colors group-hover:bg-primary group-hover:text-on-primary',
+        large ? 'size-10' : 'size-9',
+      )}
+    >
+      <Icon className={large ? 'size-5' : 'size-4'} strokeWidth={1.75} />
+    </span>
+  )
+}
+
 function MenuColumn({ group, onNavigate }: { group: MenuGroup; onNavigate: () => void }) {
   const { t } = useTranslation()
   const titleId = `menu-group-${group.key}`
@@ -144,16 +160,22 @@ function MenuColumn({ group, onNavigate }: { group: MenuGroup; onNavigate: () =>
               to={link.to}
               query={link.query}
               onClick={onNavigate}
-              className="group -mx-2 flex flex-col rounded-md px-2 py-2 hover:bg-surface"
-            >
-              <span className="font-medium group-hover:text-primary">
-                {t(`menu.links.${link.key}`)}
-              </span>
-              {link.description && (
-                <span className="text-sm leading-snug text-ink-muted">
-                  {t(`menu.descriptions.${link.description}`)}
-                </span>
+              className={cn(
+                'group -mx-2 flex gap-3 rounded-md px-2 py-2 hover:bg-surface',
+                link.description ? 'items-start' : 'items-center',
               )}
+            >
+              <MenuIcon icon={link.icon} />
+              <span className="flex min-w-0 flex-col">
+                <span className="font-medium group-hover:text-primary">
+                  {t(`menu.links.${link.key}`)}
+                </span>
+                {link.description && (
+                  <span className="text-sm leading-snug text-ink-muted">
+                    {t(`menu.descriptions.${link.description}`)}
+                  </span>
+                )}
+              </span>
             </LocalizedLink>
           </li>
         ))}
