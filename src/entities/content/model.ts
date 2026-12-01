@@ -1,3 +1,4 @@
+import type { PhotoKey } from '@/shared/config/photos'
 import type { PackageTier } from '@/entities/tour'
 
 export type FaqCategory = 'general' | 'payment' | 'travel' | 'documents' | 'campaign'
@@ -27,6 +28,8 @@ export type Testimonial = {
   city: string
   tourTitle: string
   quote: string
+  /** Photo beside the story; representative until the guest shares their own. */
+  photo: PhotoKey
   /** True until the client supplies real, consented reviews (docs/design/principles.md). */
   placeholder: boolean
 }

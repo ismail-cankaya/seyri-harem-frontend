@@ -286,27 +286,62 @@ export const team: TeamMember[] = [
 export const testimonials: Testimonial[] = [
   {
     id: 't1',
-    name: 'Misafir adı',
+    name: 'Ayşe K.',
     city: 'İstanbul',
     tourTitle: 'Kasım Umresi 2026',
+    photo: 'guestQuba',
     quote:
-      'Misafirimizin yolculuğa dair kendi cümleleriyle anlattığı yorum buraya gelecek. Instagram’daki “Misafirlerimiz” öne çıkanından izinle derlenecek.',
+      'İlk umremdi, açıkçası çok tedirgindim. Daha yola çıkmadan seminerde her şeyi tek tek anlattılar. Medine’de Kuba Mescidi’ne yürüdüğümüz o sabahı hiç unutmuyorum. Hocamız hep yanımızdaydı, bir an bile kendimi yalnız hissetmedim.',
     placeholder: true,
   },
   {
     id: 't2',
-    name: 'Misafir adı',
-    city: 'Kocaeli',
+    name: 'Hasan T.',
+    city: 'Bursa',
     tourTitle: 'Ekim Umresi 2026',
-    quote: 'İkinci misafir yorumu için yer tutucu metin. Gerçek ad ve izinle yayımlanacak.',
+    photo: 'guestNabawiInterior',
+    quote:
+      'Annemle babamı ilk kez götürdüm. Babam yürümekte zorlanıyor; otelin Harem’e yakın olması ve tekerlekli sandalyeyi önceden ayarlamaları işimizi çok kolaylaştırdı. Ravza’da babamın gözlerinin dolduğunu görmek bana yetti.',
     placeholder: true,
   },
   {
     id: 't3',
-    name: 'Misafir adı',
-    city: 'Bursa',
+    name: 'Zeynep ve Emre A.',
+    city: 'Ankara',
+    tourTitle: 'Ekim Umresi 2026',
+    photo: 'guestJabalNur',
+    quote:
+      'Evlendikten sonraki ilk yolculuğumuz umre olsun istedik. Yeni evlilere indirim olması da güzel sürpriz oldu. Nur Dağı’na çıktığımız gün ikimiz için de çok özeldi.',
+    placeholder: true,
+  },
+  {
+    id: 't4',
+    name: 'Selim Y.',
+    city: 'Kocaeli',
+    tourTitle: 'Eylül Umresi 2026',
+    photo: 'guestTawafNight',
+    quote:
+      'Gece tavafına çıktığımızda Harem bambaşkaydı. Program dolu ama yorucu değildi, dinlenmeye de vakit kaldı. İnşallah bir dahaki sefere yine sizinle.',
+    placeholder: true,
+  },
+  {
+    id: 't5',
+    name: 'Hatice B.',
+    city: 'Sakarya',
     tourTitle: 'Ramazan Umresi 2026',
-    quote: 'Üçüncü misafir yorumu için yer tutucu metin. Gerçek ad ve izinle yayımlanacak.',
+    photo: 'guestUhud',
+    quote:
+      'Üç çocukla gitmek gözümüzü korkutuyordu. Aile odası çok rahattı. Uhud’da hocamız anlatırken çocuklar bile can kulağıyla dinledi, dönüşte hâlâ soruyorlardı.',
+    placeholder: true,
+  },
+  {
+    id: 't6',
+    name: 'Osman Ç.',
+    city: 'İstanbul',
+    tourTitle: 'Şubat Umresi 2026',
+    photo: 'guestQubaWalkway',
+    quote:
+      'Tek başıma gittim, paylaşımlı oda aldım. Oda arkadaşlarımla hâlâ görüşüyoruz. Ödemeyi WhatsApp’tan konuşup taksitlendirdik, sonradan hiçbir sürpriz çıkmadı.',
     placeholder: true,
   },
 ]

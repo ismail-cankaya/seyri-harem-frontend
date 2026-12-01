@@ -127,9 +127,18 @@ describe('home sections', () => {
     ).toBeInTheDocument()
   })
 
-  it('labels placeholder testimonials as samples', async () => {
+  it('shows six guest stories, labelled as samples with representative photos', async () => {
     renderRoute('/')
-    expect(await screen.findByText(i18n.t('home:testimonials.placeholderNote'))).toBeInTheDocument()
+    const section = await screen.findByRole('region', { name: i18n.t('home:testimonials.title') })
+    await within(section).findByText(/İlk umremdi/)
+    expect(within(section).getAllByRole('figure')).toHaveLength(6)
+    expect(
+      within(section).getAllByText(i18n.t('home:testimonials.representativePhoto')),
+    ).toHaveLength(6)
+    expect(within(section).getByText(i18n.t('home:testimonials.placeholder'))).toBeInTheDocument()
+    expect(
+      within(section).getByText(i18n.t('home:testimonials.placeholderNote')),
+    ).toBeInTheDocument()
   })
 
   it('previews four questions and links to the faq page', async () => {

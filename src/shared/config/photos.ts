@@ -167,6 +167,67 @@ export const photos = {
       source: `${COMMONS}Kaaba,_Makkah7.jpg`,
     },
   },
+  // Guest stories: representative photos until guests share their own (with consent).
+  guestQuba: {
+    src: '/images/guest-quba.webp',
+    width: 960,
+    height: 720,
+    credit: {
+      author: 'Kaliper1',
+      license: 'CC BY-SA 4.0',
+      source: `${COMMONS}Quba_Mosque_(2024).jpg`,
+    },
+  },
+  guestUhud: {
+    src: '/images/guest-uhud.webp',
+    width: 960,
+    height: 720,
+    credit: {
+      author: 'Tahir mq',
+      license: 'CC BY-SA 4.0',
+      source: `${COMMONS}Mount_Uhud_2.jpg`,
+    },
+  },
+  guestJabalNur: {
+    src: '/images/guest-jabal-nur.webp',
+    width: 960,
+    height: 720,
+    credit: {
+      author: 'Richard Mortel',
+      license: 'CC BY 2.0',
+      source: `${COMMONS}Jabal_al-Nur,_Mecca,_Saudi_Arabia_(2).jpg`,
+    },
+  },
+  guestNabawiInterior: {
+    src: '/images/guest-nabawi-interior.webp',
+    width: 960,
+    height: 720,
+    credit: {
+      author: 'Richard Mortel',
+      license: 'CC BY 2.0',
+      source: `${COMMONS}Interior_of_the_Prophet%27s_Mosque,_Madinah,_Saudi_Arabia.jpg`,
+    },
+  },
+  guestTawafNight: {
+    src: '/images/guest-tawaf-night.webp',
+    width: 960,
+    height: 720,
+    credit: {
+      author: 'Basheer Olakara',
+      license: 'CC BY 2.0',
+      source: `${COMMONS}Masjid_al-Haram,_Tawaf_20092012_1130PM_(8008466944).jpg`,
+    },
+  },
+  guestQubaWalkway: {
+    src: '/images/guest-quba-walkway.webp',
+    width: 960,
+    height: 720,
+    credit: {
+      author: 'Kaliper1',
+      license: 'CC BY-SA 4.0',
+      source: `${COMMONS}Quba_Mosque_Wall_Walkway.jpg`,
+    },
+  },
 } satisfies Record<string, Photo>
 
 export type PhotoKey = keyof typeof photos

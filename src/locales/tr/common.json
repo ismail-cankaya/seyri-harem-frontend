@@ -144,6 +144,12 @@
     "packageComfort": "Mescid-i Nebevi, Yeşil Kubbe geniş açı",
     "packagePremium": "Kâbe kapısı ve kisve yakın plan",
     "vuslatNabawiNight": "Gece ışıklar altında Mescid-i Nebevi, Yeşil Kubbe ve minareler",
-    "trustKaabaNight": "Gece Kâbe avlusunda ihramlı hacılar ve aileler, arkada saat kulesi"
+    "trustKaabaNight": "Gece Kâbe avlusunda ihramlı hacılar ve aileler, arkada saat kulesi",
+    "guestQuba": "Medine’de beyaz minareleriyle Kuba Mescidi ve avludaki ziyaretçiler",
+    "guestUhud": "Medine’de Uhud Dağı ve önündeki meydan",
+    "guestJabalNur": "Mekke’de Hira Mağarası’nın bulunduğu Nur Dağı",
+    "guestNabawiInterior": "Mescid-i Nebevi’nin çizgili kemerleri ve içerisi",
+    "guestTawafNight": "Gece Mescid-i Haram’da Kâbe’nin çevresinde tavaf eden kalabalık",
+    "guestQubaWalkway": "Kuba Mescidi’nin duvarı boyunca yürüyen ihramlı bir ziyaretçi"
   }
 }
