@@ -2,7 +2,8 @@
   "brand": {
     "name": "Seyr-i Harem",
     "suffix": "Turizm",
-    "tagline": "Birlikte Vuslata Yolculuk"
+    "tagline": "Birlikte Vuslata Yolculuk",
+    "logoAlt": "Seyr-i Harem Turizm anasayfa"
   },
   "actions": {
     "close": "Kapat",

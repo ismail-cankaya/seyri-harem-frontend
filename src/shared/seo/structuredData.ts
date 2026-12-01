@@ -7,6 +7,7 @@ export function travelAgencyJsonLd() {
     '@type': 'TravelAgency',
     name: site.legalName,
     url: site.url,
+    logo: `${site.url}/brand/logo.png`,
     telephone: site.phone.e164,
     email: site.email,
     address: {

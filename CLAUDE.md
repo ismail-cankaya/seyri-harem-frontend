@@ -54,7 +54,7 @@ Kural: `../seyri-harem-docs/adr/0006-localized-routes.md`.
 ## Veri
 
 - UI veriyi yalnızca `@/entities/api` içindeki TanStack Query hook'larından alır; `fetch` bileşen içinde çağrılmaz. API istemcisi alan tiplerini kullandığı için `shared` değil `entities` katmanındadır.
-- Adaptör `VITE_API_MODE` ile seçilir ve ilk çağrıda lazy yüklenir: `mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock veri ilk yükleme paketine girmemeli. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 3'te eklenir).
+- Adaptör `VITE_API_MODE` ile seçilir ve ilk çağrıda lazy yüklenir: `mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock veri ilk yükleme paketine girmemeli. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 5'te eklenir).
 - Telefon, WhatsApp, adres, e-posta ve sosyal linkler yalnızca `shared/config/site.ts` içinde tanımlanır; `tel:` ve `wa.me` linkleri bu dosyadan üretilir.
 - Tarih ve para birimi `Intl` ile `tr-TR` biçiminde gösterilir. Geçmiş tarihli turlar listelerde gösterilmez.
 - Rezervasyon durumları, referans kodu biçimi ve ödeme talimatı tipleri `../seyri-harem-docs/adr/0003-booking-and-payment.md`; takvim, oda modu (`selectable` / `fixed`), oda envanteri ve müsaitlik kuralları `../seyri-harem-docs/adr/0005-hotel-style-booking-and-rooms.md` dosyasındadır. Müsaitlik ve fiyat yalnızca `entities` içindeki saf fonksiyonlarla hesaplanır; site ve admin aynı fonksiyonu kullanır. Ödeme adımı `instruction.type` değerine göre bir bileşen kayıt tablosundan çizilir; yeni ödeme yöntemi = yeni bileşen + kayıt.

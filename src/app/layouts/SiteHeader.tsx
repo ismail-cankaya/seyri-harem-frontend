@@ -7,7 +7,7 @@ import { site, telHref } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
 import { LocalizedLink, LocalizedNavLink, type RouteKey } from '@/shared/routing'
 import { buttonClasses, Container, Sheet } from '@/shared/ui'
-import { Wordmark } from './Wordmark'
+import { Logo } from './Logo'
 
 const NAV_ITEMS: Array<{
   to: RouteKey
@@ -40,7 +40,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       )}
     >
       <Container className="flex h-18 items-center gap-6">
-        <Wordmark inverse={clear} />
+        <Logo inverse={clear} className="h-11 md:h-12" />
 
         <nav aria-label={t('nav.label')} className="ml-6 hidden lg:block">
           <ul className="flex gap-7 text-[0.9375rem]">
