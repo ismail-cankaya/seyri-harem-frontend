@@ -47,7 +47,8 @@ export function JourneyRoute() {
   const pathRef = useRef<SVGPathElement>(null)
   const [geometry, setGeometry] = useState<Geometry | null>(null)
   const [marker, setMarker] = useState<Marker | null>(null)
-  const { progress, reached } = useScrollProgress(boxRef, nodes)
+  // The line sits 10% below the middle, so each stop lights up a little before it reaches the centre.
+  const { progress, reached } = useScrollProgress(boxRef, nodes, 0.6)
 
   // Thread the road through the node centres, bending only in the gaps between rows.
   useLayoutEffect(() => {
