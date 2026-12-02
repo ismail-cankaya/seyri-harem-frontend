@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { startSmoothScroll } from '@/shared/lib/smoothScroll'
 import { useLocalizedHref } from '@/shared/routing'
 import { AnnouncementBar } from './AnnouncementBar'
 import { FloatingWhatsApp } from './FloatingWhatsApp'
@@ -13,6 +15,8 @@ export function SiteLayout() {
   const localizedHref = useLocalizedHref()
   // The home page opens with a full-screen photo; the header floats over it (Europe site).
   const overlay = pathname === localizedHref('home')
+  // Eased wheel scrolling on the visitor site; the admin panel keeps native scrolling.
+  useEffect(() => startSmoothScroll(), [])
   return (
     <div className="flex min-h-dvh flex-col">
       <a

@@ -6,6 +6,7 @@ import { useSessionQuery } from '@/entities/api'
 import { useScrolled } from '@/shared/hooks/useScrolled'
 import { site, telHref } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
+import { lockScroll } from '@/shared/lib/smoothScroll'
 import { LocalizedLink, LocalizedNavLink } from '@/shared/routing'
 import { buttonClasses, Container } from '@/shared/ui'
 import { Logo } from './Logo'
@@ -35,8 +36,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
   useEffect(() => {
     if (!menuOpen) return
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       event.preventDefault()
@@ -46,7 +46,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = overflow
+      unlock()
     }
   }, [menuOpen])
 
