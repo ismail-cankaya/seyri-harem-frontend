@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { PHOTO_KEYS, photos } from '@/shared/config/photos'
 import { site, telHref, whatsappHref } from '@/shared/config/site'
+import { consentStore } from '@/shared/lib/consent'
 import { LocalizedLink, type RouteKey } from '@/shared/routing'
 import { Container } from '@/shared/ui'
 import { Logo } from './Logo'
@@ -113,6 +114,20 @@ export function SiteFooter() {
                 <LocalizedLink to="distanceSales" className="hover:text-on-primary">
                   {t('footer.distanceSales')}
                 </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink to="cookiePolicy" className="hover:text-on-primary">
+                  {t('footer.cookiePolicy')}
+                </LocalizedLink>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => consentStore.reopen()}
+                  className="hover:text-on-primary"
+                >
+                  {t('footer.cookiePreferences')}
+                </button>
               </li>
             </ul>
           </nav>

@@ -4,6 +4,7 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { startSmoothScroll } from '@/shared/lib/smoothScroll'
 import { useLocalizedHref } from '@/shared/routing'
 import { AnnouncementBar } from './AnnouncementBar'
+import { ConsentBar } from './ConsentBar'
 import { FloatingWhatsApp } from './FloatingWhatsApp'
 import { RouteMeta } from './RouteMeta'
 import { SiteFooter } from './SiteFooter'
@@ -35,6 +36,7 @@ export function SiteLayout() {
       </main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <ConsentBar />
       <ScrollRestoration />
     </div>
   )

@@ -53,7 +53,8 @@
     "contact": "İletişim",
     "privacy": "Gizlilik politikası",
     "dataProtection": "KVKK aydınlatma metni",
-    "distanceSales": "Mesafeli satış sözleşmesi"
+    "distanceSales": "Mesafeli satış sözleşmesi",
+    "cookiePolicy": "Çerez politikası"
   },
   "skipToContent": "İçeriğe geç",
   "breadcrumbs": "Bulunduğunuz yer",
@@ -90,7 +91,8 @@
       "contact": "İletişim",
       "privacy": "Gizlilik politikası",
       "dataProtection": "KVKK aydınlatma metni",
-      "distanceSales": "Mesafeli satış sözleşmesi"
+      "distanceSales": "Mesafeli satış sözleşmesi",
+      "cookiePolicy": "Çerez politikası"
     },
     "descriptions": {
       "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
@@ -138,7 +140,9 @@
     "instagram": "Instagram",
     "credits": "Fotoğraf kaynakları",
     "creditsIntro": "Fotoğraflar Wikimedia Commons üzerinden, belirtilen lisanslarla kullanılmıştır.",
-    "creditItem": "{{alt}}: {{author}}, {{license}}"
+    "creditItem": "{{alt}}: {{author}}, {{license}}",
+    "cookiePolicy": "Çerez politikası",
+    "cookiePreferences": "Çerez tercihleri"
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",
@@ -159,5 +163,18 @@
     "guestNabawiInterior": "Mescid-i Nebevi’nin çizgili kemerleri ve içerisi",
     "guestTawafNight": "Gece Mescid-i Haram’da Kâbe’nin çevresinde tavaf eden kalabalık",
     "guestQubaWalkway": "Kuba Mescidi’nin duvarı boyunca yürüyen ihramlı bir ziyaretçi"
+  },
+  "consent": {
+    "title": "Çerezler hakkında kısa bir not",
+    "body": "Site, oturumunuz ve rezervasyon taslağınız için gerekli çerezleri kullanır. Harita gibi dış içerikler kendi çerezlerini bırakır; onları siz izin verirseniz yükleriz.",
+    "policy": "Çerez politikası",
+    "acceptAll": "Tümüne izin ver",
+    "necessaryOnly": "Yalnızca gerekli",
+    "preferences": "Tercihler",
+    "save": "Seçimimi kaydet",
+    "necessary": "Gerekli çerezler",
+    "necessaryHint": "Oturum ve rezervasyon için şart; kapatılamaz.",
+    "media": "Harita ve dış içerikler",
+    "mediaHint": "İletişim sayfasındaki Google Haritalar."
   }
 }

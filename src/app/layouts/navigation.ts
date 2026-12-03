@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Cookie,
   CalendarDays,
   FileLock,
   FilePen,
@@ -47,6 +48,7 @@ export type MenuLinkKey =
   | 'privacy'
   | 'dataProtection'
   | 'distanceSales'
+  | 'cookiePolicy'
 
 /** Links that carry a one-line description (`menu.descriptions`). */
 export type DescribedLinkKey = 'allTours' | 'byPackage' | 'byDate' | 'lookup' | 'guides' | 'faq'
@@ -105,6 +107,7 @@ export const MENU_GROUPS: MenuGroup[] = [
       { key: 'privacy', to: 'privacy', icon: ShieldCheck },
       { key: 'dataProtection', to: 'dataProtection', icon: FileLock },
       { key: 'distanceSales', to: 'distanceSales', icon: FilePen },
+      { key: 'cookiePolicy', to: 'cookiePolicy', icon: Cookie },
     ],
   },
 ]

@@ -41,7 +41,10 @@
     "hoursValue": "Her gün {{opens}}–{{closes}}",
     "instagram": "Instagram",
     "map": "Seyr-i Harem Turizm ofisinin haritadaki konumu",
-    "directions": "Yol tarifi al"
+    "directions": "Yol tarifi al",
+    "mapConsent": "Harita Google tarafından gösterilir ve çerez bırakır. Yüklemek için izninizi istiyoruz.",
+    "loadMap": "Haritayı yükle",
+    "openMaps": "Google Haritalar’da aç"
   },
   "legal": {
     "draft": "Taslak: Bu metin, şirketin hukuk danışmanı tarafından hazırlanacak metinle değiştirilecektir. Aşağıdaki başlıklar metnin kapsayacağı konuları gösterir.",
@@ -69,7 +72,15 @@
         "Cayma hakkı ve iptal koşulları",
         "Tur programında değişiklik",
         "Uyuşmazlıkların çözümü"
+      ],
+      "cookiePolicy": [
+        "Çerez nedir",
+        "Kullandığımız gerekli çerezler",
+        "Harita ve dış içerik çerezleri",
+        "Tercihlerinizi nasıl değiştirirsiniz",
+        "Bize nasıl ulaşırsınız"
       ]
-    }
+    },
+    "changeCookies": "Çerez tercihlerimi değiştir"
   }
 }

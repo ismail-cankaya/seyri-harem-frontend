@@ -26,6 +26,7 @@ export const ROUTE_KEYS = [
   'privacy',
   'dataProtection',
   'distanceSales',
+  'cookiePolicy',
 ] as const
 
 export type RouteKey = (typeof ROUTE_KEYS)[number]
@@ -54,5 +55,6 @@ export const ROUTE_PATHS: Record<Locale, Record<RouteKey, string>> = {
     privacy: '/gizlilik-politikasi',
     dataProtection: '/kvkk-aydinlatma-metni',
     distanceSales: '/mesafeli-satis-sozlesmesi',
+    cookiePolicy: '/cerez-politikasi',
   },
 }

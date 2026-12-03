@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useConsent } from '@/shared/hooks/useConsent'
 import { site, telHref, whatsappHref } from '@/shared/config/site'
-import { buttonClasses, Container } from '@/shared/ui'
+import { Button, buttonClasses, Container } from '@/shared/ui'
 
 const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(
   `${site.address.street}, ${site.address.district}, ${site.address.city}`,
@@ -90,14 +92,47 @@ export function ContactPage() {
         </address>
       </div>
       <div className="lg:col-span-6 lg:col-start-7">
-        <iframe
-          title={t('contact.map')}
-          src={MAP_EMBED}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="aspect-[4/5] w-full rounded-xl border border-border bg-surface md:aspect-square"
-        />
+        <OfficeMap />
       </div>
     </Container>
+  )
+}
+
+/**
+ * Google Maps sets its own cookies, so the embed loads only with media consent or after the
+ * visitor asks for it on this page (cookie bar, phase 4).
+ */
+function OfficeMap() {
+  const { t } = useTranslation('pages')
+  const { choice } = useConsent()
+  const [requested, setRequested] = useState(false)
+  const frame = 'aspect-[4/5] w-full rounded-xl border border-border bg-surface md:aspect-square'
+
+  if (choice?.media || requested) {
+    return (
+      <iframe
+        title={t('contact.map')}
+        src={MAP_EMBED}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        className={frame}
+      />
+    )
+  }
+  return (
+    <div className={`${frame} flex flex-col items-center justify-center gap-4 p-8 text-center`}>
+      <p className="max-w-xs text-ink-muted">{t('contact.mapConsent')}</p>
+      <Button variant="outline" onClick={() => setRequested(true)}>
+        {t('contact.loadMap')}
+      </Button>
+      <a
+        href={site.mapsUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="text-sm text-accent-ink underline underline-offset-4"
+      >
+        {t('contact.openMaps')}
+      </a>
+    </div>
   )
 }

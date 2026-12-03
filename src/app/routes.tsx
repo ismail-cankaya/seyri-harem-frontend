@@ -34,6 +34,7 @@ const pages: Record<RouteKey, PageLoader> = {
   privacy: () => import('@/features/legal').then((m) => m.PrivacyPage),
   dataProtection: () => import('@/features/legal').then((m) => m.DataProtectionPage),
   distanceSales: () => import('@/features/legal').then((m) => m.DistanceSalesPage),
+  cookiePolicy: () => import('@/features/legal').then((m) => m.CookiePolicyPage),
 }
 
 /** Pages that need a signed-in user. */
