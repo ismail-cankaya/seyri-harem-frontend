@@ -16,6 +16,8 @@ Her commit'ten önce yeşil olmalı:
 npm run check
 ```
 
+`check` build almaz; `sitemap.xml` ve paket boyutu için ayrıca `npm run build` çalıştırılır.
+
 Bir UI değişikliği ayrıca `npm run dev` ile 375 px ve 1440 px genişlikte tarayıcıda kontrol edilir. Definition of Done ve git kuralları: `../seyri-harem-docs/workflow.md`.
 
 ## Mimari (ADR-0002, ADR-0004)
@@ -23,13 +25,14 @@ Bir UI değişikliği ayrıca `npm run dev` ile 375 px ve 1440 px genişlikte ta
 ```
 src/app/              ziyaretçi uygulama kabuğu: provider'lar, router, layout
 src/features/         ziyaretçi iş alanları: home, tours, booking, auth, account,
-                      guides, faq, about, contact, legal (paketler Faz 2'de tours içine taşındı)
+                      guides, faq, about, contact, legal, team, gallery, groups
+                      (paketler Faz 2'de tours içine taşındı)
   <feature>/api  model  ui  pages  index.ts
 src/admin/            admin kabuğu (/admin, ayrı lazy bundle)
   features/<ad>/      dashboard, calendar, bookings, tours, manifest, rooming, payments, customers,
                       content, settings
 src/entities/         iki tarafın paylaştığı alan modelleri ve saf hesaplar: tour, booking,
-                      passenger, payment, user, content (müsaitlik, fiyatlama, durum geçişi)
+                      passenger, payment, user, content, lead (müsaitlik, fiyatlama, durum geçişi)
   api/                API istemcisi (mock/http adaptör) ve ortak TanStack Query hook'ları
 src/shared/           iş alanından bağımsız: ui, lib, hooks, config, routing, i18n, seo
 src/locales/tr/       görünen metinler
@@ -54,7 +57,7 @@ Kural: `../seyri-harem-docs/adr/0006-localized-routes.md`.
 ## Veri
 
 - UI veriyi yalnızca `@/entities/api` içindeki TanStack Query hook'larından alır; `fetch` bileşen içinde çağrılmaz. API istemcisi alan tiplerini kullandığı için `shared` değil `entities` katmanındadır.
-- Adaptör `VITE_API_MODE` ile seçilir ve ilk çağrıda lazy yüklenir: `mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock veri ilk yükleme paketine girmemeli. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 5'te eklenir).
+- Adaptör `VITE_API_MODE` ile seçilir ve ilk çağrıda lazy yüklenir: `mock` fixture'ları (`src/mocks/`), `http` Laravel API'sini (`/api/v1`) okur. Mock veri ilk yükleme paketine girmemeli. Mock verinin şekli backend sözleşmesiyle aynı tutulur (`../seyri-harem-docs/api-contract.md`, Faz 6'da eklenir).
 - Telefon, WhatsApp, adres, e-posta ve sosyal linkler yalnızca `shared/config/site.ts` içinde tanımlanır; `tel:` ve `wa.me` linkleri bu dosyadan üretilir.
 - Tarih ve para birimi `Intl` ile `tr-TR` biçiminde gösterilir. Geçmiş tarihli turlar listelerde gösterilmez.
 - Rezervasyon durumları, referans kodu biçimi ve ödeme talimatı tipleri `../seyri-harem-docs/adr/0003-booking-and-payment.md`; takvim, oda modu (`selectable` / `fixed`), oda envanteri ve müsaitlik kuralları `../seyri-harem-docs/adr/0005-hotel-style-booking-and-rooms.md` dosyasındadır. Müsaitlik ve fiyat yalnızca `entities` içindeki saf fonksiyonlarla hesaplanır; site ve admin aynı fonksiyonu kullanır. Ödeme adımı `instruction.type` değerine göre bir bileşen kayıt tablosundan çizilir; yeni ödeme yöntemi = yeni bileşen + kayıt.
