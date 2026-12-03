@@ -1,0 +1,14 @@
+{
+  "name": "Seyr-i Harem Turizm",
+  "short_name": "Seyr-i Harem",
+  "description": "İstanbul'dan rehber hoca eşliğinde umre turları.",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3f2ed",
+  "theme_color": "#12402f",
+  "icons": [
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

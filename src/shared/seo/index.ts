@@ -1,2 +1,10 @@
+export { NOINDEX_ROUTES, REDIRECT_ROUTES } from './indexing'
 export { PageMeta } from './PageMeta'
-export { faqPageJsonLd, touristTripJsonLd, travelAgencyJsonLd } from './structuredData'
+export {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  crumbsToSchema,
+  faqPageJsonLd,
+  touristTripJsonLd,
+  travelAgencyJsonLd,
+} from './structuredData'

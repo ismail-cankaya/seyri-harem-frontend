@@ -1,5 +1,6 @@
 export { Accordion, type AccordionItem } from './Accordion'
 export { Badge, type BadgeTone } from './Badge'
+export { Breadcrumbs, type Crumb } from './Breadcrumbs'
 export { Button } from './Button'
 export { buttonClasses, type ButtonSize, type ButtonVariant } from './buttonClasses'
 export { Card } from './Card'

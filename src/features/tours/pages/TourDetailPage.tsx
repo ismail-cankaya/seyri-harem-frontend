@@ -1,17 +1,18 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearchParams } from 'react-router'
-import { Check, ChevronLeft, Minus } from 'lucide-react'
+import { Check, Minus } from 'lucide-react'
 import { ApiError, useTourQuery } from '@/entities/api'
 import { AvailabilityBadge } from '@/entities/booking'
 import { isBookable, startingPrice } from '@/entities/tour'
 import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
-import { LocalizedLink } from '@/shared/routing'
-import { Container, NotFound, PhotoPlaceholder } from '@/shared/ui'
+import { Breadcrumbs, Container, NotFound, PhotoPlaceholder, type Crumb } from '@/shared/ui'
 import { site } from '@/shared/config/site'
 import { href } from '@/shared/routing'
-import { PageMeta, touristTripJsonLd } from '@/shared/seo'
+import { breadcrumbJsonLd, crumbsToSchema, PageMeta, touristTripJsonLd } from '@/shared/seo'
+import { PACKAGE_PHOTOS } from '../model/packages'
+import { photos } from '@/shared/config/photos'
 import { parseSearch } from '../model/search'
 import { BookingPanel } from '../ui/BookingPanel'
 import { RoomCards } from '../ui/RoomCards'
@@ -28,7 +29,7 @@ function Block({ title, children, id }: { title: string; children: ReactNode; id
 }
 
 export function TourDetailPage() {
-  const { t } = useTranslation(['tourDetail', 'domain'])
+  const { t } = useTranslation(['tourDetail', 'domain', 'common'])
   const { slug = '' } = useParams()
   const [params] = useSearchParams()
   const { data: tour, error, isPending } = useTourQuery(slug)
@@ -48,17 +49,25 @@ export function TourDetailPage() {
   const deposit = price !== null ? Math.round(price * tour.depositRate) : 0
   const installment = price !== null ? Math.round((price - deposit) / tour.installmentCount) : 0
   const search = parseSearch(params)
+  const path = href('tourDetail', { slug: tour.slug })
+  const crumbs: Crumb[] = [
+    { label: t('common:pages.home'), to: 'home' },
+    { label: t('common:pages.tours'), to: 'tours' },
+    { label: tour.title },
+  ]
 
   return (
     <article className="pb-24 lg:pb-0">
       <PageMeta
         title={`${tour.title}, ${formatDateRange(tour.startDate, tour.endDate)}`}
         description={tour.summary}
+        image={photos[PACKAGE_PHOTOS[tour.packageTier]].src}
         jsonLd={[
+          breadcrumbJsonLd(crumbsToSchema(crumbs, path)),
           touristTripJsonLd({
             name: tour.title,
             description: tour.summary,
-            url: `${site.url}${href('tourDetail', { slug: tour.slug })}`,
+            url: `${site.url}${path}`,
             startDate: tour.startDate,
             endDate: tour.endDate,
             lowPrice: price,
@@ -68,13 +77,7 @@ export function TourDetailPage() {
         ]}
       />
       <Container className="pt-8 md:pt-12">
-        <LocalizedLink
-          to="tours"
-          className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink"
-        >
-          <ChevronLeft aria-hidden className="size-4" />
-          {t('back')}
-        </LocalizedLink>
+        <Breadcrumbs items={crumbs} />
 
         <header className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
