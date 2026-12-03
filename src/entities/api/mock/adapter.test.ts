@@ -131,3 +131,21 @@ describe('mock tour fixtures', () => {
     }
   })
 })
+
+describe('mock leads', () => {
+  it('stores a request as new with a short number', async () => {
+    const lead = await mockApi.createLead({
+      kind: 'callback',
+      fullName: 'Ayşe Yılmaz',
+      phone: '+905321112233',
+      preferredTime: 'evening',
+      consent: true,
+    })
+    expect(lead.number).toMatch(/^T-[A-Z2-9]{6}$/)
+    expect(lead).toMatchObject({ status: 'new', source: 'web', kind: 'callback' })
+    const stored = JSON.parse(window.localStorage.getItem('sh-mock-db-v1')!) as {
+      leads: Array<{ number: string }>
+    }
+    expect(stored.leads.map((item) => item.number)).toEqual([lead.number])
+  })
+})

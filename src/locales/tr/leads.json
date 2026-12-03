@@ -1,0 +1,45 @@
+{
+  "submit": "Gönder",
+  "sending": "Gönderiliyor…",
+  "fields": {
+    "fullName": "Adınız soyadınız",
+    "phone": "Cep telefonunuz",
+    "phoneHint": "Sizi bu numaradan arayacağız.",
+    "email": "E-posta (isteğe bağlı)",
+    "preferredTime": "Sizi ne zaman arayalım?",
+    "subject": "Konu",
+    "message": "Mesajınız",
+    "guests": "Kaç kişi?",
+    "month": "Hangi ay gitmek istersiniz?",
+    "anyMonth": "Fark etmez",
+    "package": "Paket",
+    "anyPackage": "Fark etmez",
+    "organization": "Kurum ya da topluluk adı",
+    "organizationHint": "Dernek, cami cemaati, şirket ya da arkadaş grubu.",
+    "note": "Eklemek istedikleriniz (isteğe bağlı)"
+  },
+  "preferredTimes": {
+    "any": "Fark etmez",
+    "morning": "Sabah (09.00–12.00)",
+    "afternoon": "Öğleden sonra (12.00–17.00)",
+    "evening": "Akşam (17.00–21.00)"
+  },
+  "consent": "<notice>KVKK aydınlatma metnini</notice> okudum; bu talep için benimle iletişime geçilmesini kabul ediyorum.",
+  "errors": {
+    "fullName": "Adınızı ve soyadınızı yazın.",
+    "phone": "Cep telefonunuzu 05xx xxx xx xx biçiminde yazın.",
+    "email": "E-posta adresini kontrol edin ya da boş bırakın.",
+    "consent": "Devam etmek için aydınlatma metnini onaylayın.",
+    "subject": "Bir konu seçin.",
+    "message": "Kısaca ne sormak istediğinizi yazın.",
+    "guests": "Kişi sayısını yazın.",
+    "organization": "Kurumun ya da grubun adını yazın.",
+    "submit": "Talebiniz gönderilemedi. Biraz sonra tekrar deneyin ya da WhatsApp'tan yazın."
+  },
+  "success": {
+    "title": "Talebinizi aldık",
+    "body": "Talep numaranız {{number}}. Her gün {{opens}}–{{closes}} arasında sizi arıyoruz; çoğu zaman aynı gün dönüyoruz.",
+    "whatsapp": "Beklemeden WhatsApp'tan yazın",
+    "whatsappMessage": "Merhaba, {{number}} numaralı talebim hakkında yazıyorum."
+  }
+}

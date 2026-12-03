@@ -14,6 +14,7 @@ import type {
   TeamMember,
   Testimonial,
 } from '@/entities/content'
+import type { Lead, LeadInput } from '@/entities/lead'
 import type { Passenger } from '@/entities/passenger'
 import type { PaymentInstruction } from '@/entities/payment'
 import type { Tour } from '@/entities/tour'
@@ -93,4 +94,7 @@ export type ApiClient = {
   listPackages(): Promise<PackageInfo[]>
   listTeam(): Promise<TeamMember[]>
   listTestimonials(): Promise<Testimonial[]>
+
+  /** A request from one of the site's lead forms (phase 4). */
+  createLead(input: LeadInput): Promise<Lead>
 }
