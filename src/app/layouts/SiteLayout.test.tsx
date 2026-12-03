@@ -1,5 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+// Test-only: change what the mock API returns.
+import { mockApi } from '@/entities/api/mock/adapter'
 import { i18n } from '@/shared/i18n'
 import { renderRoute } from '@/test/renderRoute'
 
@@ -93,6 +95,24 @@ describe('SiteLayout', () => {
     await userEvent.click(
       await screen.findByRole('button', { name: i18n.t('announcement.dismiss') }),
     )
-    expect(screen.queryByText(i18n.t('announcement.text'))).not.toBeInTheDocument()
+    expect(screen.queryByText(/50 \$ indirim/)).not.toBeInTheDocument()
+  })
+
+  it('shows the campaign strip only while a campaign is set', async () => {
+    const real = await mockApi.getSettings()
+    vi.spyOn(mockApi, 'getSettings').mockResolvedValue({ ...real, announcement: null })
+    renderHome()
+    // The page heading renders after the (immediately resolved) settings request.
+    await screen.findByRole('heading', { level: 1 })
+    expect(
+      screen.queryByRole('button', { name: i18n.t('announcement.dismiss') }),
+    ).not.toBeInTheDocument()
+    vi.restoreAllMocks()
+  })
+
+  it('shows a dismissed strip again for a new campaign', async () => {
+    window.sessionStorage.setItem('sh-announcement-dismissed', 'eski-kampanya')
+    renderHome()
+    expect(await screen.findByText(/50 \$ indirim/)).toBeInTheDocument()
   })
 })

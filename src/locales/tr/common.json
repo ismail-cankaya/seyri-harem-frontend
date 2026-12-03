@@ -111,8 +111,6 @@
     "whatsapp": "WhatsApp'tan yazın"
   },
   "announcement": {
-    "text": "24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim var.",
-    "link": "Kampanya koşulları",
     "dismiss": "Kampanya şeridini kapat"
   },
   "whatsapp": {
@@ -142,7 +140,14 @@
     "creditsIntro": "Fotoğraflar Wikimedia Commons üzerinden, belirtilen lisanslarla kullanılmıştır.",
     "creditItem": "{{alt}}: {{author}}, {{license}}",
     "cookiePolicy": "Çerez politikası",
-    "cookiePreferences": "Çerez tercihleri"
+    "cookiePreferences": "Çerez tercihleri",
+    "social": "Bizi takip edin",
+    "socialNames": {
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "facebook": "Facebook"
+    }
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",

@@ -1,4 +1,4 @@
-import { site } from '@/shared/config/site'
+import { site, socialLinks } from '@/shared/config/site'
 import { href, type RouteKey, type RouteParams } from '@/shared/routing'
 
 /** schema.org TravelAgency for the whole site (rendered on the home page). */
@@ -23,7 +23,7 @@ export function travelAgencyJsonLd() {
       addressCountry: site.address.country,
     },
     openingHours: `Mo-Su ${site.hours.opens}-${site.hours.closes}`,
-    sameAs: [site.social.instagram],
+    sameAs: socialLinks().map((link) => link.url),
   }
 }
 

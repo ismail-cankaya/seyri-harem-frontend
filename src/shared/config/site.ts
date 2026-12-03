@@ -24,12 +24,27 @@ export const site = {
   social: {
     instagram: 'https://www.instagram.com/seyriharem_turizm/',
     instagramHandle: '@seyriharem_turizm',
+    /** TODO(client): the accounts below; links appear only once a value is set. */
+    tiktok: null as string | null,
+    youtube: null as string | null,
+    facebook: null as string | null,
   },
   /** TODO(client): TÜRSAB licence number. Rendered as a placeholder while null. */
   tursabNumber: null as string | null,
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Kaynarca+Mah.+%C3%9C%C3%A7ta%C5%9F+Sk.+No%3A4%2FA+Pendik+%C4%B0stanbul',
 } as const
+
+export type SocialNetwork = 'instagram' | 'tiktok' | 'youtube' | 'facebook'
+
+/** Social accounts that exist, in display order. */
+export function socialLinks(): Array<{ network: SocialNetwork; url: string }> {
+  const networks: SocialNetwork[] = ['instagram', 'tiktok', 'youtube', 'facebook']
+  return networks.flatMap((network) => {
+    const url = site.social[network]
+    return url ? [{ network, url }] : []
+  })
+}
 
 export function telHref(): string {
   return `tel:${site.phone.e164}`

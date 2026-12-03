@@ -8,7 +8,11 @@ import type {
 } from '@/entities/content'
 
 export const settings: SiteSettings = {
-  announcement: null,
+  announcement: {
+    id: 'genc-ogrenci-yeni-evli-2026',
+    text: '24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim var.',
+    link: { label: 'Kampanya koşulları', to: 'faq', hash: 'kampanya' },
+  },
   holdHours: 48,
   paymentMethods: { whatsapp: true, bankTransfer: false, online: false },
 }

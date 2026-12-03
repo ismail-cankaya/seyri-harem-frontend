@@ -1,5 +1,6 @@
 import type { PhotoKey } from '@/shared/config/photos'
 import type { PackageTier } from '@/entities/tour'
+import type { RouteKey } from '@/shared/routing'
 
 export type FaqCategory = 'general' | 'payment' | 'travel' | 'documents' | 'campaign'
 
@@ -49,8 +50,16 @@ export type TeamMember = {
   bio: string
 }
 
+/** Campaign strip above the header, edited in the admin panel. */
+export type Announcement = {
+  /** Changes with every new campaign so a dismissed strip shows again for the next one. */
+  id: string
+  text: string
+  link?: { label: string; to: RouteKey; hash?: string }
+}
+
 export type SiteSettings = {
-  announcement: string | null
+  announcement: Announcement | null
   holdHours: number
   paymentMethods: { whatsapp: boolean; bankTransfer: boolean; online: boolean }
 }

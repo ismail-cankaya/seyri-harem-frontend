@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { PHOTO_KEYS, photos } from '@/shared/config/photos'
-import { site, telHref, whatsappHref } from '@/shared/config/site'
+import { site, socialLinks, telHref, whatsappHref } from '@/shared/config/site'
 import { consentStore } from '@/shared/lib/consent'
 import { LocalizedLink, type RouteKey } from '@/shared/routing'
 import { Container } from '@/shared/ui'
@@ -84,14 +84,17 @@ export function SiteFooter() {
           <span className="text-on-primary-muted tabular">
             {t('footer.hours', { opens: site.hours.opens, closes: site.hours.closes })}
           </span>
-          <a
-            href={site.social.instagram}
-            className="hover:text-accent"
-            rel="noreferrer"
-            target="_blank"
-          >
-            {t('footer.instagram')} {site.social.instagramHandle}
-          </a>
+          <ul aria-label={t('footer.social')} className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            {socialLinks().map(({ network, url }) => (
+              <li key={network}>
+                <a href={url} className="hover:text-accent" rel="noreferrer" target="_blank">
+                  {network === 'instagram'
+                    ? `${t('footer.instagram')} ${site.social.instagramHandle}`
+                    : t(`footer.socialNames.${network}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
         </address>
       </Container>
 
