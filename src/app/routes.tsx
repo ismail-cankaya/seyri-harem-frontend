@@ -29,6 +29,7 @@ const pages: Record<RouteKey, PageLoader> = {
   accountProfile: () => import('@/features/account').then((m) => m.AccountProfilePage),
   guides: () => import('@/features/guides').then((m) => m.GuidesPage),
   guideDetail: () => import('@/features/guides').then((m) => m.GuideDetailPage),
+  preparation: () => import('@/features/guides').then((m) => m.PreparationPage),
   faq: () => import('@/features/faq').then((m) => m.FaqPage),
   about: () => import('@/features/about').then((m) => m.AboutPage),
   team: () => import('@/features/team').then((m) => m.TeamPage),

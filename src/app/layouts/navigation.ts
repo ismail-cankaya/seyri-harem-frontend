@@ -6,6 +6,7 @@ import {
   FileLock,
   FilePen,
   Layers,
+  ListChecks,
   MessageCircleQuestionMark,
   Phone,
   Plane,
@@ -45,6 +46,7 @@ export type MenuLinkKey =
   | 'lookup'
   | 'groupRequest'
   | 'guides'
+  | 'preparation'
   | 'faq'
   | 'about'
   | 'team'
@@ -56,7 +58,7 @@ export type MenuLinkKey =
 
 /** Links that carry a one-line description (`menu.descriptions`). */
 export type DescribedLinkKey =
-  'allTours' | 'byPackage' | 'byDate' | 'lookup' | 'groupRequest' | 'guides' | 'faq'
+  'allTours' | 'byPackage' | 'byDate' | 'lookup' | 'groupRequest' | 'guides' | 'preparation' | 'faq'
 
 export type MenuLink = {
   key: MenuLinkKey
@@ -106,6 +108,12 @@ export const MENU_GROUPS: MenuGroup[] = [
     key: 'info',
     links: [
       { key: 'guides', to: 'guides', icon: BookOpen, description: 'guides' },
+      {
+        key: 'preparation',
+        to: 'preparation',
+        icon: ListChecks,
+        description: 'preparation',
+      },
       { key: 'faq', to: 'faq', icon: MessageCircleQuestionMark, description: 'faq' },
     ],
     withGuides: true,

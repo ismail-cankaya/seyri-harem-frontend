@@ -34,7 +34,7 @@ export function SiteFooter() {
   const { t } = useTranslation()
 
   return (
-    <footer className="bg-primary text-on-primary">
+    <footer className="bg-primary text-on-primary print:hidden">
       <Container className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
           <Logo inverse className="h-16" />
@@ -54,6 +54,7 @@ export function SiteFooter() {
               { to: 'groupRequest', label: t('footer.groupRequest') },
               { to: 'bookingLookup', label: t('footer.lookup') },
               { to: 'guides', label: t('footer.guides') },
+              { to: 'preparation', label: t('footer.preparation') },
             ]}
           />
           <LinkColumn

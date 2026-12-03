@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { cn } from '@/shared/lib/cn'
 import { startSmoothScroll } from '@/shared/lib/smoothScroll'
 import { useLocalizedHref } from '@/shared/routing'
 import { AnnouncementBar } from './AnnouncementBar'
@@ -27,7 +28,9 @@ export function SiteLayout() {
         {t('skipToContent')}
       </a>
       <RouteMeta />
-      <div className={overlay ? 'fixed inset-x-0 top-0 z-40' : 'sticky top-0 z-40'}>
+      <div
+        className={cn(overlay ? 'fixed inset-x-0 top-0 z-40' : 'sticky top-0 z-40', 'print:hidden')}
+      >
         <AnnouncementBar />
         <SiteHeader overlay={overlay} />
       </div>

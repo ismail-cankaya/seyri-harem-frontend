@@ -49,6 +49,7 @@
     "accountProfile": "Profil bilgilerim",
     "guides": "Bilgi Merkezi",
     "guideDetail": "Rehber yazısı",
+    "preparation": "Umre hazırlık listesi",
     "faq": "Sıkça sorulan sorular",
     "about": "Hakkımızda",
     "team": "Ekibimiz",
@@ -96,7 +97,8 @@
       "distanceSales": "Mesafeli satış sözleşmesi",
       "cookiePolicy": "Çerez politikası",
       "groupRequest": "Grup umre talebi",
-      "team": "Ekibimiz"
+      "team": "Ekibimiz",
+      "preparation": "Hazırlık listesi"
     },
     "descriptions": {
       "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
@@ -105,7 +107,8 @@
       "lookup": "Referans kodunuzla durumunuza bakın",
       "guides": "Umreye hazırlık yazılarımız",
       "faq": "Aklınıza takılanların cevabı",
-      "groupRequest": "Dernek, cemaat ya da şirketiniz için ayrı kafile."
+      "groupRequest": "Dernek, cemaat ya da şirketiniz için ayrı kafile.",
+      "preparation": "Evrak, bavul ve yola çıkmadan önceki haftalar."
     },
     "latestGuides": "Son yazılar",
     "next": {
@@ -154,7 +157,8 @@
       "facebook": "Facebook"
     },
     "groupRequest": "Grup umre talebi",
-    "team": "Ekibimiz"
+    "team": "Ekibimiz",
+    "preparation": "Umre hazırlık listesi"
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",

@@ -26,7 +26,7 @@ function ConsentPanel({ media: initialMedia }: { media: boolean }) {
     <section
       id="consent-bar"
       aria-labelledby={titleId}
-      className="fixed inset-x-3 bottom-3 z-50 rounded-xl border border-border bg-surface-raised p-5 text-ink shadow-card md:right-auto md:bottom-6 md:left-6 md:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-50 rounded-xl border border-border bg-surface-raised p-5 text-ink shadow-card md:right-auto md:bottom-6 md:left-6 md:max-w-md print:hidden"
     >
       <h2 id={titleId} className="font-body text-base font-medium tracking-normal normal-case">
         {t('consent.title')}
