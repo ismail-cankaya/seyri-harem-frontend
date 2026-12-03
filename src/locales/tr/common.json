@@ -54,6 +54,7 @@
     "about": "Hakkımızda",
     "team": "Ekibimiz",
     "contact": "İletişim",
+    "assurance": "Seyahat güvencesi",
     "privacy": "Gizlilik politikası",
     "dataProtection": "KVKK aydınlatma metni",
     "distanceSales": "Mesafeli satış sözleşmesi",
@@ -98,7 +99,8 @@
       "cookiePolicy": "Çerez politikası",
       "groupRequest": "Grup umre talebi",
       "team": "Ekibimiz",
-      "preparation": "Hazırlık listesi"
+      "preparation": "Hazırlık listesi",
+      "assurance": "Seyahat güvencesi"
     },
     "descriptions": {
       "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
@@ -158,7 +160,8 @@
     },
     "groupRequest": "Grup umre talebi",
     "team": "Ekibimiz",
-    "preparation": "Umre hazırlık listesi"
+    "preparation": "Umre hazırlık listesi",
+    "assurance": "Seyahat güvencesi"
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",

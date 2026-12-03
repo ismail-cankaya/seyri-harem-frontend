@@ -59,7 +59,9 @@
       "toRooms": "Oda seçimine dön",
       "emailTaken": "Bu e-posta ile kayıtlı bir hesap var. Giriş yapıp devam edebilir ya da üyelik seçeneğini kaldırabilirsiniz.",
       "generic": "Rezervasyonu oluşturamadık. Tekrar dener misiniz? Olmazsa WhatsApp'tan yazın, hemen yardımcı olalım."
-    }
+    },
+    "cancellation": "İptal ve iade koşulları",
+    "cancellationAnchor": "iptal-iade"
   },
   "confirmation": {
     "lead": "Yerleriniz sizin adınıza ayrıldı. Ödemeyi konuşmak için referans kodunuzla bize yazın.",

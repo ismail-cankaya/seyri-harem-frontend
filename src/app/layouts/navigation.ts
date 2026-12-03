@@ -1,4 +1,5 @@
 import {
+  BadgeCheck,
   BookOpen,
   Contact,
   Cookie,
@@ -50,6 +51,7 @@ export type MenuLinkKey =
   | 'faq'
   | 'about'
   | 'team'
+  | 'assurance'
   | 'contact'
   | 'privacy'
   | 'dataProtection'
@@ -123,6 +125,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     links: [
       { key: 'about', to: 'about', icon: Users },
       { key: 'team', to: 'team', icon: Contact },
+      { key: 'assurance', to: 'assurance', icon: BadgeCheck },
       { key: 'contact', to: 'contact', icon: Phone },
       { key: 'privacy', to: 'privacy', icon: ShieldCheck },
       { key: 'dataProtection', to: 'dataProtection', icon: FileLock },

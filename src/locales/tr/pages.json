@@ -15,7 +15,8 @@
       "documents": "belgeler",
       "campaign": "kampanya"
     },
-    "ask": "Sorunuzu WhatsApp'tan sorun"
+    "ask": "Sorunuzu WhatsApp'tan sorun",
+    "cancellationLink": "İptal ve iade koşulları"
   },
   "about": {
     "lead": "Biz Seyr-i Harem Turizm'iz. Pendik'teki ofisimizden misafirlerimizi Medine ve Mekke'ye götürüyoruz.",
@@ -127,5 +128,34 @@
     },
     "ctaText": "Kafilede kimin olacağını ya da hocalarımızı tanımak isterseniz bize yazın, anlatalım.",
     "cta": "WhatsApp’tan sorun"
+  },
+  "assurance": {
+    "lead": "Bir umre yolculuğuna aylar önce para yatırırken neye güvendiğinizi bilmek istersiniz. Bu sayfada belgemizi, sigortayı, ödemelerinizin nasıl kayıt altına alındığını ve iptal koşullarını topladık.",
+    "cancellationAnchor": "iptal-iade",
+    "tursab": {
+      "title": "TÜRSAB belgesi",
+      "body": "Seyr-i Harem Turizm, TÜRSAB’a {{number}} belge numarasıyla kayıtlı bir seyahat acentesidir. Belge numaramızı TÜRSAB’ın sitesinden sorgulayabilirsiniz.",
+      "pending": "TÜRSAB belge numaramızı bu sayfaya ekliyoruz. Numarayı şimdi öğrenmek isterseniz bize yazın ya da arayın."
+    },
+    "insurance": {
+      "title": "Seyahat sağlık sigortası",
+      "body": "Hangi turda seyahat sağlık sigortasının fiyata dahil olduğu, tur sayfasındaki “Fiyata dahil olanlar” listesinde yazar. Dahil olmayan turlarda sigortayı rezervasyon sırasında ek hizmet olarak ekleyebilirsiniz."
+    },
+    "payment": {
+      "title": "Ödemeleriniz",
+      "body": "Rezervasyonunuz bir referans koduyla kaydedilir ve yerleriniz {{hours}} saat sizin adınıza tutulur. Peşinatı ve taksitleri ödedikçe her ödeme bu koda işlenir; rezervasyon durumunuzu referans kodu ve telefonunuzla istediğiniz an sorgulayabilirsiniz."
+    },
+    "cancellation": {
+      "title": "İptal ve iade",
+      "pending": "Taslak: İptal ve iade oranları şirketimizin onayıyla bu bölüme yazılacak. Kesin koşulları rezervasyondan önce telefonda da söylüyoruz.",
+      "items": {
+        "early": "Kalkıştan uzun süre önce yapılan iptaller",
+        "middle": "Kalkışa yakın yapılan iptaller ve kesinti oranı",
+        "late": "Son günlerde yapılan iptaller ve uçak/otel giderleri",
+        "visa": "Vize başvurusu reddedilirse ne olur",
+        "transfer": "Yerinizi bir yakınınıza devretmek"
+      },
+      "contract": "Bağlayıcı koşullar rezervasyonda onayladığınız sözleşmede yer alır:"
+    }
   }
 }
