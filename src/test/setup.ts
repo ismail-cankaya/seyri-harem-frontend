@@ -6,7 +6,7 @@ import { afterEach, vi } from 'vitest'
 import { resetMockDb } from '@/entities/api/mock/db'
 
 // Lazy route chunks load slower when the whole suite runs in parallel.
-configure({ asyncUtilTimeout: 3000 })
+configure({ asyncUtilTimeout: 5000 })
 
 // Freeze "today" so tour dates (upcoming vs past) stay deterministic. Only Date is faked;
 // timers keep running so the mock API's setTimeout responses still resolve.

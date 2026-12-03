@@ -160,5 +160,9 @@
   "faq": {
     "title": "Aklınıza takılanlar",
     "all": "Tüm sorular"
+  },
+  "callback": {
+    "title": "Sizi arayalım",
+    "lead": "Aklınızdaki soruyu telefonda konuşmak daha kolaysa numaranızı bırakın; uygun saatte biz arayalım."
   }
 }

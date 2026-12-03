@@ -15,6 +15,7 @@ import { PACKAGE_PHOTOS } from '../model/packages'
 import { photos } from '@/shared/config/photos'
 import { parseSearch } from '../model/search'
 import { BookingPanel } from '../ui/BookingPanel'
+import { QuoteRequest } from '../ui/QuoteRequest'
 import { RoomCards } from '../ui/RoomCards'
 
 function Block({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
@@ -231,6 +232,7 @@ export function TourDetailPage() {
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
             <BookingPanel tour={tour} initialGuests={search} bookable={bookable} />
+            <QuoteRequest tourSlug={tour.slug} className="mt-6" />
           </div>
         </aside>
       </Container>

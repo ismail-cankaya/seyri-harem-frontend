@@ -9,5 +9,6 @@ export {
   type PreferredTime,
 } from './model'
 export { leadBaseSchema, optionalEmail } from './schema'
+export { CallbackForm } from './ui/CallbackForm'
 export { LeadConsent } from './ui/LeadConsent'
 export { LeadSuccess } from './ui/LeadSuccess'

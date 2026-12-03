@@ -40,5 +40,9 @@
     "from": "Kişi başı",
     "cta": "Oda seç",
     "note": "Şimdi ödeme yok. Rezervasyonun sonunda referans kodunuzu alıyor, ödemeyi WhatsApp'tan konuşuyoruz."
+  },
+  "quote": {
+    "title": "Karar veremediniz mi?",
+    "lead": "Numaranızı bırakın, bu tur için oda ve fiyat seçeneklerini telefonda birlikte konuşalım."
   }
 }

@@ -44,7 +44,16 @@
     "directions": "Yol tarifi al",
     "mapConsent": "Harita Google tarafından gösterilir ve çerez bırakır. Yüklemek için izninizi istiyoruz.",
     "loadMap": "Haritayı yükle",
-    "openMaps": "Google Haritalar’da aç"
+    "openMaps": "Google Haritalar’da aç",
+    "formTitle": "Bize yazın",
+    "formLead": "Sorunuzu bırakın, aynı gün içinde telefonla ya da e-postayla dönelim. Acil bir durumda WhatsApp daha hızlı.",
+    "subjects": {
+      "tours": "Tur tarihleri ve fiyatlar",
+      "booking": "Mevcut rezervasyonum",
+      "documents": "Pasaport, vize ve evraklar",
+      "group": "Grup ya da kurum için umre",
+      "other": "Diğer"
+    }
   },
   "legal": {
     "draft": "Taslak: Bu metin, şirketin hukuk danışmanı tarafından hazırlanacak metinle değiştirilecektir. Aşağıdaki başlıklar metnin kapsayacağı konuları gösterir.",
