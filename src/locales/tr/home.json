@@ -143,7 +143,7 @@
   "team": {
     "title": "Yolda yanınızda olanlar",
     "intro": "Hocalarımız ve kafile başkanlarımız her ziyarette ne gördüğünüzü anlatır, sorularınızı orada cevaplar.",
-    "photo": "Fotoğraf: {{name}}, portre"
+    "all": "Ekibi tanıyın"
   },
   "testimonials": {
     "title": "Misafirlerimiz anlatıyor",

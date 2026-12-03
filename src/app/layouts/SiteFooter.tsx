@@ -60,6 +60,7 @@ export function SiteFooter() {
             title={t('footer.company')}
             links={[
               { to: 'about', label: t('footer.aboutUs') },
+              { to: 'team', label: t('footer.team') },
               { to: 'faq', label: t('footer.faq') },
               { to: 'contact', label: t('nav.contact') },
             ]}

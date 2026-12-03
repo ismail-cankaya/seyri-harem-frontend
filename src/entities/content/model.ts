@@ -44,10 +44,21 @@ export type PackageInfo = {
   recommended: boolean
 }
 
+export type TeamRole = 'hoca' | 'groupLeader' | 'localGuide'
+
 export type TeamMember = {
+  slug: string
   name: string
-  role: string
+  role: TeamRole
   bio: string
+  /** Languages spoken with guests, e.g. Türkçe, Arapça. */
+  languages: string[]
+  /** Umrah groups led so far; null until the client confirms the number. */
+  groupsLed: number | null
+  /** Portrait from the client's archive; a toned placeholder until it arrives. */
+  photo?: PhotoKey
+  /** True until the client sends the real name, photo and bio (docs/design/principles.md). */
+  placeholder: boolean
 }
 
 /** Campaign strip above the header, edited in the admin panel. */

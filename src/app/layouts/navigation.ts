@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Contact,
   Cookie,
   CalendarDays,
   FileLock,
@@ -46,6 +47,7 @@ export type MenuLinkKey =
   | 'guides'
   | 'faq'
   | 'about'
+  | 'team'
   | 'contact'
   | 'privacy'
   | 'dataProtection'
@@ -112,6 +114,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     key: 'company',
     links: [
       { key: 'about', to: 'about', icon: Users },
+      { key: 'team', to: 'team', icon: Contact },
       { key: 'contact', to: 'contact', icon: Phone },
       { key: 'privacy', to: 'privacy', icon: ShieldCheck },
       { key: 'dataProtection', to: 'dataProtection', icon: FileLock },

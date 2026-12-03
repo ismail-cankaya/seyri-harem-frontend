@@ -115,5 +115,17 @@
     },
     "formTitle": "Grup talebi",
     "formLead": "Bilgileri bırakın, bir iş günü içinde arayıp ayrıntıları konuşalım."
+  },
+  "team": {
+    "lead": "Yola sizinle çıkan, Medine’de ve Mekke’de her gün yanınızda olan insanlar. Gitmeden önce kimin size eşlik edeceğini bilmenizi isteriz.",
+    "placeholderNote": "Örnek: Ekibimizin isimleri, fotoğrafları ve tanıtımları kısa süre içinde eklenecek.",
+    "rolesTitle": "Kim ne yapar?",
+    "roles": {
+      "hoca": "Ziyaretlerde mekânların tarihini anlatır, umrenin her adımını önceden gösterir, ibadetle ilgili sorularınızı orada cevaplar. Tavaf ve sa’y sırasında kafileyle birlikte yürür.",
+      "groupLeader": "Havalimanından dönüşe kadar işlerin yürüdüğünden emin olur: otel odaları, otobüs saatleri, kayıp eşya, hastalık gibi her konuda ilk aradığınız kişidir.",
+      "localGuide": "Kafileyi Suudi Arabistan’da karşılar, otel ve ulaşım işlerini yerinde takip eder, şehir içi ziyaretlerde yolu bilir."
+    },
+    "ctaText": "Kafilede kimin olacağını ya da hocalarımızı tanımak isterseniz bize yazın, anlatalım.",
+    "cta": "WhatsApp’tan sorun"
   }
 }

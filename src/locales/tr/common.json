@@ -51,6 +51,7 @@
     "guideDetail": "Rehber yazısı",
     "faq": "Sıkça sorulan sorular",
     "about": "Hakkımızda",
+    "team": "Ekibimiz",
     "contact": "İletişim",
     "privacy": "Gizlilik politikası",
     "dataProtection": "KVKK aydınlatma metni",
@@ -94,7 +95,8 @@
       "dataProtection": "KVKK aydınlatma metni",
       "distanceSales": "Mesafeli satış sözleşmesi",
       "cookiePolicy": "Çerez politikası",
-      "groupRequest": "Grup umre talebi"
+      "groupRequest": "Grup umre talebi",
+      "team": "Ekibimiz"
     },
     "descriptions": {
       "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
@@ -151,7 +153,8 @@
       "youtube": "YouTube",
       "facebook": "Facebook"
     },
-    "groupRequest": "Grup umre talebi"
+    "groupRequest": "Grup umre talebi",
+    "team": "Ekibimiz"
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",

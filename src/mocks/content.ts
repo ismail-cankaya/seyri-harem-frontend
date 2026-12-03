@@ -270,19 +270,40 @@ export const packages: PackageInfo[] = [
 /** Placeholders until the client names the guides (docs/roadmap.md: open items). */
 export const team: TeamMember[] = [
   {
+    slug: 'rehber-hoca-1',
     name: 'Rehber hoca adı',
-    role: 'Rehber hoca',
-    bio: 'Rehber hocamızın tanıtım metni ve fotoğrafı buraya gelecek.',
+    role: 'hoca',
+    bio: 'Hocamızın kısa tanıtımı buraya gelecek: nerede eğitim aldığı, kaç yıldır kafilelere eşlik ettiği, ziyaretlerde neleri anlattığı.',
+    languages: ['Türkçe', 'Arapça'],
+    groupsLed: null,
+    placeholder: true,
   },
   {
+    slug: 'rehber-hoca-2',
     name: 'Rehber hoca adı',
-    role: 'Rehber hoca',
-    bio: 'Rehber hocamızın tanıtım metni ve fotoğrafı buraya gelecek.',
+    role: 'hoca',
+    bio: 'Hocamızın kısa tanıtımı buraya gelecek: nerede eğitim aldığı, kaç yıldır kafilelere eşlik ettiği, ziyaretlerde neleri anlattığı.',
+    languages: ['Türkçe', 'Arapça'],
+    groupsLed: null,
+    placeholder: true,
   },
   {
+    slug: 'kafile-baskani',
     name: 'Kafile başkanı adı',
-    role: 'Kafile başkanı',
-    bio: 'Kafile başkanımızın tanıtım metni ve fotoğrafı buraya gelecek.',
+    role: 'groupLeader',
+    bio: 'Kafile başkanımızın kısa tanıtımı buraya gelecek: yolculuk boyunca hangi işleri üstlendiği ve misafirlerin ona nasıl ulaşacağı.',
+    languages: ['Türkçe'],
+    groupsLed: null,
+    placeholder: true,
+  },
+  {
+    slug: 'yerel-rehber',
+    name: 'Yerel rehber adı',
+    role: 'localGuide',
+    bio: 'Medine ve Mekke’de kafileyi karşılayan yerel rehberimizin tanıtımı buraya gelecek.',
+    languages: ['Türkçe', 'Arapça'],
+    groupsLed: null,
+    placeholder: true,
   },
 ]
 

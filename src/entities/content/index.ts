@@ -7,5 +7,7 @@ export type {
   PackageInfo,
   SiteSettings,
   TeamMember,
+  TeamRole,
   Testimonial,
 } from './model'
+export { TeamMemberCard } from './ui/TeamMemberCard'

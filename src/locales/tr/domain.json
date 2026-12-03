@@ -57,5 +57,16 @@
     "infants_other": "{{count}} bebek"
   },
   "distanceToHaram": "Harem'e {{distance}} m",
-  "stars": "{{count}} yıldızlı"
+  "stars": "{{count}} yıldızlı",
+  "team": {
+    "roles": {
+      "hoca": "Rehber hoca",
+      "groupLeader": "Kafile başkanı",
+      "localGuide": "Yerel rehber"
+    },
+    "sample": "Örnek",
+    "photo": "Fotoğraf: {{name}}, portre",
+    "languages": "Dil:",
+    "groupsLed": "Eşlik ettiği kafile:"
+  }
 }
