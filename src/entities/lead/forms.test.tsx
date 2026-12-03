@@ -72,3 +72,48 @@ describe('lead forms', () => {
     })
   })
 })
+
+describe('notify-me and group requests', () => {
+  it('a past tour offers to call when new dates open', async () => {
+    renderRoute('/umre-turlari/kasim-umresi-2026')
+    const box = await screen.findByRole('region', { name: t('tourDetail:notify.title') })
+    expect(
+      screen.queryByRole('button', { name: t('tourDetail:quote.title') }),
+    ).not.toBeInTheDocument()
+    await userEvent.type(within(box).getByLabelText(t('leads:fields.fullName')), 'Ali Veli')
+    await userEvent.type(within(box).getByLabelText(t('leads:fields.phone')), '0505 123 45 67')
+    await userEvent.selectOptions(within(box).getByLabelText(t('leads:fields.month')), '2027-02')
+    await userEvent.click(within(box).getByRole('checkbox'))
+    await userEvent.click(within(box).getByRole('button', { name: t('leads:notify.submit') }))
+    expect(await within(box).findByText(t('leads:success.title'))).toBeInTheDocument()
+    expect(storedLeads()[0]).toMatchObject({
+      kind: 'notifyDates',
+      tourSlug: 'kasim-umresi-2026',
+      month: '2027-02',
+      packageTier: 'economy',
+    })
+  })
+
+  it('group page sends size, month and organisation', async () => {
+    renderRoute('/grup-umre-talebi')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: t('pages.groupRequest') }),
+    ).toBeInTheDocument()
+    await userEvent.type(
+      screen.getByLabelText(t('leads:fields.organization'), { exact: false }),
+      'Pendik Gençlik Derneği',
+    )
+    await userEvent.type(screen.getByLabelText(t('leads:fields.contactPerson')), 'Hasan Demir')
+    await userEvent.type(screen.getByLabelText(t('leads:fields.phone')), '0505 123 45 67')
+    await userEvent.type(screen.getByLabelText(t('leads:fields.groupSize')), '35')
+    await userEvent.click(screen.getByRole('checkbox', { name: /KVKK/ }))
+    await userEvent.click(screen.getByRole('button', { name: t('leads:group.submit') }))
+    expect(await screen.findByText(t('leads:success.title'))).toBeInTheDocument()
+    expect(storedLeads()[0]).toMatchObject({
+      kind: 'group',
+      organization: 'Pendik Gençlik Derneği',
+      guests: 35,
+    })
+    expect(storedLeads()[0]).not.toHaveProperty('month')
+  })
+})

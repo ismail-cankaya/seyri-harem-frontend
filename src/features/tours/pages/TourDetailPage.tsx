@@ -15,6 +15,7 @@ import { PACKAGE_PHOTOS } from '../model/packages'
 import { photos } from '@/shared/config/photos'
 import { parseSearch } from '../model/search'
 import { BookingPanel } from '../ui/BookingPanel'
+import { NotifyDatesForm } from '../ui/NotifyDatesForm'
 import { QuoteRequest } from '../ui/QuoteRequest'
 import { RoomCards } from '../ui/RoomCards'
 
@@ -232,7 +233,27 @@ export function TourDetailPage() {
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
             <BookingPanel tour={tour} initialGuests={search} bookable={bookable} />
-            <QuoteRequest tourSlug={tour.slug} className="mt-6" />
+            {bookable && tour.availability.status !== 'full' ? (
+              <QuoteRequest tourSlug={tour.slug} className="mt-6" />
+            ) : (
+              <section
+                aria-labelledby="notify-title"
+                className="mt-6 rounded-xl border border-border p-6"
+              >
+                <h2
+                  id="notify-title"
+                  className="font-body text-lg font-medium tracking-normal normal-case"
+                >
+                  {t('notify.title')}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{t('notify.lead')}</p>
+                <NotifyDatesForm
+                  tourSlug={tour.slug}
+                  packageTier={tour.packageTier}
+                  className="mt-5 sm:grid-cols-1"
+                />
+              </section>
+            )}
           </div>
         </aside>
       </Container>

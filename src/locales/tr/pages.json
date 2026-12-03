@@ -91,5 +91,29 @@
       ]
     },
     "changeCookies": "Çerez tercihlerimi değiştir"
+  },
+  "group": {
+    "lead": "Derneğiniz, cami cemaatiniz, şirketiniz ya da kalabalık bir aile grubu için kendi tarihinizde ayrı bir kafile kuralım. Kişi sayısını ve düşündüğünüz ayı yazın, size özel bir program ve fiyatla dönelim.",
+    "pointsTitle": "Grup kafilesinde neleri birlikte belirliyoruz?",
+    "points": {
+      "dates": {
+        "title": "Tarih ve süre",
+        "body": "Grubunuza uyan ayı ve Medine–Mekke gece sayısını birlikte seçiyoruz."
+      },
+      "rooms": {
+        "title": "Oteller ve oda düzeni",
+        "body": "Paket seviyesine göre oteli, kimin kiminle kalacağını ve oda tiplerini grubunuzla planlıyoruz."
+      },
+      "leader": {
+        "title": "Hoca ve kafile başkanı",
+        "body": "Yolculuk boyunca grubunuzun yanında olacak hocayı ve kafile başkanını önceden tanıştırıyoruz."
+      },
+      "payment": {
+        "title": "Ödeme planı",
+        "body": "Peşinat ve taksitleri grup sorumlusuyla ya da her misafirle ayrı ayrı yürütebiliyoruz."
+      }
+    },
+    "formTitle": "Grup talebi",
+    "formLead": "Bilgileri bırakın, bir iş günü içinde arayıp ayrıntıları konuşalım."
   }
 }

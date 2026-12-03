@@ -16,7 +16,9 @@
     "anyPackage": "Fark etmez",
     "organization": "Kurum ya da topluluk adı",
     "organizationHint": "Dernek, cami cemaati, şirket ya da arkadaş grubu.",
-    "note": "Eklemek istedikleriniz (isteğe bağlı)"
+    "note": "Eklemek istedikleriniz (isteğe bağlı)",
+    "contactPerson": "Yetkili kişi",
+    "groupSize": "Yaklaşık kaç kişisiniz?"
   },
   "preferredTimes": {
     "any": "Fark etmez",
@@ -41,5 +43,11 @@
     "body": "Talep numaranız {{number}}. Her gün {{opens}}–{{closes}} arasında sizi arıyoruz; çoğu zaman aynı gün dönüyoruz.",
     "whatsapp": "Beklemeden WhatsApp'tan yazın",
     "whatsappMessage": "Merhaba, {{number}} numaralı talebim hakkında yazıyorum."
+  },
+  "notify": {
+    "submit": "Haber verin"
+  },
+  "group": {
+    "submit": "Talebi gönder"
   }
 }

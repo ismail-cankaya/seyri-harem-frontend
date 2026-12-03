@@ -44,5 +44,9 @@
   "quote": {
     "title": "Karar veremediniz mi?",
     "lead": "Numaranızı bırakın, bu tur için oda ve fiyat seçeneklerini telefonda birlikte konuşalım."
+  },
+  "notify": {
+    "title": "Bu kafile için yer kalmadı",
+    "lead": "Benzer tarihte yeni bir kafile açılınca ya da bir yer boşalınca sizi arayalım."
   }
 }

@@ -11,6 +11,17 @@ export const leadBaseSchema = z.object({
   consent: z.boolean().refine((value) => value, 'errors.consent'),
 })
 
+/** Optional month (`YYYY-MM`) and package selects: "" means no preference. */
+export const tripPreferenceSchema = {
+  month: z
+    .string()
+    .regex(/^(\d{4}-\d{2})?$/)
+    .transform((value) => value || undefined),
+  packageTier: z
+    .enum(['', 'economy', 'comfort', 'premium'])
+    .transform((value) => value || undefined),
+}
+
 export const optionalEmail = z
   .string()
   .trim()

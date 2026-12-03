@@ -12,7 +12,7 @@ export function FaqPreview() {
     <Section id="faq" tone="surface" title={t('faq.title')}>
       <div className="grid gap-10 lg:grid-cols-12">
         <Accordion
-          className="lg:col-span-8"
+          className="self-start lg:col-span-8"
           items={faqs.slice(0, 4).map((faq) => ({
             id: faq.id,
             title: faq.question,

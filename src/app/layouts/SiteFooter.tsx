@@ -51,6 +51,7 @@ export function SiteFooter() {
             title={t('footer.tours')}
             links={[
               { to: 'tours', label: t('footer.upcoming') },
+              { to: 'groupRequest', label: t('footer.groupRequest') },
               { to: 'bookingLookup', label: t('footer.lookup') },
               { to: 'guides', label: t('footer.guides') },
             ]}

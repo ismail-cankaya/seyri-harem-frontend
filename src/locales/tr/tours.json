@@ -49,7 +49,9 @@
       "label": "Turlara nasıl bakmak istersiniz?",
       "package": "Pakete göre",
       "date": "Tarihe göre"
-    }
+    },
+    "notifyTitle": "Aradığınız tarih yok mu?",
+    "notifyLead": "Hangi ay ve hangi paketi düşündüğünüzü bırakın; uygun bir kafile açılınca sizi ilk biz arayalım."
   },
   "list": {
     "dates": "Tarih",

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   TicketCheck,
   Users,
+  UsersRound,
   type LucideIcon,
 } from 'lucide-react'
 import type { RouteKey, RouteQuery } from '@/shared/routing'
@@ -41,6 +42,7 @@ export type MenuLinkKey =
   | 'byPackage'
   | 'byDate'
   | 'lookup'
+  | 'groupRequest'
   | 'guides'
   | 'faq'
   | 'about'
@@ -51,7 +53,8 @@ export type MenuLinkKey =
   | 'cookiePolicy'
 
 /** Links that carry a one-line description (`menu.descriptions`). */
-export type DescribedLinkKey = 'allTours' | 'byPackage' | 'byDate' | 'lookup' | 'guides' | 'faq'
+export type DescribedLinkKey =
+  'allTours' | 'byPackage' | 'byDate' | 'lookup' | 'groupRequest' | 'guides' | 'faq'
 
 export type MenuLink = {
   key: MenuLinkKey
@@ -87,6 +90,12 @@ export const MENU_GROUPS: MenuGroup[] = [
         icon: CalendarDays,
         query: { by: 'date' },
         description: 'byDate',
+      },
+      {
+        key: 'groupRequest',
+        to: 'groupRequest',
+        icon: UsersRound,
+        description: 'groupRequest',
       },
       { key: 'lookup', to: 'bookingLookup', icon: TicketCheck, description: 'lookup' },
     ],

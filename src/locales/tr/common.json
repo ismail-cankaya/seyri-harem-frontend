@@ -36,6 +36,7 @@
     "home": "Anasayfa",
     "tours": "Umre turları",
     "tourDetail": "Tur detayı",
+    "groupRequest": "Grup umre talebi",
     "packages": "Paketler",
     "booking": "Rezervasyon",
     "bookingConfirmation": "Rezervasyonunuz alındı",
@@ -92,7 +93,8 @@
       "privacy": "Gizlilik politikası",
       "dataProtection": "KVKK aydınlatma metni",
       "distanceSales": "Mesafeli satış sözleşmesi",
-      "cookiePolicy": "Çerez politikası"
+      "cookiePolicy": "Çerez politikası",
+      "groupRequest": "Grup umre talebi"
     },
     "descriptions": {
       "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
@@ -100,7 +102,8 @@
       "byDate": "Hangi ay kim gidiyor, takvimde görün",
       "lookup": "Referans kodunuzla durumunuza bakın",
       "guides": "Umreye hazırlık yazılarımız",
-      "faq": "Aklınıza takılanların cevabı"
+      "faq": "Aklınıza takılanların cevabı",
+      "groupRequest": "Dernek, cemaat ya da şirketiniz için ayrı kafile."
     },
     "latestGuides": "Son yazılar",
     "next": {
@@ -147,7 +150,8 @@
       "tiktok": "TikTok",
       "youtube": "YouTube",
       "facebook": "Facebook"
-    }
+    },
+    "groupRequest": "Grup umre talebi"
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",

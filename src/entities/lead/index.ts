@@ -8,7 +8,8 @@ export {
   type LeadStatus,
   type PreferredTime,
 } from './model'
-export { leadBaseSchema, optionalEmail } from './schema'
+export { leadBaseSchema, optionalEmail, tripPreferenceSchema } from './schema'
 export { CallbackForm } from './ui/CallbackForm'
 export { LeadConsent } from './ui/LeadConsent'
 export { LeadSuccess } from './ui/LeadSuccess'
+export { TripPreferenceFields } from './ui/TripPreferenceFields'
