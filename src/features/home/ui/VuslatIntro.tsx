@@ -16,7 +16,7 @@ import { DepartureBoard } from './DepartureBoard'
  */
 export function VuslatIntro() {
   const { t } = useTranslation(['home', 'common'])
-  const { data, isPending } = useToursQuery()
+  const { data, isPending, isError, refetch } = useToursQuery()
   const upcoming = upcomingTours(data ?? [])
   const next = upcoming[0]
 
@@ -65,7 +65,12 @@ export function VuslatIntro() {
         </div>
 
         <div className="lg:col-span-6">
-          <DepartureBoard tours={upcoming.slice(0, 4)} loading={isPending} />
+          <DepartureBoard
+            tours={upcoming.slice(0, 4)}
+            loading={isPending}
+            error={isError}
+            onRetry={() => void refetch()}
+          />
         </div>
 
         <div className="rounded-xl bg-surface-raised p-5 text-ink shadow-card md:p-6 lg:col-span-12">

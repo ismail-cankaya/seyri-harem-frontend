@@ -2,13 +2,19 @@ import { useTranslation } from 'react-i18next'
 import { usePackagesQuery, useToursQuery } from '@/entities/api'
 import { PackageCard, upcomingTours } from '@/features/tours'
 import { LocalizedLink } from '@/shared/routing'
-import { buttonClasses, Section } from '@/shared/ui'
+import { buttonClasses, QueryError, Section } from '@/shared/ui'
 
 /** The three packages as photo-led cards with their current lowest price. */
 export function PackagesShowcase() {
   const { t } = useTranslation('home')
-  const { data: packages = [] } = usePackagesQuery()
+  const { data: packages = [], isError, refetch } = usePackagesQuery()
   const { data: tours } = useToursQuery()
+  if (isError)
+    return (
+      <Section id="packages" title={t('packages.title')}>
+        <QueryError onRetry={() => void refetch()} />
+      </Section>
+    )
   if (packages.length === 0) return null
   const upcoming = upcomingTours(tours ?? [])
 

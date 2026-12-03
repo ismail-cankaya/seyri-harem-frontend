@@ -5,6 +5,7 @@ import { startingPrice } from '@/entities/tour'
 import { parseISODate } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
 import { LocalizedLink } from '@/shared/routing'
+import { QueryError } from '@/shared/ui'
 
 const monthShort = new Intl.DateTimeFormat('tr-TR', { month: 'short', timeZone: 'UTC' })
 
@@ -15,9 +16,13 @@ const monthShort = new Intl.DateTimeFormat('tr-TR', { month: 'short', timeZone: 
 export function DepartureBoard({
   tours,
   loading,
+  error = false,
+  onRetry,
 }: {
   tours: TourWithAvailability[]
   loading: boolean
+  error?: boolean
+  onRetry?: () => void
 }) {
   const { t } = useTranslation(['home', 'domain'])
 
@@ -33,7 +38,9 @@ export function DepartureBoard({
         </LocalizedLink>
       </div>
 
-      {loading ? (
+      {error ? (
+        <QueryError onRetry={onRetry} className="mt-5" />
+      ) : loading ? (
         <ul aria-label={t('board.loading')} aria-busy="true" className="mt-5 flex flex-col gap-3">
           {[0, 1, 2, 3].map((i) => (
             <li key={i} className="h-16 animate-pulse rounded-sm bg-surface" />

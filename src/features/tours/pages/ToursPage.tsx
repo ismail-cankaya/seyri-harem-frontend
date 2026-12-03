@@ -6,7 +6,7 @@ import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { cn } from '@/shared/lib/cn'
 import { monthKey as toMonthKey, todayISO } from '@/shared/lib/date'
 import { useLocalizedHref } from '@/shared/routing'
-import { Button, Container, Sheet } from '@/shared/ui'
+import { Button, Container, QueryError, Sheet } from '@/shared/ui'
 import {
   parseSearch,
   searchToQuery,
@@ -27,7 +27,7 @@ export function ToursPage() {
   const navigate = useNavigate()
   const localizedHref = useLocalizedHref()
   const search = parseSearch(params)
-  const { data, isPending } = useToursQuery()
+  const { data, isPending, isError, refetch } = useToursQuery()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
   const isDesktop = useMediaQuery('(min-width: 1024px)')
@@ -114,7 +114,9 @@ export function ToursPage() {
         ))}
       </fieldset>
 
-      {search.by === 'package' ? (
+      {isError ? (
+        <QueryError onRetry={() => void refetch()} className="mt-10" />
+      ) : search.by === 'package' ? (
         <div className="mt-10">
           <PackagesView tours={upcoming} />
         </div>

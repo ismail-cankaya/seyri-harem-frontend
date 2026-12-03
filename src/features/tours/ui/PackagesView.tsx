@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { usePackagesQuery, type TourWithAvailability } from '@/entities/api'
+import { QueryError } from '@/shared/ui'
 import { PackageCard } from './PackageCard'
 
 const MODES = ['private', 'shared', 'fixed'] as const
@@ -7,11 +8,13 @@ const MODES = ['private', 'shared', 'fixed'] as const
 /** Tours page, package view: each package with its upcoming dates, then how rooms work. */
 export function PackagesView({ tours }: { tours: TourWithAvailability[] }) {
   const { t } = useTranslation('tours')
-  const { data: packages, isPending } = usePackagesQuery()
+  const { data: packages, isPending, isError, refetch } = usePackagesQuery()
 
   return (
     <>
-      {isPending ? (
+      {isError ? (
+        <QueryError onRetry={() => void refetch()} />
+      ) : isPending ? (
         <div aria-busy="true" className="grid gap-6 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <div key={i} className="h-[40rem] animate-pulse rounded-xl bg-surface" />

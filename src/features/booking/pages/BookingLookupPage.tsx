@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { ApiError, useBookingLookupMutation } from '@/entities/api'
 import { isValidReference } from '@/entities/booking'
 import { trMobileSchema } from '@/shared/lib/phone'
-import { Button, Container, Field, Input } from '@/shared/ui'
+import { Button, Container, Field, Input, QueryError } from '@/shared/ui'
 import { BookingDetail } from '../ui/BookingDetail'
 
 const lookupSchema = z.object({
@@ -54,6 +54,7 @@ export function BookingLookupPage() {
                 {t('lookup.notFound')}
               </p>
             )}
+            {lookup.isError && !notFound && <QueryError />}
             <Field
               label={t('lookup.reference')}
               hint={t('lookup.referenceHint')}

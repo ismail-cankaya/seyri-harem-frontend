@@ -20,8 +20,17 @@
     "toHome": "Anasayfaya dön",
     "toTours": "Umre turlarına bakın"
   },
-  "draft": {
-    "pageInProgress": "Bu sayfayı hazırlıyoruz, içerik yakında geliyor."
+  "errors": {
+    "retry": "Tekrar dene",
+    "whatsapp": "WhatsApp'tan yazın",
+    "query": {
+      "title": "Bilgileri şu an getiremedik",
+      "body": "Bağlantıda bir sorun olabilir. Biraz sonra tekrar deneyin; acele ediyorsanız WhatsApp'tan yazın, hemen yardımcı olalım."
+    },
+    "route": {
+      "title": "Bu sayfa açılırken bir sorun çıktı",
+      "body": "Sayfayı yenilemek çoğu zaman yetiyor. Olmazsa anasayfaya dönebilir ya da bize WhatsApp'tan yazabilirsiniz."
+    }
   },
   "pages": {
     "home": "Anasayfa",

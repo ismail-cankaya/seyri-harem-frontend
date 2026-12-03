@@ -4,6 +4,7 @@ import { LOCALES, ROUTE_KEYS, routePattern, type Locale, type RouteKey } from '@
 import { RequireAuth } from './guards/RequireAuth'
 import { SiteLayout } from './layouts/SiteLayout'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { RouteErrorPage } from './pages/RouteErrorPage'
 
 type PageLoader = () => Promise<ComponentType>
 
@@ -46,20 +47,30 @@ function route(key: RouteKey, locale: Locale): RouteObject {
   }
 }
 
-/** Public site routes for every enabled locale, built from the localized path table. */
+/**
+ * Public site routes for every enabled locale, built from the localized path table. Page errors
+ * are caught inside the layout so the header and footer stay; the outer boundary covers the
+ * layout itself.
+ */
 export const routes: RouteObject[] = [
   {
     Component: SiteLayout,
+    ErrorBoundary: RouteErrorPage,
     HydrateFallback: () => null,
     children: [
-      ...LOCALES.flatMap((locale) => [
-        ...ROUTE_KEYS.filter((key) => !PROTECTED.has(key)).map((key) => route(key, locale)),
-        {
-          Component: RequireAuth,
-          children: [...PROTECTED].map((key) => route(key, locale)),
-        },
-      ]),
-      { path: '*', Component: NotFoundPage },
+      {
+        ErrorBoundary: RouteErrorPage,
+        children: [
+          ...LOCALES.flatMap((locale) => [
+            ...ROUTE_KEYS.filter((key) => !PROTECTED.has(key)).map((key) => route(key, locale)),
+            {
+              Component: RequireAuth,
+              children: [...PROTECTED].map((key) => route(key, locale)),
+            },
+          ]),
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
     ],
   },
 ]

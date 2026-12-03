@@ -53,7 +53,9 @@ export function LoginPage() {
             </LocalizedLink>
           </p>
           <p className="mt-3 text-ink-muted">{t('login.guestNote')}</p>
-          <p className="mt-3 text-xs text-ink-muted">{t('login.draftNote')}</p>
+          {import.meta.env.DEV && (
+            <p className="mt-3 text-xs text-ink-muted">{t('login.draftNote')}</p>
+          )}
         </>
       }
     >
