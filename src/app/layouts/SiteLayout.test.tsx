@@ -68,6 +68,18 @@ describe('SiteLayout', () => {
       'href',
       '/rezervasyon-sorgula',
     )
+    expect(within(menu).getByRole('link', { name: /Paketleri karşılaştır/ })).toHaveAttribute(
+      'href',
+      '/umre-turlari?by=package#karsilastir',
+    )
+    // No two entries of the grouped menu lead to the same place (the phone-only header links
+    // above the groups repeat the desktop header on purpose).
+    const targets = within(menu)
+      .getAllByRole('list')
+      .filter((list) => list.hasAttribute('aria-labelledby'))
+      .flatMap((list) => within(list).getAllByRole('link'))
+      .map((link) => link.getAttribute('href'))
+    expect(new Set(targets).size).toBe(targets.length)
     await userEvent.keyboard('{Escape}')
     expect(screen.queryByRole('navigation', { name: i18n.t('menu.label') })).not.toBeInTheDocument()
     expect(trigger).toHaveFocus()

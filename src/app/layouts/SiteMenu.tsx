@@ -146,7 +146,7 @@ function MenuIcon({ icon: Icon, large = false }: { icon: LucideIcon; large?: boo
 }
 
 function MenuColumn({ group, onNavigate }: { group: MenuGroup; onNavigate: () => void }) {
-  const { t } = useTranslation()
+  const { t } = useTranslation(['common', 'tours'])
   const titleId = `menu-group-${group.key}`
   return (
     <div>
@@ -159,6 +159,7 @@ function MenuColumn({ group, onNavigate }: { group: MenuGroup; onNavigate: () =>
             <LocalizedLink
               to={link.to}
               query={link.query}
+              hash={link.anchor ? t(link.anchor) : undefined}
               onClick={onNavigate}
               className={cn(
                 'group -mx-2 flex gap-3 rounded-md px-2 py-2 hover:bg-surface',

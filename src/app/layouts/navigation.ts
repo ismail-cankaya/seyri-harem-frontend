@@ -69,6 +69,8 @@ export type MenuLink = {
   to: RouteKey
   icon: LucideIcon
   query?: RouteQuery
+  /** Translation key of an anchor on the target page, e.g. the comparison table. */
+  anchor?: 'tours:compare.anchor'
   /** One-line description shown under the label. */
   description?: DescribedLinkKey
 }
@@ -90,6 +92,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         to: 'tours',
         icon: Layers,
         query: { by: 'package' },
+        anchor: 'tours:compare.anchor',
         description: 'byPackage',
       },
       {

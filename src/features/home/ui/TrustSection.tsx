@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { ArrowRight } from 'lucide-react'
+import { LocalizedLink } from '@/shared/routing'
 import { Photo, Section } from '@/shared/ui'
 
 const FACTS = ['office', 'license', 'payment', 'guidance'] as const
@@ -20,6 +22,16 @@ export function TrustSection() {
               </div>
             ))}
           </dl>
+          <LocalizedLink
+            to="assurance"
+            className="group mt-8 inline-flex items-center gap-2 font-medium text-accent-ink"
+          >
+            <span className="underline underline-offset-4">{t('trust.assurance')}</span>
+            <ArrowRight
+              aria-hidden
+              className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+            />
+          </LocalizedLink>
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
           {/* Stand-in until the client's own group photo (green vests, Kaaba courtyard) arrives. */}

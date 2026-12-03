@@ -20,7 +20,7 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
       className="overflow-hidden rounded-card bg-surface"
     >
       {hotel.photos.length > 0 && (
-        <ul className="grid grid-cols-3 gap-1">
+        <ul className="grid grid-cols-3 gap-1 print:hidden">
           {hotel.photos.slice(0, 3).map((photo, i) => (
             <li key={photo}>
               <button
@@ -87,7 +87,7 @@ export function HotelCard({ hotel }: { hotel: Hotel }) {
           href={mapsHref(hotel.location)}
           target="_blank"
           rel="noreferrer"
-          className="mt-5 inline-block text-sm text-accent-ink underline underline-offset-4"
+          className="mt-5 inline-block text-sm text-accent-ink underline underline-offset-4 print:hidden"
         >
           {hotel.sample ? t('hotel.mapArea') : t('hotel.map')}
         </a>

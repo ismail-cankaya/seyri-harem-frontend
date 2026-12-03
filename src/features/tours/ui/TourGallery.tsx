@@ -31,12 +31,12 @@ export function TourGallery({
 
   return (
     <div className={cn('relative', className)}>
-      <div className="grid gap-2 md:grid-cols-3 md:grid-rows-2">
+      <div className="grid gap-2 md:h-[26rem] md:grid-cols-3 md:grid-rows-2 lg:h-[32rem]">
         <button
           type="button"
           onClick={() => setIndex(0)}
           aria-label={t('gallery.open', { index: 1, total: items.length })}
-          className="group relative block aspect-[16/10] overflow-hidden rounded-xl md:col-span-2 md:row-span-2 md:aspect-auto md:h-full md:min-h-96"
+          className="group relative block aspect-[16/10] overflow-hidden rounded-xl md:col-span-2 md:row-span-2 md:aspect-auto md:h-full"
         >
           <Photo name={main} priority decorative className="absolute inset-0" />
           <span className="absolute bottom-3 left-3 rounded-full bg-ink/70 px-2.5 py-1 text-xs text-on-primary">
@@ -49,7 +49,7 @@ export function TourGallery({
             type="button"
             onClick={() => setIndex(i + 1)}
             aria-label={t('gallery.open', { index: i + 2, total: items.length })}
-            className="relative hidden aspect-[4/3] overflow-hidden rounded-xl md:block"
+            className="relative hidden overflow-hidden rounded-xl md:block md:h-full"
           >
             <Photo name={photo} decorative className="absolute inset-0" />
           </button>

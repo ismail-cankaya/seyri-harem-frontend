@@ -45,7 +45,7 @@ export function AssurancePage() {
           <section
             id={t('assurance.cancellationAnchor')}
             aria-labelledby="assurance-cancellation"
-            className="scroll-mt-28"
+            className="scroll-mt-44"
           >
             <h2 id="assurance-cancellation" className="text-2xl">
               {t('assurance.cancellation.title')}

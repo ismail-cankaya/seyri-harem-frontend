@@ -76,7 +76,7 @@ export function Lightbox({
   const credit = photos[key].credit
 
   return createPortal(
-    <div className="fixed inset-0 z-50 bg-ink/95 text-on-primary">
+    <div className="fixed inset-0 z-50 bg-ink text-on-primary">
       <dialog
         ref={dialogRef}
         open

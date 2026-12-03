@@ -182,4 +182,11 @@ describe('home slideshow autoplay', () => {
       vi.useFakeTimers({ toFake: ['Date'], now: today })
     }
   })
+
+  it('links the trust facts to the travel assurance page', async () => {
+    renderRoute('/')
+    expect(
+      await screen.findByRole('link', { name: i18n.t('home:trust.assurance') }),
+    ).toHaveAttribute('href', '/seyahat-guvencesi')
+  })
 })

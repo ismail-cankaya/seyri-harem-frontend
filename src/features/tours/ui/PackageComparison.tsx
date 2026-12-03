@@ -26,7 +26,7 @@ export function PackageComparison({
     cn('border-b border-border px-4 py-4 align-top', recommended && 'bg-accent/8')
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 scroll-mt-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 scroll-mt-44">
       <h2 id={`${id}-title`} className="text-3xl md:text-4xl">
         {t('compare.title')}
       </h2>
