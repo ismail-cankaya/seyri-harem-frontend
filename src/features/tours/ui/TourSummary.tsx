@@ -49,7 +49,7 @@ export function TourSummary({
         <p className="text-sm text-ink-muted">{t('page.hotels')}</p>
         <ul className="mt-1 flex flex-col gap-1 text-sm">
           {tour.hotels.map((hotel) => (
-            <li key={hotel.name}>
+            <li key={hotel.id}>
               {t(`domain:city.${hotel.city}`)}: {hotel.name},{' '}
               {t('domain:distanceToHaram', { distance: hotel.distanceToHaramM })}
             </li>

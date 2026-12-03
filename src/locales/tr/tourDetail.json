@@ -48,5 +48,18 @@
   "notify": {
     "title": "Bu kafile için yer kalmadı",
     "lead": "Benzer tarihte yeni bir kafile açılınca ya da bir yer boşalınca sizi arayalım."
+  },
+  "hotel": {
+    "sample": "Örnek",
+    "sampleNote": "Otel adları örnektir; kesin oteller kayıt sırasında bildirilir. Fotoğraflar otelin bulunduğu bölgeden temsili fotoğraflardır.",
+    "representative": "Temsili fotoğraf: otelin bulunduğu bölge",
+    "openPhoto": "{{name}}: {{index}}. fotoğrafı büyüt",
+    "walk": "Harem’e uzaklık",
+    "walkValue": "Harem’e {{distance}} m, yürüyerek yaklaşık {{minutes}} dakika",
+    "gate": "En yakın kapı",
+    "gateValue": "En yakın kapı: {{gate}}",
+    "features": "Otel olanakları",
+    "map": "Haritada gör",
+    "mapArea": "Bölgeyi haritada gör"
   }
 }

@@ -1,4 +1,5 @@
-import type { ItineraryDay, Tour, TourExtra, TourRoom } from '@/entities/tour'
+import type { Hotel, ItineraryDay, Tour, TourExtra, TourRoom } from '@/entities/tour'
+import type { PhotoKey } from '@/shared/config/photos'
 import { fromMajor } from '@/shared/lib/money'
 
 /**
@@ -155,34 +156,93 @@ function tour(input: TourInput): Tour {
   }
 }
 
+const MAKKAH = { lat: 21.4225, lng: 39.8262 }
+const MADINAH = { lat: 24.4672, lng: 39.6111 }
+const MAKKAH_AREA: PhotoKey[] = ['heroHaramAerial', 'stepChoose', 'trustKaabaNight']
+const MADINAH_AREA: PhotoKey[] = ['heroNabawiCourtyard', 'vuslatNabawiNight', 'heroGreenDome']
+const BASE_FEATURES = ['Kahvaltı ve akşam yemeği', 'Ücretsiz Wi-Fi', 'Asansör', 'Odada klima']
+
+/** Example hotels: names and details are placeholders until the client confirms them. */
 const SAMPLE_HOTELS = {
-  economyMakkah: { name: 'Mekke 4★ otel (örnek)', city: 'makkah', stars: 4, distanceToHaramM: 650 },
+  economyMakkah: {
+    id: 'hotel-makkah-4',
+    name: 'Mekke 4★ otel (örnek)',
+    city: 'makkah',
+    stars: 4,
+    distanceToHaramM: 650,
+    walkMinutes: 9,
+    nearestGate: 'Kral Abdülaziz Kapısı',
+    features: BASE_FEATURES,
+    photos: MAKKAH_AREA,
+    location: MAKKAH,
+    sample: true,
+  },
   economyMadinah: {
+    id: 'hotel-madinah-4',
     name: 'Medine 4★ otel (örnek)',
     city: 'madinah',
     stars: 4,
     distanceToHaramM: 300,
+    walkMinutes: 4,
+    nearestGate: 'Bâbüsselâm',
+    features: BASE_FEATURES,
+    photos: MADINAH_AREA,
+    location: MADINAH,
+    sample: true,
   },
-  comfortMakkah: { name: 'Mekke 5★ otel (örnek)', city: 'makkah', stars: 5, distanceToHaramM: 350 },
+  comfortMakkah: {
+    id: 'hotel-makkah-5',
+    name: 'Mekke 5★ otel (örnek)',
+    city: 'makkah',
+    stars: 5,
+    distanceToHaramM: 350,
+    walkMinutes: 5,
+    nearestGate: 'Kral Fahd Kapısı',
+    features: [...BASE_FEATURES, 'Açık büfe yemek'],
+    photos: MAKKAH_AREA,
+    location: MAKKAH,
+    sample: true,
+  },
   comfortMadinah: {
+    id: 'hotel-madinah-5',
     name: 'Medine 5★ otel (örnek)',
     city: 'madinah',
     stars: 5,
     distanceToHaramM: 150,
+    walkMinutes: 2,
+    nearestGate: 'Bâbüsselâm',
+    features: [...BASE_FEATURES, 'Açık büfe yemek'],
+    photos: MADINAH_AREA,
+    location: MADINAH,
+    sample: true,
   },
   premiumMakkah: {
+    id: 'hotel-makkah-5-front',
     name: 'Mekke Harem cepheli 5★ otel (örnek)',
     city: 'makkah',
     stars: 5,
     distanceToHaramM: 50,
+    walkMinutes: 1,
+    nearestGate: 'Kral Abdülaziz Kapısı',
+    features: [...BASE_FEATURES, 'Açık büfe yemek', 'Harem manzaralı oda seçeneği'],
+    photos: MAKKAH_AREA,
+    location: MAKKAH,
+    sample: true,
   },
   premiumMadinah: {
+    id: 'hotel-madinah-5-front',
     name: 'Medine Harem cepheli 5★ otel (örnek)',
     city: 'madinah',
     stars: 5,
     distanceToHaramM: 80,
+    walkMinutes: 1,
+    nearestGate: 'Bâbüsselâm',
+    features: [...BASE_FEATURES, 'Açık büfe yemek', 'Harem manzaralı oda seçeneği'],
+    photos: MADINAH_AREA,
+    location: MADINAH,
+    sample: true,
   },
-} as const
+} satisfies Record<string, Hotel>
 
 export const tours: Tour[] = [
   tour({

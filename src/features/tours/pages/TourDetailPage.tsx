@@ -15,6 +15,7 @@ import { PACKAGE_PHOTOS } from '../model/packages'
 import { photos } from '@/shared/config/photos'
 import { parseSearch } from '../model/search'
 import { BookingPanel } from '../ui/BookingPanel'
+import { HotelCard } from '../ui/HotelCard'
 import { NotifyDatesForm } from '../ui/NotifyDatesForm'
 import { QuoteRequest } from '../ui/QuoteRequest'
 import { RoomCards } from '../ui/RoomCards'
@@ -145,18 +146,14 @@ export function TourDetailPage() {
           </Block>
 
           <Block title={t('hotels')} id="hotels">
-            <ul className="grid gap-4 md:grid-cols-2">
+            {tour.hotels.some((hotel) => hotel.sample) && (
+              <p className="mb-6 max-w-2xl text-sm text-ink-muted">{t('hotel.sampleNote')}</p>
+            )}
+            <div className="grid gap-6 md:grid-cols-2">
               {tour.hotels.map((hotel) => (
-                <li key={hotel.name} className="rounded-card bg-surface p-5">
-                  <p className="text-sm text-ink-muted">{t(`domain:city.${hotel.city}`)}</p>
-                  <p className="mt-1 text-lg">{hotel.name}</p>
-                  <p className="mt-1 text-sm">
-                    {t('domain:stars', { count: hotel.stars })},{' '}
-                    {t('domain:distanceToHaram', { distance: hotel.distanceToHaramM })}
-                  </p>
-                </li>
+                <HotelCard key={hotel.id} hotel={hotel} />
               ))}
-            </ul>
+            </div>
           </Block>
 
           <Block title={t('includes')} id="includes">

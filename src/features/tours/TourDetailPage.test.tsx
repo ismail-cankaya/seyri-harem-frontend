@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { i18n } from '@/shared/i18n'
 import { renderRoute } from '@/test/renderRoute'
 
@@ -17,6 +18,23 @@ describe('tour detail page', () => {
       'href',
       '/rezervasyon/ocak-umresi-2027?adults=3&children=0&infants=0',
     )
+  })
+
+  it('shows each hotel with its walk, gate, map and photos', async () => {
+    renderRoute('/umre-turlari/ocak-umresi-2027')
+    const stay = await screen.findByRole('region', { name: i18n.t('tourDetail:hotels') })
+    const hotels = within(stay).getAllByRole('article')
+    expect(hotels).toHaveLength(2)
+    const [madinah] = hotels
+    expect(within(madinah).getByText(i18n.t('tourDetail:hotel.sample'))).toBeInTheDocument()
+    expect(within(madinah).getByText(/yürüyerek yaklaşık/)).toBeInTheDocument()
+    expect(
+      within(madinah).getByRole('link', { name: i18n.t('tourDetail:hotel.mapArea') }),
+    ).toHaveAttribute('href', expect.stringContaining('google.com/maps'))
+
+    await userEvent.click(within(madinah).getAllByRole('button')[0])
+    const viewer = screen.getByRole('dialog', { name: i18n.t('lightbox.label') })
+    expect(within(viewer).getByText(i18n.t('tourDetail:hotel.representative'))).toBeInTheDocument()
   })
 
   it('explains fixed packages', async () => {
