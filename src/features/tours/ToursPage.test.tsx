@@ -80,3 +80,28 @@ describe('tours page', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('package comparison', () => {
+  it('lines the packages up in an accessible table reached from home', async () => {
+    renderRoute('/umre-turlari#karsilastir')
+    const table = await screen.findByRole('table', {
+      name: i18n.t('tours:compare.title'),
+    })
+    const headers = within(table).getAllByRole('columnheader')
+    expect(headers.map((th) => th.textContent)).toEqual([
+      i18n.t('tours:compare.feature'),
+      'Ekonomik',
+      expect.stringContaining('Konforlu'),
+      'Premium',
+    ])
+    expect(within(table).getByRole('rowheader', { name: 'Harem’e mesafe' })).toBeInTheDocument()
+    expect(within(table).getByRole('cell', { name: '50–80 m' })).toBeInTheDocument()
+  })
+
+  it('home links to the table', async () => {
+    renderRoute('/')
+    expect(
+      await screen.findByRole('link', { name: i18n.t('home:packages.compare') }),
+    ).toHaveAttribute('href', '/umre-turlari#karsilastir')
+  })
+})

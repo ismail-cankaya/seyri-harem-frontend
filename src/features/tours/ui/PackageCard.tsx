@@ -9,18 +9,10 @@ import { formatDate } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
 import { LocalizedLink } from '@/shared/routing'
 import { buttonClasses, Photo } from '@/shared/ui'
-import { PACKAGE_PHOTOS } from '../model/packages'
+import { lowestPrice, PACKAGE_PHOTOS } from '../model/packages'
 
 /** Rows shown on the card face; the rest stay for the detailed view. */
 const FACE_ROWS = 3
-
-function lowestPrice(tours: TourWithAvailability[]) {
-  const priced = tours
-    .map((tour) => ({ tour, price: startingPrice(tour) }))
-    .filter((entry): entry is { tour: TourWithAvailability; price: number } => entry.price !== null)
-  if (priced.length === 0) return null
-  return priced.reduce((low, entry) => (entry.price < low.price ? entry : low))
-}
 
 /**
  * A package as a photo-led card: the photograph carries the name, the face lists the

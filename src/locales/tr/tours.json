@@ -84,5 +84,14 @@
         "body": "Premium gibi bazı paketlerde oda baştan belli, siz sadece kaç kişi olduğunuzu seçersiniz."
       }
     }
+  },
+  "compare": {
+    "anchor": "karsilastir",
+    "title": "Paketleri yan yana karşılaştırın",
+    "intro": "Otel, mesafe, oda ve hizmet farklarını tek tabloda görün. Fiyatlar kayıt alan en uygun tarihe göredir.",
+    "price": "Kişi başı en düşük fiyat",
+    "noDates": "Şu an kayıt alan tarih yok",
+    "dates": "{{name}} tarihleri",
+    "feature": "Özellik"
   }
 }

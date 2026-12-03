@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { usePackagesQuery, type TourWithAvailability } from '@/entities/api'
+import { useScrollToHash } from '@/shared/hooks/useScrollToHash'
 import { QueryError } from '@/shared/ui'
 import { PackageCard } from './PackageCard'
+import { PackageComparison } from './PackageComparison'
 
 const MODES = ['private', 'shared', 'fixed'] as const
 
@@ -9,6 +11,7 @@ const MODES = ['private', 'shared', 'fixed'] as const
 export function PackagesView({ tours }: { tours: TourWithAvailability[] }) {
   const { t } = useTranslation('tours')
   const { data: packages, isPending, isError, refetch } = usePackagesQuery()
+  useScrollToHash(packages !== undefined)
 
   return (
     <>
@@ -32,6 +35,10 @@ export function PackagesView({ tours }: { tours: TourWithAvailability[] }) {
             />
           ))}
         </div>
+      )}
+
+      {packages && packages.length > 1 && (
+        <PackageComparison packages={packages} tours={tours} id={t('compare.anchor')} />
       )}
 
       <section aria-labelledby="room-modes" className="mt-16 rounded-xl bg-surface p-6 md:p-10">

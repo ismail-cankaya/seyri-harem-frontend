@@ -6,7 +6,7 @@ import { buttonClasses, QueryError, Section } from '@/shared/ui'
 
 /** The three packages as photo-led cards with their current lowest price. */
 export function PackagesShowcase() {
-  const { t } = useTranslation('home')
+  const { t } = useTranslation(['home', 'tours'])
   const { data: packages = [], isError, refetch } = usePackagesQuery()
   const { data: tours } = useToursQuery()
   if (isError)
@@ -24,7 +24,11 @@ export function PackagesShowcase() {
       title={t('packages.title')}
       intro={t('packages.intro')}
       actions={
-        <LocalizedLink to="tours" className={buttonClasses('outline', 'md')}>
+        <LocalizedLink
+          to="tours"
+          hash={t('tours:compare.anchor')}
+          className={buttonClasses('outline', 'md')}
+        >
           {t('packages.compare')}
         </LocalizedLink>
       }
