@@ -1,5 +1,6 @@
 import type {
   Faq,
+  GalleryAlbum,
   Guide,
   PackageInfo,
   SiteSettings,
@@ -368,5 +369,49 @@ export const testimonials: Testimonial[] = [
     quote:
       'Tek başıma gittim, paylaşımlı oda aldım. Oda arkadaşlarımla hâlâ görüşüyoruz. Ödemeyi WhatsApp’tan konuşup taksitlendirdik, sonradan hiçbir sürpriz çıkmadı.',
     placeholder: true,
+  },
+]
+
+/**
+ * Gallery albums by place. Licensed Commons photos (shared/config/photos) stand in until the
+ * client's archive of their own groups arrives; then albums per group (month and year) follow.
+ */
+export const gallery: GalleryAlbum[] = [
+  {
+    slug: 'medine',
+    title: 'Medine',
+    summary: 'Mescid-i Nebevi’nin avlusu, Yeşil Kubbe ve gece ışıkları.',
+    photos: [
+      'heroNabawiCourtyard',
+      'heroGreenDome',
+      'vuslatNabawiNight',
+      'guestNabawiInterior',
+      'stepReturn',
+      'packageComfort',
+    ],
+    representative: true,
+  },
+  {
+    slug: 'mekke',
+    title: 'Mekke',
+    summary: 'Kâbe, Mescid-i Haram’ın avlusu ve gece tavafı.',
+    photos: [
+      'heroKaaba',
+      'heroHaramAerial',
+      'stepChoose',
+      'trustKaabaNight',
+      'guestTawafNight',
+      'stepPlan',
+      'packagePremium',
+      'packageEconomy',
+    ],
+    representative: true,
+  },
+  {
+    slug: 'ziyaretler',
+    title: 'Ziyaretler',
+    summary: 'Kuba Mescidi, Uhud Dağı ve Hira Mağarası’nın bulunduğu Nur Dağı.',
+    photos: ['guestQuba', 'guestQubaWalkway', 'guestUhud', 'guestJabalNur'],
+    representative: true,
   },
 ]

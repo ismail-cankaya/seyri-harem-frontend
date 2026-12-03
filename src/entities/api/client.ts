@@ -8,6 +8,7 @@ import type {
 } from '@/entities/booking'
 import type {
   Faq,
+  GalleryAlbum,
   Guide,
   PackageInfo,
   SiteSettings,
@@ -94,6 +95,7 @@ export type ApiClient = {
   listPackages(): Promise<PackageInfo[]>
   listTeam(): Promise<TeamMember[]>
   listTestimonials(): Promise<Testimonial[]>
+  listGallery(): Promise<GalleryAlbum[]>
 
   /** A request from one of the site's lead forms (phase 4). */
   createLead(input: LeadInput): Promise<Lead>

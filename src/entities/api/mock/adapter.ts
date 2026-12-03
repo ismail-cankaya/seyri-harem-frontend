@@ -10,7 +10,7 @@ import {
 import { generateLeadNumber, type Lead, type LeadInput } from '@/entities/lead'
 import type { User } from '@/entities/user'
 import { isBookable, type Tour } from '@/entities/tour'
-import { faqs, guides, packages, settings, team, testimonials } from '@/mocks/content'
+import { faqs, gallery, guides, packages, settings, team, testimonials } from '@/mocks/content'
 import { site } from '@/shared/config/site'
 import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { i18n } from '@/shared/i18n'
@@ -256,6 +256,7 @@ export const mockApi: ApiClient = {
   listPackages: () => respond(packages),
   listTeam: () => respond(team),
   listTestimonials: () => respond(testimonials),
+  listGallery: () => respond(gallery),
 
   createLead: (input: LeadInput) => {
     if (!input.consent) return fail('validation')

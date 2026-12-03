@@ -62,6 +62,7 @@ export function SiteFooter() {
             links={[
               { to: 'about', label: t('footer.aboutUs') },
               { to: 'team', label: t('footer.team') },
+              { to: 'gallery', label: t('footer.gallery') },
               { to: 'assurance', label: t('footer.assurance') },
               { to: 'faq', label: t('footer.faq') },
               { to: 'contact', label: t('nav.contact') },

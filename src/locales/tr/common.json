@@ -53,6 +53,7 @@
     "faq": "Sıkça sorulan sorular",
     "about": "Hakkımızda",
     "team": "Ekibimiz",
+    "gallery": "Galeri",
     "contact": "İletişim",
     "assurance": "Seyahat güvencesi",
     "privacy": "Gizlilik politikası",
@@ -100,7 +101,8 @@
       "groupRequest": "Grup umre talebi",
       "team": "Ekibimiz",
       "preparation": "Hazırlık listesi",
-      "assurance": "Seyahat güvencesi"
+      "assurance": "Seyahat güvencesi",
+      "gallery": "Galeri"
     },
     "descriptions": {
       "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
@@ -161,7 +163,8 @@
     "groupRequest": "Grup umre talebi",
     "team": "Ekibimiz",
     "preparation": "Umre hazırlık listesi",
-    "assurance": "Seyahat güvencesi"
+    "assurance": "Seyahat güvencesi",
+    "gallery": "Galeri"
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",
@@ -195,5 +198,12 @@
     "necessaryHint": "Oturum ve rezervasyon için şart; kapatılamaz.",
     "media": "Harita ve dış içerikler",
     "mediaHint": "İletişim sayfasındaki Google Haritalar."
+  },
+  "lightbox": {
+    "label": "Fotoğraf görüntüleyici",
+    "position": "{{current}} / {{total}}",
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf",
+    "credit": "Fotoğraf: {{author}}, {{license}}"
   }
 }

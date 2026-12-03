@@ -157,5 +157,13 @@
       },
       "contract": "Bağlayıcı koşullar rezervasyonda onayladığınız sözleşmede yer alır:"
     }
+  },
+  "gallery": {
+    "lead": "Gideceğiniz yerleri önceden görmek isteyenler için Medine’den, Mekke’den ve ziyaret noktalarından kareler.",
+    "representativeNote": "Bu sayfadaki fotoğraflar lisanslı temsili fotoğraflardır. Kafilelerimizin kendi fotoğraflarını ekledikçe kafile albümleri burada yer alacak.",
+    "representative": "Temsili fotoğraf",
+    "count": "{{count}} fotoğraf",
+    "open": "Büyüt: {{alt}}",
+    "instagram": "Kafilelerimizden güncel kareler ve videolar Instagram hesabımızda."
   }
 }

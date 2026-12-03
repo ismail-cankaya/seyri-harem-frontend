@@ -1,6 +1,7 @@
 export type {
   Announcement,
   Faq,
+  GalleryAlbum,
   FaqCategory,
   Guide,
   GuideCategory,

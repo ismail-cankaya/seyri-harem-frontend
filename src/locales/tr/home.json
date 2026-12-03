@@ -152,11 +152,6 @@
     "representativePhoto": "Temsili fotoğraf",
     "placeholderNote": "Bu bölümdeki yorumlar ve fotoğraflar örnektir. Misafirlerimizin izniyle kendi yorumları ve fotoğrafları eklenecek."
   },
-  "instagram": {
-    "title": "Kafilelerimizden kareler",
-    "follow": "Instagram’da bizi takip edin",
-    "photo": "Instagram gönderisi {{index}}"
-  },
   "faq": {
     "title": "Aklınıza takılanlar",
     "all": "Tüm sorular"
@@ -164,5 +159,11 @@
   "callback": {
     "title": "Sizi arayalım",
     "lead": "Aklınızdaki soruyu telefonda konuşmak daha kolaysa numaranızı bırakın; uygun saatte biz arayalım."
+  },
+  "gallery": {
+    "title": "Medine’den ve Mekke’den",
+    "representative": "Temsili fotoğraflar; kafilelerimizin kendi fotoğrafları yakında.",
+    "all": "Galeriye bakın",
+    "instagram": "Instagram’da {{handle}}"
   }
 }

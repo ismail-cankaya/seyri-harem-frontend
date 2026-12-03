@@ -44,6 +44,15 @@ export type PackageInfo = {
   recommended: boolean
 }
 
+/** A gallery album; representative photos until the client's own group photos arrive. */
+export type GalleryAlbum = {
+  slug: string
+  title: string
+  summary: string
+  photos: PhotoKey[]
+  representative: boolean
+}
+
 export type TeamRole = 'hoca' | 'groupLeader' | 'localGuide'
 
 export type TeamMember = {

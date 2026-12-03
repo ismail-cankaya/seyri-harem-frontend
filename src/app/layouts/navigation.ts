@@ -5,6 +5,7 @@ import {
   Cookie,
   CalendarDays,
   FileLock,
+  Images,
   FilePen,
   Layers,
   ListChecks,
@@ -51,6 +52,7 @@ export type MenuLinkKey =
   | 'faq'
   | 'about'
   | 'team'
+  | 'gallery'
   | 'assurance'
   | 'contact'
   | 'privacy'
@@ -125,6 +127,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     links: [
       { key: 'about', to: 'about', icon: Users },
       { key: 'team', to: 'team', icon: Contact },
+      { key: 'gallery', to: 'gallery', icon: Images },
       { key: 'assurance', to: 'assurance', icon: BadgeCheck },
       { key: 'contact', to: 'contact', icon: Phone },
       { key: 'privacy', to: 'privacy', icon: ShieldCheck },
