@@ -21,6 +21,7 @@ export const settings: SiteSettings = {
 export const faqs: Faq[] = [
   {
     id: 'price-includes',
+    onTours: true,
     category: 'general',
     question: 'Fiyata neler dahil?',
     answer:
@@ -35,6 +36,7 @@ export const faqs: Faq[] = [
   },
   {
     id: 'hold',
+    onTours: true,
     category: 'payment',
     question: 'Rezervasyonum ne kadar süre tutulur?',
     answer:
@@ -42,6 +44,7 @@ export const faqs: Faq[] = [
   },
   {
     id: 'shared-room',
+    onTours: true,
     category: 'travel',
     question: 'Paylaşımlı oda ne demek?',
     answer:
@@ -70,6 +73,7 @@ export const faqs: Faq[] = [
   },
   {
     id: 'hotel-distance',
+    onTours: true,
     category: 'travel',
     question: 'Oteller Harem’e ne kadar uzaklıkta?',
     answer:
@@ -84,10 +88,35 @@ export const faqs: Faq[] = [
   },
   {
     id: 'cancel',
+    onTours: true,
     category: 'payment',
     question: 'Rezervasyonumu iptal edebilir miyim?',
     answer:
       'Edebilirsiniz. İade oranı, kalkışa ne kadar süre kaldığına göre değişiyor; ayrıntılar mesafeli satış sözleşmesinde. Sormak isterseniz WhatsApp’tan yazın.',
+  },
+  {
+    id: 'economy-walk',
+    category: 'travel',
+    packageTiers: ['economy'],
+    question: 'Ekonomik pakette otelden Harem’e nasıl gidiliyor?',
+    answer:
+      'Ekonomik paketteki oteller Harem’e yürüme mesafesindedir. Tur sayfasında her otelin Harem’e uzaklığını ve yürüme süresini görebilirsiniz; yürümekte zorlanan misafirlerimiz için kayıt sırasında birlikte çözüm ararız.',
+  },
+  {
+    id: 'comfort-meals',
+    category: 'travel',
+    packageTiers: ['comfort', 'premium'],
+    question: 'Yemekler nasıl veriliyor?',
+    answer:
+      'Konfor ve premium paketlerde otelde sabah kahvaltısı ve akşam yemeği açık büfe verilir. Özel bir beslenme ihtiyacınız varsa kayıt sırasında söyleyin, otele önceden iletelim.',
+  },
+  {
+    id: 'premium-view',
+    category: 'travel',
+    packageTiers: ['premium'],
+    question: 'Harem manzaralı oda garanti mi?',
+    answer:
+      'Harem cepheli otellerde manzaralı oda sayısı sınırlıdır ve otelin onayına bağlıdır. Manzaralı oda isterseniz kayıt sırasında söyleyin; kesinleşip kesinleşmediğini size ayrıca bildiririz.',
   },
 ]
 
@@ -315,6 +344,7 @@ export const testimonials: Testimonial[] = [
     name: 'Ayşe K.',
     city: 'İstanbul',
     tourTitle: 'Kasım Umresi 2026',
+    packageTier: 'economy',
     photo: 'guestQuba',
     quote:
       'İlk umremdi, açıkçası çok tedirgindim. Daha yola çıkmadan seminerde her şeyi tek tek anlattılar. Medine’de Kuba Mescidi’ne yürüdüğümüz o sabahı hiç unutmuyorum. Hocamız hep yanımızdaydı, bir an bile kendimi yalnız hissetmedim.',
@@ -325,6 +355,7 @@ export const testimonials: Testimonial[] = [
     name: 'Hasan T.',
     city: 'Bursa',
     tourTitle: 'Ekim Umresi 2026',
+    packageTier: 'comfort',
     photo: 'guestNabawiInterior',
     quote:
       'Annemle babamı ilk kez götürdüm. Babam yürümekte zorlanıyor; otelin Harem’e yakın olması ve tekerlekli sandalyeyi önceden ayarlamaları işimizi çok kolaylaştırdı. Ravza’da babamın gözlerinin dolduğunu görmek bana yetti.',
@@ -335,6 +366,7 @@ export const testimonials: Testimonial[] = [
     name: 'Zeynep ve Emre A.',
     city: 'Ankara',
     tourTitle: 'Ekim Umresi 2026',
+    packageTier: 'comfort',
     photo: 'guestJabalNur',
     quote:
       'Evlendikten sonraki ilk yolculuğumuz umre olsun istedik. Yeni evlilere indirim olması da güzel sürpriz oldu. Nur Dağı’na çıktığımız gün ikimiz için de çok özeldi.',
@@ -345,6 +377,7 @@ export const testimonials: Testimonial[] = [
     name: 'Selim Y.',
     city: 'Kocaeli',
     tourTitle: 'Eylül Umresi 2026',
+    packageTier: 'economy',
     photo: 'guestTawafNight',
     quote:
       'Gece tavafına çıktığımızda Harem bambaşkaydı. Program dolu ama yorucu değildi, dinlenmeye de vakit kaldı. İnşallah bir dahaki sefere yine sizinle.',
@@ -355,6 +388,7 @@ export const testimonials: Testimonial[] = [
     name: 'Hatice B.',
     city: 'Sakarya',
     tourTitle: 'Ramazan Umresi 2026',
+    packageTier: 'premium',
     photo: 'guestUhud',
     quote:
       'Üç çocukla gitmek gözümüzü korkutuyordu. Aile odası çok rahattı. Uhud’da hocamız anlatırken çocuklar bile can kulağıyla dinledi, dönüşte hâlâ soruyorlardı.',
@@ -365,6 +399,7 @@ export const testimonials: Testimonial[] = [
     name: 'Osman Ç.',
     city: 'İstanbul',
     tourTitle: 'Şubat Umresi 2026',
+    packageTier: 'comfort',
     photo: 'guestQubaWalkway',
     quote:
       'Tek başıma gittim, paylaşımlı oda aldım. Oda arkadaşlarımla hâlâ görüşüyoruz. Ödemeyi WhatsApp’tan konuşup taksitlendirdik, sonradan hiçbir sürpriz çıkmadı.',

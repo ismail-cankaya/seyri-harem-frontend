@@ -139,7 +139,7 @@ describe('home sections', () => {
     await within(section).findByText(/İlk umremdi/)
     expect(within(section).getAllByRole('figure')).toHaveLength(6)
     expect(
-      within(section).getAllByText(i18n.t('home:testimonials.representativePhoto')),
+      within(section).getAllByText(i18n.t('domain:testimonial.representativePhoto')),
     ).toHaveLength(6)
     expect(within(section).getByText(i18n.t('home:testimonials.placeholder'))).toBeInTheDocument()
     expect(

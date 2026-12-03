@@ -61,5 +61,19 @@
     "features": "Otel olanakları",
     "map": "Haritada gör",
     "mapArea": "Bölgeyi haritada gör"
+  },
+  "print": "Programı yazdır",
+  "gallery": {
+    "representative": "Temsili fotoğraf",
+    "open": "Fotoğrafı büyüt ({{index}}/{{total}})",
+    "all": "Tüm fotoğraflar ({{count}})"
+  },
+  "faq": {
+    "title": "Bu tur hakkında sorulanlar",
+    "all": "Tüm sorular"
+  },
+  "stories": {
+    "title": "Bu paketle gidenler",
+    "sampleNote": "Yorumlar ve fotoğraflar örnektir; misafirlerimizin izniyle kendi yorumları eklenecek."
   }
 }

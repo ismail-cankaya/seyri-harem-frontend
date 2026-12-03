@@ -57,3 +57,25 @@ describe('tour detail page', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('tour detail extras', () => {
+  it('opens the photo gallery and answers questions of this package', async () => {
+    renderRoute('/umre-turlari/ramazan-premium-umresi-2027')
+    await screen.findByRole('heading', { level: 1 })
+    await userEvent.click(screen.getByRole('button', { name: /^Tüm fotoğraflar/ }))
+    expect(screen.getByRole('dialog', { name: i18n.t('lightbox.label') })).toBeInTheDocument()
+    await userEvent.keyboard('{Escape}')
+
+    const faq = screen.getByRole('region', { name: i18n.t('tourDetail:faq.title') })
+    // Premium questions come before the general ones.
+    const questions = within(faq).getAllByRole('group')
+    expect(questions[0]).toHaveTextContent('Yemekler nasıl veriliyor?')
+    expect(questions[1]).toHaveTextContent('Harem manzaralı oda garanti mi?')
+    expect(questions).toHaveLength(6)
+
+    const stories = screen.getByRole('region', { name: i18n.t('tourDetail:stories.title') })
+    expect(within(stories).getAllByRole('figure')).toHaveLength(3)
+    expect(within(stories).getByText(/Ramazan Umresi 2026/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: i18n.t('tourDetail:print') })).toBeInTheDocument()
+  })
+})

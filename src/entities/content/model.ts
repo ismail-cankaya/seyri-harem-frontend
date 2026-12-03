@@ -9,6 +9,10 @@ export type Faq = {
   category: FaqCategory
   question: string
   answer: string
+  /** Also shown on every tour page (general questions people ask before booking). */
+  onTours?: boolean
+  /** Shown on tour pages of these packages only (and on the FAQ page). */
+  packageTiers?: PackageTier[]
 }
 
 export type GuideCategory = 'hac' | 'umre' | 'ihram'
@@ -28,6 +32,8 @@ export type Testimonial = {
   name: string
   city: string
   tourTitle: string
+  /** Package of the trip the guest went on; tour pages show stories of the same package first. */
+  packageTier: PackageTier | null
   quote: string
   /** Photo beside the story; representative until the guest shares their own. */
   photo: PhotoKey

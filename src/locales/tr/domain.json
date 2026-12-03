@@ -68,5 +68,8 @@
     "photo": "Fotoğraf: {{name}}, portre",
     "languages": "Dil:",
     "groupsLed": "Eşlik ettiği kafile:"
+  },
+  "testimonial": {
+    "representativePhoto": "Temsili fotoğraf"
   }
 }

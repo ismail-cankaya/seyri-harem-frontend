@@ -12,3 +12,4 @@ export type {
   Testimonial,
 } from './model'
 export { TeamMemberCard } from './ui/TeamMemberCard'
+export { TestimonialCard } from './ui/TestimonialCard'
