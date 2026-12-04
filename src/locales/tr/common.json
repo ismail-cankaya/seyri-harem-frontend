@@ -187,17 +187,11 @@
     "guestQubaWalkway": "Kuba Mescidi’nin duvarı boyunca yürüyen ihramlı bir ziyaretçi"
   },
   "consent": {
-    "title": "Çerezler hakkında kısa bir not",
-    "body": "Site, oturumunuz ve rezervasyon taslağınız için gerekli çerezleri kullanır. Harita gibi dış içerikler kendi çerezlerini bırakır; onları siz izin verirseniz yükleriz.",
-    "policy": "Çerez politikası",
-    "acceptAll": "Tümüne izin ver",
-    "necessaryOnly": "Yalnızca gerekli",
-    "preferences": "Tercihler",
-    "save": "Seçimimi kaydet",
-    "necessary": "Gerekli çerezler",
-    "necessaryHint": "Oturum ve rezervasyon için şart; kapatılamaz.",
-    "media": "Harita ve dış içerikler",
-    "mediaHint": "İletişim sayfasındaki Google Haritalar."
+    "title": "Çerez bildirimi",
+    "body": "Gerekli çerezler her zaman açık. Harita gibi dış içerikleri yalnızca onayınızla yükleriz.",
+    "policy": "Ayrıntılar",
+    "accept": "Kabul et",
+    "reject": "Reddet"
   },
   "lightbox": {
     "label": "Fotoğraf görüntüleyici",
