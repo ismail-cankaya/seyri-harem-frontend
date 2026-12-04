@@ -24,6 +24,8 @@ import type {
   AdminApiClient,
   AdminBooking,
   AdminCreateBookingInput,
+  AdminCustomer,
+  AdminCustomerDetail,
   AdminBookingDetail,
   AdminPayment,
   AdminTourDetail,
@@ -222,6 +224,71 @@ function planOf(current: AdminTourRoster) {
   return roomingPlan(current.tour, current.bookings, current.assignments)
 }
 
+const digits = (phone: string) => phone.replace(/\D/g, '')
+
+/** Bookings grouped by who made them: members by account, guests by phone number. */
+function customerGroups(): Map<string, { kind: AdminCustomer['kind']; bookings: Booking[] }> {
+  const groups = new Map<string, { kind: AdminCustomer['kind']; bookings: Booking[] }>()
+  for (const user of allUsers().filter((candidate) => candidate.role === 'customer')) {
+    groups.set(`m-${user.id}`, { kind: 'member', bookings: [] })
+  }
+  for (const booking of allBookings()) {
+    const id = booking.userId ? `m-${booking.userId}` : `g-${digits(booking.contact.phone)}`
+    const group = groups.get(id) ?? { kind: booking.userId ? 'member' : 'guest', bookings: [] }
+    group.bookings.push(booking)
+    groups.set(id, group)
+  }
+  return groups
+}
+
+function toCustomer(
+  id: string,
+  group: { kind: AdminCustomer['kind']; bookings: Booking[] },
+): AdminCustomer {
+  const bookings = [...group.bookings].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const latest = bookings[0]
+  const user =
+    group.kind === 'member' ? allUsers().find((candidate) => `m-${candidate.id}` === id) : undefined
+  const paid = new Map<AdminCustomer['paid'][number]['currency'], number>()
+  for (const booking of bookings) {
+    if (booking.paid > 0)
+      paid.set(booking.currency, (paid.get(booking.currency) ?? 0) + booking.paid)
+  }
+  return {
+    id,
+    kind: group.kind,
+    fullName: user?.fullName ?? latest?.contact.fullName ?? '',
+    phone: user?.phone ?? latest?.contact.phone ?? '',
+    email: user?.email ?? latest?.contact.email ?? null,
+    bookingCount: bookings.length,
+    activeBookings: bookings.filter(
+      (booking) => isActiveBooking(booking) && booking.status !== 'completed',
+    ).length,
+    paid: [...paid]
+      .map(([currency, amount]) => ({ currency, amount }))
+      .sort((a, b) => b.amount - a.amount),
+    lastBookingAt: latest?.createdAt ?? null,
+  }
+}
+
+function adminPayments(): AdminPayment[] {
+  const byReference = new Map(allBookings().map((booking) => [booking.reference, booking]))
+  return getDb()
+    .payments.map((payment): AdminPayment | null => {
+      const booking = byReference.get(payment.bookingReference)
+      const tour = booking && findTour(booking.tourId)
+      if (!booking || !tour) return null
+      return {
+        ...payment,
+        tourId: tour.id,
+        tourTitle: tour.title,
+        contactName: booking.contact.fullName,
+      }
+    })
+    .filter((payment): payment is AdminPayment => payment !== null)
+    .sort((a, b) => b.paidAt.localeCompare(a.paidAt) || b.id.localeCompare(a.id))
+}
+
 export function toAdminBooking(booking: Booking): AdminBooking {
   const tour = findTour(booking.tourId)
   if (!tour) throw new ApiError('not_found')
@@ -246,24 +313,7 @@ export const mockAdminApi: AdminApiClient = {
       [...allBookings()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(toAdminBooking),
     ),
 
-  listPayments: () =>
-    guarded('payments.record', () => {
-      const byReference = new Map(allBookings().map((booking) => [booking.reference, booking]))
-      return getDb()
-        .payments.map((payment): AdminPayment | null => {
-          const booking = byReference.get(payment.bookingReference)
-          const tour = booking && findTour(booking.tourId)
-          if (!booking || !tour) return null
-          return {
-            ...payment,
-            tourId: tour.id,
-            tourTitle: tour.title,
-            contactName: booking.contact.fullName,
-          }
-        })
-        .filter((payment): payment is AdminPayment => payment !== null)
-        .sort((a, b) => b.paidAt.localeCompare(a.paidAt) || b.id.localeCompare(a.id))
-    }),
+  listPayments: () => guarded('payments.record', adminPayments),
 
   listActivity: (limit) =>
     guarded('panel.access', () => {
@@ -567,5 +617,26 @@ export const mockAdminApi: AdminApiClient = {
         data: { kind: record.kind, rows: record.rows },
       })
       saveDb()
+    }),
+
+  listCustomers: () =>
+    guarded('bookings.manage', () =>
+      [...customerGroups()]
+        .map(([id, group]) => toCustomer(id, group))
+        .sort((a, b) => (b.lastBookingAt ?? '').localeCompare(a.lastBookingAt ?? '')),
+    ),
+
+  getCustomer: (id) =>
+    guarded('bookings.manage', (): AdminCustomerDetail => {
+      const group = customerGroups().get(id)
+      if (!group) throw new ApiError('not_found')
+      const references = new Set(group.bookings.map((booking) => booking.reference))
+      return {
+        customer: toCustomer(id, group),
+        bookings: [...group.bookings]
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+          .map(toAdminBooking),
+        payments: adminPayments().filter((payment) => references.has(payment.bookingReference)),
+      }
     }),
 }

@@ -12,6 +12,8 @@ export * from './queries'
 export type {
   AdminApiClient,
   AdminCreateBookingInput,
+  AdminCustomer,
+  AdminCustomerDetail,
   AdminBooking,
   AdminBookingDetail,
   AdminPayment,

@@ -1,0 +1,72 @@
+{
+  "title": "Müşteriler",
+  "description": "Site üyeleri ve üye olmadan rezervasyon yapan misafirler.",
+  "views": {
+    "label": "Müşteri görünümü",
+    "all": "Tümü",
+    "member": "Üyeler",
+    "guest": "Misafirler"
+  },
+  "kind": {
+    "member": "Üye",
+    "guest": "Misafir"
+  },
+  "kindHint": {
+    "member": "Sitede hesabı var; rezervasyonlarını hesabından izler.",
+    "guest": "Hesabı yok; rezervasyonları telefon numarasıyla eşleştirildi."
+  },
+  "search": "Ara",
+  "searchPlaceholder": "Ad, telefon ya da e-posta",
+  "result_one": "{{count}} müşteri",
+  "result_other": "{{count}} müşteri",
+  "columns": {
+    "name": "Müşteri",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "bookings": "Rezervasyon",
+    "active": "Aktif",
+    "paid": "Toplam ödeme",
+    "lastBooking": "Son rezervasyon"
+  },
+  "noBookings": "Rezervasyon yok",
+  "empty": {
+    "title": "Müşteri bulunamadı.",
+    "body": "Aramayı ya da görünümü değiştirin."
+  },
+  "detail": {
+    "contact": "İletişim",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "whatsapp": "WhatsApp'tan yaz",
+    "call": "Ara",
+    "stats": {
+      "bookings": "Rezervasyon",
+      "bookingsHint_one": "{{count}} aktif",
+      "bookingsHint_other": "{{count}} aktif",
+      "paid": "Toplam ödeme",
+      "paidHint_one": "{{count}} ödeme kaydı",
+      "paidHint_other": "{{count}} ödeme kaydı",
+      "last": "Son rezervasyon"
+    },
+    "history": "Rezervasyon geçmişi",
+    "historyColumns": {
+      "reference": "Referans",
+      "tour": "Tur",
+      "createdAt": "Tarih",
+      "guests": "Kişi",
+      "status": "Durum",
+      "total": "Tutar",
+      "paid": "Ödenen"
+    },
+    "payments": "Ödemeler",
+    "paymentColumns": {
+      "paidAt": "Tarih",
+      "amount": "Tutar",
+      "method": "Yöntem",
+      "reference": "Rezervasyon"
+    },
+    "noPayments": "Henüz ödeme yok.",
+    "notFound": "Müşteri bulunamadı",
+    "notFoundBody": "Kayıt silinmiş ya da adres yanlış yazılmış olabilir."
+  }
+}

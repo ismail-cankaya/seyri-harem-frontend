@@ -9,6 +9,7 @@ import type {
 } from '@/entities/booking'
 import type { Payment, PaymentMethod } from '@/entities/payment'
 import type { ISODate } from '@/shared/lib/date'
+import type { Currency } from '@/shared/lib/money'
 import type { Hotel, Tour, TourStatus } from '@/entities/tour'
 import type { CreateBookingInput, TourWithAvailability } from './client'
 
@@ -94,6 +95,34 @@ export type ExportRecord = {
 }
 
 /**
+ * Someone who booked: a member (site account) or a guest who booked without one. Guests are
+ * grouped by phone number, the contact every booking requires (ADR-0004).
+ */
+export type AdminCustomer = {
+  /** `m-<userId>` for members, `g-<phone digits>` for guests. */
+  id: string
+  kind: 'member' | 'guest'
+  fullName: string
+  phone: string
+  email: string | null
+  bookingCount: number
+  /** Bookings that hold places (pending, deposit, paid). */
+  activeBookings: number
+  /** Money received per currency, largest first; currencies are never added together. */
+  paid: Array<{ currency: Currency; amount: number }>
+  /** Last booking's creation time. */
+  lastBookingAt: string | null
+}
+
+export type AdminCustomerDetail = {
+  customer: AdminCustomer
+  /** Newest first. */
+  bookings: AdminBooking[]
+  /** Newest first. */
+  payments: AdminPayment[]
+}
+
+/**
  * Panel contract, separate from the visitor `ApiClient` so the site never loads it. Every call
  * needs a staff session; the server authorises each one by role (ADR-0004).
  */
@@ -129,4 +158,7 @@ export type AdminApiClient = {
   /** Places every waiting shared guest (`autoPlace`). */
   autoPlaceRooming(tourId: string): Promise<AdminTourRoster>
   logExport(record: ExportRecord): Promise<void>
+  /** Members and guest bookers, most recent booking first. */
+  listCustomers(): Promise<AdminCustomer[]>
+  getCustomer(id: string): Promise<AdminCustomerDetail>
 }

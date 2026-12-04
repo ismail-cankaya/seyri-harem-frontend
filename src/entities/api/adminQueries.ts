@@ -24,6 +24,8 @@ export const adminQueryKeys = {
   tour: (id: string) => ['admin', 'tour', id] as const,
   hotels: ['admin', 'hotels'] as const,
   roster: (tourId: string) => ['admin', 'roster', tourId] as const,
+  customers: ['admin', 'customers'] as const,
+  customer: (id: string) => ['admin', 'customer', id] as const,
 }
 
 /** Panel lists refresh when the window regains focus: staff keep the panel open all day. */
@@ -199,4 +201,16 @@ export function useLogExport() {
       .then(() => client.invalidateQueries({ queryKey: ['admin', 'activity'] }))
       .catch(() => undefined)
   }
+}
+
+export function useCustomersQuery() {
+  return useQuery({ queryKey: adminQueryKeys.customers, queryFn: adminApi.listCustomers, ...live })
+}
+
+export function useCustomerQuery(id: string) {
+  return useQuery({
+    queryKey: adminQueryKeys.customer(id),
+    queryFn: () => adminApi.getCustomer(id),
+    ...live,
+  })
 }

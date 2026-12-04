@@ -56,6 +56,14 @@ const PaymentsPage = lazy(async () => ({
   default: (await import('@/admin/features/payments')).PaymentsPage,
 }))
 
+const CustomersPage = lazy(async () => ({
+  default: (await import('@/admin/features/customers')).CustomersPage,
+}))
+
+const CustomerDetailPage = lazy(async () => ({
+  default: (await import('@/admin/features/customers')).CustomerDetailPage,
+}))
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -78,7 +86,8 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
       { key: 'bookingDetail', element: <BookingDetailPage /> },
       { key: 'manifest', element: <ManifestPage /> },
       { key: 'rooming', element: <RoomingPage /> },
-      { key: 'customers', element: <PlaceholderPage section="customers" /> },
+      { key: 'customers', element: <CustomersPage /> },
+      { key: 'customerDetail', element: <CustomerDetailPage /> },
     ],
   },
   {
