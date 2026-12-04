@@ -76,7 +76,9 @@
     "reset_one": "Filtreyi temizle",
     "reset_other": "{{count}} filtreyi temizle",
     "all": "Tümü",
-    "search": "Ara"
+    "search": "Ara",
+    "toggle": "Filtreler",
+    "toggleCount": "Filtreler ({{count}})"
   },
   "dateRange": {
     "from": "Başlangıç tarihi",
@@ -141,5 +143,14 @@
     "published": "Yayında",
     "closed": "Satışa kapalı",
     "completed": "Tamamlandı"
+  },
+  "paymentState": {
+    "unpaid": "Ödenmedi",
+    "partial": "Kısmen ödendi",
+    "paid": "Tamamı ödendi"
+  },
+  "source": {
+    "web": "Site",
+    "admin": "Panel"
   }
 }

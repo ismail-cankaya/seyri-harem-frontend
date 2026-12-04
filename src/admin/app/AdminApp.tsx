@@ -20,6 +20,10 @@ const CalendarPage = lazy(async () => ({
   default: (await import('@/admin/features/calendar')).CalendarPage,
 }))
 
+const BookingsPage = lazy(async () => ({
+  default: (await import('@/admin/features/bookings')).BookingsPage,
+}))
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -37,7 +41,7 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
   {
     permission: 'bookings.manage',
     screens: [
-      { key: 'bookings', element: <PlaceholderPage section="bookings" /> },
+      { key: 'bookings', element: <BookingsPage /> },
       { key: 'customers', element: <PlaceholderPage section="customers" /> },
     ],
   },

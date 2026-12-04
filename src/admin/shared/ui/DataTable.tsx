@@ -46,6 +46,11 @@ export type DataTableProps<T extends RowData> = {
   empty?: ReactNode
   /** Accessible label for a row in the selection checkbox (e.g. the reference). */
   rowLabel?: (row: T) => string
+  /**
+   * Back to the first page and no selection when this value changes (e.g. the serialised
+   * filter). A refetch of the same list keeps the page the user is on.
+   */
+  resetPageOn?: string
 }
 
 /**
@@ -65,6 +70,7 @@ export function DataTable<T extends RowData>({
   initiallyHidden = [],
   empty,
   rowLabel,
+  resetPageOn,
 }: DataTableProps<T>) {
   const { t } = useTranslation('admin')
   const [sorting, setSorting] = useState<SortingState>(initialSorting)
@@ -75,6 +81,13 @@ export function DataTable<T extends RowData>({
     ...readVisibility(persistKey),
   }))
   const selectable = Boolean(bulkActions)
+
+  const [resetSeen, setResetSeen] = useState(resetPageOn)
+  if (resetSeen !== resetPageOn) {
+    setResetSeen(resetPageOn)
+    setPagination((previous) => ({ ...previous, pageIndex: 0 }))
+    setRowSelection({})
+  }
 
   const allColumns = useMemo<AdminColumn<T>[]>(() => {
     if (!selectable) return columns

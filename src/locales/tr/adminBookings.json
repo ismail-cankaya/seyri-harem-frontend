@@ -1,0 +1,63 @@
+{
+  "title": "Rezervasyonlar",
+  "description": "Siteden ve panelden gelen tüm rezervasyonlar.",
+  "export_one": "CSV indir ({{count}})",
+  "export_other": "CSV indir ({{count}})",
+  "exportSelected": "Seçilenleri CSV indir",
+  "result_one": "{{count}} rezervasyon",
+  "result_other": "{{count}} rezervasyon",
+  "views": {
+    "label": "Görünüm",
+    "all": "Tümü",
+    "due": "Bekleyen ödemeler"
+  },
+  "filters": {
+    "search": "Ara",
+    "searchPlaceholder": "Referans, ad veya telefon",
+    "tour": "Tur",
+    "status": "Durum",
+    "active": "Aktif (yer tutanlar)",
+    "payment": "Ödeme",
+    "room": "Oda tipi",
+    "source": "Kaynak",
+    "created": "Oluşturma tarihi"
+  },
+  "columns": {
+    "reference": "Referans",
+    "contact": "İletişim kişisi",
+    "tour": "Tur",
+    "createdAt": "Oluşturma",
+    "guests": "Kişi",
+    "status": "Durum",
+    "deadline": "Tutma süresi",
+    "total": "Tutar",
+    "paid": "Ödenen",
+    "balance": "Kalan",
+    "source": "Kaynak"
+  },
+  "empty": {
+    "title": "Rezervasyon bulunamadı",
+    "filtered": "Filtreleri değiştirin ya da temizleyin.",
+    "body": "Siteden ya da panelden gelen rezervasyonlar burada listelenir."
+  },
+  "csv": {
+    "filename": "rezervasyonlar-{{date}}.csv",
+    "reference": "Referans",
+    "createdAt": "Oluşturma tarihi",
+    "tour": "Tur",
+    "departure": "Kalkış",
+    "status": "Durum",
+    "payment": "Ödeme durumu",
+    "contact": "İletişim kişisi",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "adults": "Yetişkin",
+    "children": "Çocuk",
+    "infants": "Bebek",
+    "total": "Toplam",
+    "paid": "Ödenen",
+    "balance": "Kalan",
+    "currency": "Para birimi",
+    "source": "Kaynak"
+  }
+}
