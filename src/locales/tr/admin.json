@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "{{title}} · Seyr-i Harem Panel"
+  },
+  "brand": "Yönetim paneli",
+  "skipToContent": "İçeriğe geç",
+  "nav": {
+    "label": "Panel menüsü",
+    "groups": {
+      "overview": "Genel",
+      "sales": "Satış",
+      "operations": "Operasyon",
+      "site": "Site"
+    },
+    "dashboard": "Genel bakış",
+    "calendar": "Doluluk takvimi",
+    "bookings": "Rezervasyonlar",
+    "payments": "Ödemeler",
+    "customers": "Müşteriler",
+    "tours": "Turlar",
+    "content": "İçerik",
+    "settings": "Ayarlar",
+    "collapse": "Menüyü daralt",
+    "expand": "Menüyü genişlet",
+    "open": "Menüyü aç",
+    "close": "Menüyü kapat"
+  },
+  "topbar": {
+    "searchLabel": "Rezervasyon ara",
+    "searchPlaceholder": "Referans, ad veya telefon",
+    "userMenu": "Hesap menüsü",
+    "viewSite": "Siteyi aç",
+    "logout": "Çıkış yap"
+  },
+  "roles": {
+    "admin": "Yönetici",
+    "staff": "Personel",
+    "customer": "Müşteri"
+  },
+  "breadcrumb": "Bulunduğunuz yer",
+  "login": {
+    "title": "Panele giriş",
+    "lead": "Rezervasyonları, doluluğu ve ödemeleri buradan yönetirsiniz.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "required": "Bu alanı doldurun.",
+    "invalidEmail": "Geçerli bir e-posta adresi yazın.",
+    "invalidCredentials": "E-posta ya da şifre hatalı.",
+    "notStaff": "Bu hesabın panele erişim yetkisi yok. Yetki için yöneticinize başvurun.",
+    "generic": "Giriş yapılamadı. Biraz sonra tekrar deneyin.",
+    "draftNote": "Taslak hesapları: admin@seyriharem.test / Yonetici2027! · personel@seyriharem.test / Personel2027!",
+    "backToSite": "Siteye dön"
+  },
+  "denied": {
+    "title": "Bu ekrana erişiminiz yok",
+    "body": "{{name}} hesabı panele giriş yetkisine sahip değil. Farklı bir hesapla giriş yapabilir ya da siteye dönebilirsiniz.",
+    "roleBody": "Bu ekranı yalnızca yöneticiler görebilir. Gerekirse yöneticinizden yetki isteyin.",
+    "switchAccount": "Başka hesapla giriş yap",
+    "toDashboard": "Genel bakışa dön"
+  },
+  "notFound": {
+    "title": "Ekran bulunamadı",
+    "body": "Adres değişmiş ya da yanlış yazılmış olabilir."
+  },
+  "placeholder": "Bu ekranı hazırlıyoruz.",
+  "states": {
+    "loading": "Yükleniyor…",
+    "error": "Veriler yüklenemedi.",
+    "retry": "Tekrar dene"
+  }
+}

@@ -54,11 +54,22 @@ function route(key: RouteKey, locale: Locale): RouteObject {
 }
 
 /**
+ * The admin panel (ADR-0004): English, unprefixed `/admin/*`, its own layout and one lazy chunk
+ * that the visitor bundle never contains. The panel declares its screens itself.
+ */
+const adminRoute: RouteObject = {
+  id: 'admin',
+  path: '/admin/*',
+  lazy: async () => ({ Component: (await import('@/admin')).AdminApp }),
+}
+
+/**
  * Public site routes for every enabled locale, built from the localized path table. Page errors
  * are caught inside the layout so the header and footer stay; the outer boundary covers the
  * layout itself.
  */
 export const routes: RouteObject[] = [
+  adminRoute,
   {
     Component: SiteLayout,
     ErrorBoundary: RouteErrorPage,

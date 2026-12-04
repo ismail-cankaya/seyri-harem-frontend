@@ -121,6 +121,62 @@
           }
         ]
       }
+    },
+    {
+      "files": ["src/admin/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/features/[^/]+/",
+                "message": "Feature içine derin import yapılmaz; public API kullanın: @/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/features/[^/]+/",
+                "message": "Admin feature içine derin import yapılmaz; public API kullanın: @/admin/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/(features|app)(/|$)",
+                "message": "Admin, ziyaretçi feature’larını veya app katmanını import etmez; ortak kodu entities/ katmanına taşıyın (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/app(/|$)",
+                "message": "Admin feature’ları admin kabuğunu (admin/app) import etmez; ortak admin kodu admin/shared içindedir (bkz. docs faz 4 promptu)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/admin/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/features/[^/]+/",
+                "message": "Feature içine derin import yapılmaz; public API kullanın: @/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/features/[^/]+/",
+                "message": "Admin feature içine derin import yapılmaz; public API kullanın: @/admin/features/<ad> (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/(features|app)(/|$)",
+                "message": "Admin, ziyaretçi feature’larını veya app katmanını import etmez; ortak kodu entities/ katmanına taşıyın (bkz. docs ADR-0002, ADR-0004)."
+              },
+              {
+                "regex": "^@/admin/(app|features)(/|$)",
+                "message": "admin/shared yalnızca entities/ ve shared/ katmanlarını import eder (bkz. docs faz 4 promptu)."
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

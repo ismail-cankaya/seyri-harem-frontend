@@ -21,4 +21,12 @@ export const seedUsers: Array<User & { password: string }> = [
     role: 'admin',
     password: 'Yonetici2027!',
   },
+  {
+    id: 'u-staff',
+    fullName: 'Demo Personel',
+    email: 'personel@seyriharem.test',
+    phone: '+905550000003',
+    role: 'staff',
+    password: 'Personel2027!',
+  },
 ]

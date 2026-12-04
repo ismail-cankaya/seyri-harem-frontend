@@ -1,0 +1,78 @@
+import type { ReactNode } from 'react'
+import { Route, Routes } from 'react-router'
+import type { Permission } from '@/entities/user'
+import { registerAdminResources } from '@/shared/i18n/registerAdminResources'
+import { adminRoutePattern, type AdminRouteKey } from '@/admin/shared/routing'
+import { AdminLayout } from './AdminLayout'
+import { AdminLoginPage } from './AdminLoginPage'
+import { AdminNotFound } from './AdminNotFound'
+import { PlaceholderPage } from './PlaceholderPage'
+import { RequirePermission, RequireStaff } from './RequireStaff'
+
+// The admin copy travels with this chunk, never with the visitor bundle.
+registerAdminResources()
+
+type Screen = { key: AdminRouteKey; element: ReactNode }
+
+/**
+ * Screens grouped by the permission they need. Feature pages are lazy (one chunk per admin
+ * feature) and imported through each feature's public API.
+ */
+const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
+  {
+    permission: 'panel.access',
+    screens: [
+      { key: 'dashboard', element: <PlaceholderPage section="dashboard" /> },
+      { key: 'calendar', element: <PlaceholderPage section="calendar" /> },
+    ],
+  },
+  {
+    permission: 'bookings.manage',
+    screens: [
+      { key: 'bookings', element: <PlaceholderPage section="bookings" /> },
+      { key: 'customers', element: <PlaceholderPage section="customers" /> },
+    ],
+  },
+  {
+    permission: 'payments.record',
+    screens: [{ key: 'payments', element: <PlaceholderPage section="payments" /> }],
+  },
+  {
+    permission: 'tours.manage',
+    screens: [{ key: 'tours', element: <PlaceholderPage section="tours" /> }],
+  },
+  {
+    permission: 'content.manage',
+    screens: [{ key: 'content', element: <PlaceholderPage section="content" /> }],
+  },
+  {
+    permission: 'settings.manage',
+    screens: [{ key: 'settings', element: <PlaceholderPage section="settings" /> }],
+  },
+]
+
+/** The panel, mounted by the visitor app's lazy `/admin/*` route. */
+export function AdminApp() {
+  return (
+    <Routes>
+      <Route path={adminRoutePattern('login')} element={<AdminLoginPage />} />
+      <Route element={<RequireStaff />}>
+        <Route element={<AdminLayout />}>
+          {SCREENS.map(({ permission, screens }) => (
+            <Route key={permission} element={<RequirePermission permission={permission} />}>
+              {screens.map(({ key, element }) => (
+                <Route
+                  key={key}
+                  index={key === 'dashboard'}
+                  path={key === 'dashboard' ? undefined : adminRoutePattern(key)}
+                  element={element}
+                />
+              ))}
+            </Route>
+          ))}
+          <Route path="*" element={<AdminNotFound />} />
+        </Route>
+      </Route>
+    </Routes>
+  )
+}

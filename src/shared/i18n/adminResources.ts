@@ -1,0 +1,10 @@
+import admin from '@/locales/tr/admin.json'
+
+/**
+ * Admin panel copy. Kept out of `resources` so the visitor bundle never carries it: the admin
+ * chunk imports this file and registers the namespaces when the panel opens
+ * (`registerAdminResources`). Add each new admin namespace here.
+ */
+export const adminResources = {
+  tr: { admin },
+} as const
