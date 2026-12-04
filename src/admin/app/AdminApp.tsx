@@ -52,6 +52,10 @@ const RoomingPage = lazy(async () => ({
   default: (await import('@/admin/features/rooming')).RoomingPage,
 }))
 
+const PaymentsPage = lazy(async () => ({
+  default: (await import('@/admin/features/payments')).PaymentsPage,
+}))
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -79,7 +83,7 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
   },
   {
     permission: 'payments.record',
-    screens: [{ key: 'payments', element: <PlaceholderPage section="payments" /> }],
+    screens: [{ key: 'payments', element: <PaymentsPage /> }],
   },
   {
     permission: 'tours.manage',

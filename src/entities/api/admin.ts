@@ -88,7 +88,7 @@ export type AdminTourRoster = {
 
 /** A file staff exported, for the activity log (ADR-0003: exports are logged). */
 export type ExportRecord = {
-  kind: 'bookings_csv' | 'manifest_xlsx' | 'rooming_xlsx'
+  kind: 'bookings_csv' | 'payments_csv' | 'manifest_xlsx' | 'rooming_xlsx'
   tourId?: string
   rows: number
 }

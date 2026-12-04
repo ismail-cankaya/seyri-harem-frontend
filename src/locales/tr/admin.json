@@ -166,6 +166,7 @@
   },
   "exportKind": {
     "bookings_csv": "rezervasyon listesi (CSV)",
+    "payments_csv": "ödeme listesi (CSV)",
     "manifest_xlsx": "yolcu listesi (Excel)",
     "rooming_xlsx": "oda listesi (Excel)"
   },

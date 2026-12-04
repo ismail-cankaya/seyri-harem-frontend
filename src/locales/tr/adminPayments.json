@@ -1,0 +1,61 @@
+{
+  "title": "Ödemeler",
+  "description": "Kaydedilen tüm ödemeler; dönem toplamları para birimine göre ayrı tutulur.",
+  "periods": {
+    "label": "Dönem",
+    "thisMonth": "Bu ay",
+    "lastMonth": "Geçen ay",
+    "last30": "Son 30 gün",
+    "thisYear": "Bu yıl",
+    "all": "Tümü",
+    "custom": "Özel dönem"
+  },
+  "period": "{{from}} – {{to}}",
+  "periodAll": "Tüm kayıtlar",
+  "totals": {
+    "label": "Tahsilat ({{currency}})",
+    "hint_one": "{{count}} ödeme",
+    "hint_other": "{{count}} ödeme",
+    "empty": "Bu dönemde ödeme yok"
+  },
+  "byMethod": "Yönteme göre",
+  "byMethodRow": "{{amount}} · {{count}} ödeme",
+  "filters": {
+    "search": "Ara",
+    "searchPlaceholder": "Referans, ad ya da not",
+    "method": "Yöntem",
+    "tour": "Tur",
+    "range": "Özel dönem"
+  },
+  "result_one": "{{count}} ödeme",
+  "result_other": "{{count}} ödeme",
+  "columns": {
+    "paidAt": "Tarih",
+    "amount": "Tutar",
+    "method": "Yöntem",
+    "booking": "Rezervasyon",
+    "contact": "Müşteri",
+    "tour": "Tur",
+    "recordedBy": "Kaydeden",
+    "note": "Not"
+  },
+  "export_one": "{{count}} ödemeyi CSV indir",
+  "export_other": "{{count}} ödemeyi CSV indir",
+  "csv": {
+    "filename": "odemeler-{{date}}.csv",
+    "paidAt": "Tarih",
+    "amount": "Tutar",
+    "currency": "Para birimi",
+    "method": "Yöntem",
+    "reference": "Rezervasyon",
+    "contact": "Müşteri",
+    "tour": "Tur",
+    "recordedBy": "Kaydeden",
+    "note": "Not",
+    "receipt": "Dekont"
+  },
+  "empty": {
+    "title": "Ödeme bulunamadı.",
+    "body": "Dönemi ya da filtreleri değiştirin."
+  }
+}

@@ -13,11 +13,14 @@ export function DateRangePicker({
   label,
   value,
   onChange,
+  showPresets = true,
   className,
 }: {
   label: string
   value: DateRange
   onChange: (range: DateRange) => void
+  /** Off where the screen already offers the periods (payments tabs). */
+  showPresets?: boolean
   className?: string
 }) {
   const { t } = useTranslation('admin')
@@ -65,18 +68,20 @@ export function DateRangePicker({
           className={input}
         />
       </div>
-      <div className="mt-1 flex flex-wrap gap-1">
-        {PRESETS.map((preset) => (
-          <button
-            key={preset}
-            type="button"
-            onClick={() => onChange(presetRange(preset))}
-            className="rounded-full px-2 py-0.5 text-xs text-ink-muted hover:bg-ink/5 hover:text-ink"
-          >
-            {t(`dateRange.presets.${preset}`)}
-          </button>
-        ))}
-      </div>
+      {showPresets && (
+        <div className="mt-1 flex flex-wrap gap-1">
+          {PRESETS.map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => onChange(presetRange(preset))}
+              className="rounded-full px-2 py-0.5 text-xs text-ink-muted hover:bg-ink/5 hover:text-ink"
+            >
+              {t(`dateRange.presets.${preset}`)}
+            </button>
+          ))}
+        </div>
+      )}
     </fieldset>
   )
 }
