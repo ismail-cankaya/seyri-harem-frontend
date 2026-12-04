@@ -14,7 +14,7 @@ import { LocalizedLink, useLocalizedHref } from '@/shared/routing'
 import { Button } from '@/shared/ui'
 import type { ContactValues } from '../../model/contact'
 import type { Step } from '../../model/draft'
-import { toPassengers, type GuestDraft, type GuestSlot } from '../../model/guests'
+import { toPassengers, type GuestDraft, type GuestSlot } from '@/entities/booking'
 
 function Row({
   title,

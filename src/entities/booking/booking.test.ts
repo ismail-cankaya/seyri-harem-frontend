@@ -224,6 +224,24 @@ describe('priceBooking', () => {
     expect(price.installments).toEqual([22666, 22666, 22668])
   })
 
+  it('takes a staff discount off the total before the deposit is split', () => {
+    const tour = makeTour({ depositRate: 0.5, installmentCount: 2 })
+    const rooms = [{ kind: 'shared' as const, roomId: 'quad', gender: 'male' as const, adults: 1 }]
+    const full = priceBooking(tour, rooms)
+    const price = priceBooking(tour, rooms, [], 30000)
+    expect(price.total).toBe(full.total - 30000)
+    expect(price.lines.at(-1)).toEqual({
+      kind: 'discount',
+      refId: 'discount',
+      quantity: 1,
+      unitPrice: -30000,
+      total: -30000,
+    })
+    expect(price.deposit).toBe(price.total / 2)
+    // Never below zero.
+    expect(priceBooking(tour, rooms, [], full.total * 2).total).toBe(0)
+  })
+
   it('reports the lowest per-person starting price', () => {
     expect(startingPrice(makeTour())).toBe(130000)
   })

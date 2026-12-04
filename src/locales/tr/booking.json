@@ -191,7 +191,8 @@
       "packageAdult": "{{count}} yetişkin, {{room}}",
       "child": "{{count}} çocuk",
       "infant": "{{count}} bebek",
-      "extra": "{{name}} × {{count}}"
+      "extra": "{{name}} × {{count}}",
+      "discount": "İndirim"
     },
     "total": "Toplam",
     "deposit": "Peşinat (%{{rate}})",

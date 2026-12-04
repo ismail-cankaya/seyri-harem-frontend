@@ -108,4 +108,93 @@ describe('booking detail actions (mock API)', () => {
       code: 'validation',
     })
   })
+
+  it('creates a phone booking that takes places like a web booking and shows as Panel', async () => {
+    await mockApi.login('personel@seyriharem.test', 'Personel2027!')
+    const tours = await mockAdminApi.listTours()
+    const tour = tours.find(
+      (candidate) =>
+        candidate.status === 'published' &&
+        candidate.roomMode === 'selectable' &&
+        candidate.startDate > today() &&
+        candidate.rooms.some((room) => room.sharedPrice !== null),
+    )!
+    const room = tour.rooms.find((candidate) => candidate.sharedPrice !== null)!
+    const siteBefore = (await mockApi.listTours()).find((item) => item.id === tour.id)!
+
+    const created = await mockAdminApi.createBooking({
+      tourId: tour.id,
+      rooms: [{ kind: 'shared', roomId: room.id, gender: 'male', adults: 1 }],
+      extras: [],
+      passengers: [
+        {
+          firstName: 'Yusuf',
+          lastName: 'Kaya',
+          birthDate: '1970-05-05',
+          gender: 'male',
+          nationality: 'TR',
+          passportNumber: 'U7654321',
+          passportExpiry: '2032-01-01',
+          allocationIndex: 0,
+        },
+      ],
+      contact: { fullName: 'Yusuf Kaya', phone: '+905321112233' },
+      discount: 5000,
+      note: 'Telefonla aradı',
+    })
+
+    expect(created.booking).toMatchObject({
+      source: 'admin',
+      status: 'pending_payment',
+      discount: 5000,
+    })
+    expect(created.booking.total).toBe(room.sharedPrice! - 5000)
+    expect(created.price.lines.at(-1)?.kind).toBe('discount')
+    expect(created.activity.map((entry) => entry.type)).toEqual(
+      expect.arrayContaining(['booking_created', 'note_added']),
+    )
+    const siteAfter = (await mockApi.listTours()).find((item) => item.id === tour.id)!
+    expect(siteAfter.availability.seatsFree).toBe(siteBefore.availability.seatsFree - 1)
+    const listed = (await mockAdminApi.listBookings()).find(
+      (booking) => booking.reference === created.booking.reference,
+    )
+    expect(listed?.source).toBe('admin')
+  })
+
+  it('refuses a phone booking that does not fit or misses a guest', async () => {
+    await mockApi.login('personel@seyriharem.test', 'Personel2027!')
+    const tour = (await mockAdminApi.listTours()).find(
+      (candidate) => candidate.status === 'published' && candidate.startDate > today(),
+    )!
+    const room = tour.rooms[0]
+    const base = {
+      tourId: tour.id,
+      extras: [],
+      contact: { fullName: 'Ali Veli', phone: '+905321112233' },
+    }
+    await expect(
+      mockAdminApi.createBooking({
+        ...base,
+        rooms: [{ kind: 'shared', roomId: room.id, gender: 'female', adults: 500 }],
+        passengers: [],
+      }),
+    ).rejects.toMatchObject({ code: 'unavailable' })
+    await expect(
+      mockAdminApi.createBooking({
+        ...base,
+        rooms:
+          tour.roomMode === 'fixed'
+            ? [{ kind: 'private', roomId: room.id, adults: 1, children: 0, infants: 0 }]
+            : [
+                {
+                  kind: 'shared',
+                  roomId: tour.rooms.find((r) => r.sharedPrice !== null)!.id,
+                  gender: 'female',
+                  adults: 1,
+                },
+              ],
+        passengers: [],
+      }),
+    ).rejects.toMatchObject({ code: 'validation' })
+  })
 })

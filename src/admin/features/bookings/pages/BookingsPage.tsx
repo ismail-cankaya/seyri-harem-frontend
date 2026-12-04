@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download } from 'lucide-react'
+import { Download, Plus } from 'lucide-react'
 import { useAdminBookingsQuery, useAdminToursQuery, type AdminBooking } from '@/entities/api'
-import { Button } from '@/shared/ui'
+import { Button, buttonClasses } from '@/shared/ui'
 import { cn } from '@/shared/lib/cn'
 import { downloadFile } from '@/shared/lib/download'
 import { todayISO } from '@/shared/lib/date'
@@ -57,12 +57,18 @@ export function BookingsPage() {
       title={t('title')}
       description={t('description')}
       actions={
-        canExport && rows.length > 0 ? (
-          <Button variant="outline" size="sm" onClick={() => exportCsv(rows)}>
-            <Download aria-hidden className="size-4" />
-            {t('export', { count: rows.length })}
-          </Button>
-        ) : undefined
+        <>
+          {canExport && rows.length > 0 && (
+            <Button variant="outline" size="sm" onClick={() => exportCsv(rows)}>
+              <Download aria-hidden className="size-4" />
+              {t('export', { count: rows.length })}
+            </Button>
+          )}
+          <AdminLink to="bookingNew" className={buttonClasses('primary', 'sm')}>
+            <Plus aria-hidden className="size-4" />
+            {t('newButton')}
+          </AdminLink>
+        </>
       }
     />
   )

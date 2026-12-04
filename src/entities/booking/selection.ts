@@ -1,13 +1,11 @@
-import {
-  validateAgainstAvailability,
-  type RoomAllocation,
-  type TourAvailability,
-} from '@/entities/booking'
+import { validateAgainstAvailability } from './allocation'
+import type { TourAvailability } from './availability'
+import type { RoomAllocation } from './model'
 import type { Tour, TourRoom } from '@/entities/tour'
 
 type PrivateAllocation = Extract<RoomAllocation, { kind: 'private' }>
 type SharedAllocation = Extract<RoomAllocation, { kind: 'shared' }>
-export type Gender = SharedAllocation['gender']
+export type SharedGender = SharedAllocation['gender']
 
 export function privateRoomsOf(rooms: RoomAllocation[], roomId: string) {
   return rooms.filter(
@@ -16,7 +14,11 @@ export function privateRoomsOf(rooms: RoomAllocation[], roomId: string) {
   )
 }
 
-export function sharedBedsOf(rooms: RoomAllocation[], roomId: string, gender: Gender): number {
+export function sharedBedsOf(
+  rooms: RoomAllocation[],
+  roomId: string,
+  gender: SharedGender,
+): number {
   return rooms
     .filter(
       (allocation): allocation is SharedAllocation =>
@@ -70,7 +72,7 @@ export function setPrivateOccupancy(
 export function setSharedBeds(
   rooms: RoomAllocation[],
   roomId: string,
-  gender: Gender,
+  gender: SharedGender,
   beds: number,
 ) {
   const others = rooms.filter(

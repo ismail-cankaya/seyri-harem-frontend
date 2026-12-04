@@ -73,7 +73,7 @@ function sessionUser(): User | null {
 function toView(booking: Booking): BookingView {
   const tour = findTour(booking.tourId)
   if (!tour) throw new ApiError('not_found')
-  const price = priceBooking(tour, booking.rooms, booking.extras)
+  const price = priceBooking(tour, booking.rooms, booking.extras, booking.discount)
   const message = i18n.t('booking:whatsappMessage', {
     reference: booking.reference,
     tour: tour.title,

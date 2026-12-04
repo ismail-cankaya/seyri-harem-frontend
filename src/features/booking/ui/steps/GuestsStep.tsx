@@ -10,7 +10,7 @@ import {
   passportNeedsRenewal,
   type GuestDraft,
   type GuestSlot,
-} from '../../model/guests'
+} from '@/entities/booking'
 
 const NATIONALITIES = ['TR', 'DE', 'NL', 'BE', 'AT', 'FR', 'GB', 'AZ', 'BA', 'MK', 'XK', 'US']
 const regionNames = new Intl.DisplayNames('tr', { type: 'region' })

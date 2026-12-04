@@ -3,7 +3,7 @@ import type { Booking, BookingStatus, PriceBreakdown } from '@/entities/booking'
 import type { Payment, PaymentMethod } from '@/entities/payment'
 import type { ISODate } from '@/shared/lib/date'
 import type { Tour } from '@/entities/tour'
-import type { TourWithAvailability } from './client'
+import type { CreateBookingInput, TourWithAvailability } from './client'
 
 /** The tour fields a list row needs. */
 export type TourRef = Pick<
@@ -43,6 +43,14 @@ export type RecordPaymentInput = {
   receiptName?: string
 }
 
+/** A booking staff take over the phone (source `admin`). */
+export type AdminCreateBookingInput = Omit<CreateBookingInput, 'createAccount'> & {
+  /** Fixed discount in minor units, taken off the total. */
+  discount?: number
+  /** Internal note, written to the booking's log. */
+  note?: string
+}
+
 /**
  * Panel contract, separate from the visitor `ApiClient` so the site never loads it. Every call
  * needs a staff session; the server authorises each one by role (ADR-0004).
@@ -62,4 +70,6 @@ export type AdminApiClient = {
   /** Pushes an unpaid hold this many hours past now (or past its current end, if later). */
   extendHold(reference: string, hours: number): Promise<AdminBookingDetail>
   addNote(reference: string, text: string): Promise<AdminBookingDetail>
+  /** Same availability rule as the site (ADR-0005); the hold starts like a web booking's. */
+  createBooking(input: AdminCreateBookingInput): Promise<AdminBookingDetail>
 }

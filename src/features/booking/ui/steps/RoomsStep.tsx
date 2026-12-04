@@ -20,8 +20,8 @@ import {
   setPrivateOccupancy,
   setSharedBeds,
   sharedBedsOf,
-  type Gender,
-} from '../../model/rooms'
+  type SharedGender as Gender,
+} from '@/entities/booking'
 
 type Props = {
   tour: TourWithAvailability

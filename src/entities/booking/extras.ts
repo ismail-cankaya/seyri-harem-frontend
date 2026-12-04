@@ -1,4 +1,4 @@
-import type { ExtraSelection } from '@/entities/booking'
+import type { ExtraSelection } from './model'
 import type { Tour, TourExtra } from '@/entities/tour'
 
 /** Upper bound for an extra: per-person extras cannot exceed the seated guests. */

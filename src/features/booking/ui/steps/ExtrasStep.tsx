@@ -3,7 +3,7 @@ import type { ExtraSelection } from '@/entities/booking'
 import type { Tour } from '@/entities/tour'
 import { formatMoney } from '@/shared/lib/money'
 import { NumberStepper } from '@/shared/ui'
-import { extraMax } from '../../model/extras'
+import { extraMax } from '@/entities/booking'
 
 export function ExtrasStep({
   tour,

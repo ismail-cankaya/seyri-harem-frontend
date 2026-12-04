@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { BookingStatus } from '@/entities/booking'
-import type { AdminBookingDetail, RecordPaymentInput } from './admin'
+import type { AdminBookingDetail, AdminCreateBookingInput, RecordPaymentInput } from './admin'
 import { adminApi } from './adminInstance'
 import { queryKeys } from './queries'
 
@@ -85,4 +85,17 @@ export function useExtendHoldMutation(reference: string) {
 
 export function useAddNoteMutation(reference: string) {
   return useBookingMutation(reference, (text: string) => adminApi.addNote(reference, text))
+}
+
+/** A phone booking: lists, the calendar and the site's availability all move. */
+export function useCreateAdminBookingMutation() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: AdminCreateBookingInput) => adminApi.createBooking(input),
+    onSuccess: (detail) => {
+      client.setQueryData(adminQueryKeys.booking(detail.booking.reference), detail)
+      void client.invalidateQueries({ queryKey: adminQueryKeys.root })
+      void client.invalidateQueries({ queryKey: queryKeys.tours })
+    },
+  })
 }

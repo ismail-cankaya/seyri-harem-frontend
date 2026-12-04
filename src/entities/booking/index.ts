@@ -45,3 +45,23 @@ export {
 } from './occupancy'
 export { compareUrgency, isPaymentDue } from './due'
 export { usePriceLineLabel } from './ui/usePriceLineLabel'
+export { clampExtras, extraMax } from './extras'
+export {
+  emptyGuest,
+  guestSlots,
+  guestsSchema,
+  passportNeedsRenewal,
+  reconcileGuests,
+  toPassengers,
+  type GuestDraft,
+  type GuestSlot,
+} from './guests'
+export {
+  fits,
+  privateRoomsOf,
+  setPrivateCount,
+  setPrivateOccupancy,
+  setSharedBeds,
+  sharedBedsOf,
+  type SharedGender,
+} from './selection'

@@ -198,5 +198,53 @@
     "label": "İç not",
     "hint": "Yalnızca panelde görünür; müşteriye gitmez.",
     "add": "Not ekle"
+  },
+  "newButton": "Yeni rezervasyon",
+  "new": {
+    "title": "Yeni rezervasyon",
+    "description": "Telefonla gelen rezervasyonu sitedeki adımlarla tek sayfada girin. Kaynak \"Panel\" olarak kaydedilir.",
+    "sections": {
+      "tour": "Tur",
+      "rooms": "Oda ve misafirler",
+      "extras": "Ek hizmetler",
+      "guests": "Misafir bilgileri",
+      "contact": "İletişim kişisi",
+      "summary": "Özet"
+    },
+    "tour": "Tur",
+    "chooseTour": "Tur seçin",
+    "tourOption_one": "{{title}} · {{date}} · {{count}} yer kaldı",
+    "tourOption_other": "{{title}} · {{date}} · {{count}} yer kaldı",
+    "closedTour": "Bu tur sitede satışa kapalı; panelden yine de rezervasyon girilebilir.",
+    "noTours": "Satılabilecek tur yok",
+    "roomFree": "Boş: {{rooms}} oda, {{beds}} yatak",
+    "privateRooms": "Özel oda ({{price}})",
+    "roomN": "{{n}}. oda",
+    "sharedBeds": "Paylaşımlı yatak, {{gender}} ({{price}})",
+    "occupancy": {
+      "adults": "Yetişkin",
+      "children": "Çocuk",
+      "infants": "Bebek"
+    },
+    "fixedIntro": "Paket turda oda yerleşimi kişi sayısına göre yapılır.",
+    "decrease": "{{item}}: azalt",
+    "increase": "{{item}}: artır",
+    "guestsEmpty": "Oda ve misafir seçince misafir alanları burada açılır.",
+    "passportWarning": "Pasaport {{date}} öncesinde bitiyor; yenilenmesi gerekebilir.",
+    "summaryEmpty": "Tur ve oda seçince fiyat burada hesaplanır.",
+    "discount": "İndirim",
+    "discountHint": "İsteğe bağlı, tutar olarak (ör. 150).",
+    "total": "Toplam",
+    "deposit": "Peşinat (%{{rate}})",
+    "note": "İç not",
+    "noteHint": "İşlem günlüğüne yazılır; müşteriye gitmez.",
+    "submit": "Rezervasyonu oluştur",
+    "errors": {
+      "noGuests": "En az bir misafir için oda ya da yatak seçin.",
+      "unavailable": "Seçim turda kalan yerleri aşıyor. Oda ya da yatak sayısını azaltın.",
+      "discount": "Geçerli bir tutar yazın (ör. 150 ya da 150,50).",
+      "discountTooHigh": "İndirim toplamdan ({{max}}) büyük olamaz.",
+      "note": "Not en fazla 1000 karakter olabilir."
+    }
   }
 }

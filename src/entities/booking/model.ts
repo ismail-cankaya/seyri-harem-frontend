@@ -39,6 +39,8 @@ export type Booking = {
   holdExpiresAt: string | null
   source: 'web' | 'admin'
   note?: string
+  /** Fixed discount staff granted (minor units); already taken off `total`. */
+  discount?: number
 }
 
 export type GuestCount = { adults: number; children: number; infants: number }

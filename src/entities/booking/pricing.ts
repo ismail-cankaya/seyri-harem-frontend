@@ -3,7 +3,7 @@ import type { Currency } from '@/shared/lib/money'
 import { countGuests, type ExtraSelection, type RoomAllocation } from './model'
 
 export type PriceLineKind =
-  'privateRoom' | 'sharedBed' | 'packageAdult' | 'child' | 'infant' | 'extra'
+  'privateRoom' | 'sharedBed' | 'packageAdult' | 'child' | 'infant' | 'extra' | 'discount'
 
 /** One line of the price summary. `refId` is the room id, or the extra id for extras. */
 export type PriceLine = {
@@ -29,6 +29,8 @@ export type PriceBreakdown = {
  * - shared bed: per adult
  * - fixed package: per person (adult / child / infant)
  * - extras: per person or per booking, times the chosen quantity
+ * - discount: a fixed amount staff grant on a phone booking (never below zero); the deposit and
+ *   installments are taken from the discounted total
  */
 export function priceBooking(
   tour: Pick<
@@ -37,6 +39,7 @@ export function priceBooking(
   >,
   rooms: RoomAllocation[],
   extras: ExtraSelection[] = [],
+  discount = 0,
 ): PriceBreakdown {
   const lines: PriceLine[] = []
   const add = (line: Omit<PriceLine, 'total'>) => {
@@ -91,7 +94,12 @@ export function priceBooking(
     add({ kind: 'extra', refId: extra.id, quantity: selection.quantity, unitPrice: extra.price })
   }
 
-  const total = lines.reduce((sum, line) => sum + line.total, 0)
+  const gross = lines.reduce((sum, line) => sum + line.total, 0)
+  const cut = Math.min(Math.max(0, Math.round(discount)), gross)
+  if (cut > 0) {
+    lines.push({ kind: 'discount', refId: 'discount', quantity: 1, unitPrice: -cut, total: -cut })
+  }
+  const total = gross - cut
   const deposit = Math.round(total * tour.depositRate)
   const balance = total - deposit
   const count = Math.max(1, tour.installmentCount)

@@ -11,6 +11,7 @@ export { api } from './instance'
 export * from './queries'
 export type {
   AdminApiClient,
+  AdminCreateBookingInput,
   AdminBooking,
   AdminBookingDetail,
   AdminPayment,

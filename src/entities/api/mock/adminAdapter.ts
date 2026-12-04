@@ -1,9 +1,11 @@
 import { sortActivity } from '@/entities/activity'
 import {
   canTransition,
+  generateReference,
   getAvailability,
   priceBooking,
   statusForPaidAmount,
+  validateAllocations,
   type Booking,
   type BookingStatus,
 } from '@/entities/booking'
@@ -14,6 +16,7 @@ import { ApiError } from '../client'
 import type {
   AdminApiClient,
   AdminBooking,
+  AdminCreateBookingInput,
   AdminBookingDetail,
   AdminPayment,
   RecordPaymentInput,
@@ -64,7 +67,7 @@ function detail(booking: Booking): AdminBookingDetail {
   return {
     booking: toAdminBooking(booking),
     tour,
-    price: priceBooking(tour, booking.rooms, booking.extras),
+    price: priceBooking(tour, booking.rooms, booking.extras, booking.discount),
     payments: db.payments
       .filter((payment) => payment.bookingReference === booking.reference)
       .sort((a, b) => a.paidAt.localeCompare(b.paidAt) || a.id.localeCompare(b.id)),
@@ -110,7 +113,7 @@ function tourRef(tour: Tour): TourRef {
 export function toAdminBooking(booking: Booking): AdminBooking {
   const tour = findTour(booking.tourId)
   if (!tour) throw new ApiError('not_found')
-  const { deposit } = priceBooking(tour, booking.rooms, booking.extras)
+  const { deposit } = priceBooking(tour, booking.rooms, booking.extras, booking.discount)
   return { ...booking, tour: tourRef(tour), deposit }
 }
 
@@ -262,6 +265,89 @@ export const mockAdminApi: AdminApiClient = {
         tourId: booking.tourId,
         data: { text: note },
       })
+      saveDb()
+      return detail(booking)
+    }),
+
+  createBooking: (input: AdminCreateBookingInput) =>
+    guarded('bookings.manage', () => {
+      const tour = findTour(input.tourId)
+      const today = new Date().toISOString().slice(0, 10)
+      if (
+        !tour ||
+        tour.status === 'draft' ||
+        tour.status === 'completed' ||
+        tour.startDate <= today
+      ) {
+        throw new ApiError('unavailable')
+      }
+      const existing = allBookings().filter((booking) => booking.tourId === tour.id)
+      const errors = validateAllocations(tour, existing, input.rooms)
+      if (errors.some((error) => error.code === 'unavailable')) throw new ApiError('unavailable')
+      const seated = input.rooms.reduce(
+        (sum, room) =>
+          sum + room.adults + (room.kind === 'private' ? room.children + room.infants : 0),
+        0,
+      )
+      if (
+        errors.length > 0 ||
+        input.passengers.length !== seated ||
+        !input.contact.fullName.trim() ||
+        !input.contact.phone.trim() ||
+        (input.discount ?? 0) < 0
+      ) {
+        throw new ApiError('validation')
+      }
+
+      const extras = input.extras.filter((extra) => extra.quantity > 0)
+      const price = priceBooking(tour, input.rooms, extras, input.discount)
+      let reference = generateReference()
+      while (allBookings().some((booking) => booking.reference === reference)) {
+        reference = generateReference()
+      }
+      const email = input.contact.email?.toLowerCase()
+      const member = email
+        ? allUsers().find((user) => user.role === 'customer' && user.email.toLowerCase() === email)
+        : undefined
+      const discount = Math.max(
+        0,
+        -(price.lines.find((line) => line.kind === 'discount')?.total ?? 0),
+      )
+      const booking: Booking = {
+        reference,
+        tourId: tour.id,
+        userId: member?.id ?? null,
+        status: 'pending_payment',
+        rooms: input.rooms,
+        extras,
+        passengers: input.passengers,
+        contact: input.contact,
+        total: price.total,
+        paid: 0,
+        currency: tour.currency,
+        createdAt: new Date().toISOString(),
+        holdExpiresAt: holdUntil(getDb().settings.holdHours),
+        source: 'admin',
+        ...(discount > 0 ? { discount } : {}),
+      }
+      getDb().bookings.push(booking)
+      log({
+        actor: actor(),
+        type: 'booking_created',
+        bookingReference: reference,
+        tourId: tour.id,
+        data: discount > 0 ? { source: 'admin', discount } : { source: 'admin' },
+      })
+      const note = input.note?.trim()
+      if (note) {
+        log({
+          actor: actor(),
+          type: 'note_added',
+          bookingReference: reference,
+          tourId: tour.id,
+          data: { text: note },
+        })
+      }
       saveDb()
       return detail(booking)
     }),

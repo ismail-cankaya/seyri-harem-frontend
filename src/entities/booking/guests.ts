@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { RoomAllocation } from '@/entities/booking'
+import type { RoomAllocation } from './model'
 import {
   ageGroupOn,
   isPassportValidForTrip,
