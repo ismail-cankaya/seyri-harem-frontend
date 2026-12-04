@@ -120,12 +120,12 @@ export function DashboardPage() {
         <Panel
           title={t('chart.title')}
           className="flex flex-col xl:col-span-2"
-          bodyClassName="flex flex-1 flex-col"
+          bodyClassName="flex flex-1 flex-col px-5 py-4"
         >
           <CollectionsChart data={collections} currency={stats.currency} />
         </Panel>
 
-        <Panel title={t('activity.title')} bodyClassName="py-1">
+        <Panel title={t('activity.title')} bodyClassName="px-5 py-1">
           <ActivityFeed entries={activity.data ?? []} />
         </Panel>
       </div>

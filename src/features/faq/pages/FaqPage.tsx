@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { useFaqsQuery } from '@/entities/api'
-import type { FaqCategory } from '@/entities/content'
+import { FAQ_CATEGORIES } from '@/entities/content'
 import { whatsappHref } from '@/shared/config/site'
 import { LocalizedLink } from '@/shared/routing'
 import { Accordion, buttonClasses, Container } from '@/shared/ui'
 import { faqPageJsonLd, PageMeta } from '@/shared/seo'
-
-const ORDER: FaqCategory[] = ['general', 'payment', 'travel', 'documents', 'campaign']
 
 export function FaqPage() {
   const { t } = useTranslation(['pages', 'common', 'seo'])
@@ -26,7 +24,7 @@ export function FaqPage() {
         <div aria-busy="true" className="mt-10 h-96 animate-pulse rounded-xl bg-surface" />
       ) : (
         <div className="mt-12 flex flex-col gap-14">
-          {ORDER.map((category) => {
+          {FAQ_CATEGORIES.map((category) => {
             const items = faqs.filter((faq) => faq.category === category)
             if (items.length === 0) return null
             const id = t(`faq.anchors.${category}`)

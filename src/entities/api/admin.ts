@@ -7,6 +7,16 @@ import type {
   SeatBreakdown,
   SoldInventory,
 } from '@/entities/booking'
+import type {
+  AnnouncementInput,
+  Faq,
+  FaqInput,
+  Guide,
+  GuideInput,
+  SiteSettings,
+  Testimonial,
+  TestimonialInput,
+} from '@/entities/content'
 import type { Payment, PaymentMethod } from '@/entities/payment'
 import type { ISODate } from '@/shared/lib/date'
 import type { Currency } from '@/shared/lib/money'
@@ -161,4 +171,21 @@ export type AdminApiClient = {
   /** Members and guest bookers, most recent booking first. */
   listCustomers(): Promise<AdminCustomer[]>
   getCustomer(id: string): Promise<AdminCustomerDetail>
+
+  /*
+   * Site content (content.manage). The panel reads it through the visitor endpoints, so it sees
+   * exactly what the site shows; each write answers with the whole updated list.
+   */
+  /** Creates a question (no `id`) or replaces one. */
+  saveFaq(input: FaqInput, id?: string): Promise<Faq[]>
+  deleteFaq(id: string): Promise<Faq[]>
+  /** One place up or down within its category. */
+  moveFaq(id: string, direction: 'up' | 'down'): Promise<Faq[]>
+  /** Creates a guide (no `slug` argument) or replaces one; the slug never changes. */
+  saveGuide(input: GuideInput, slug?: string): Promise<Guide[]>
+  deleteGuide(slug: string): Promise<Guide[]>
+  saveTestimonial(input: TestimonialInput, id?: string): Promise<Testimonial[]>
+  deleteTestimonial(id: string): Promise<Testimonial[]>
+  /** `null` takes the strip down. A changed strip gets a new id, so it shows to everyone again. */
+  updateAnnouncement(input: AnnouncementInput | null): Promise<SiteSettings>
 }

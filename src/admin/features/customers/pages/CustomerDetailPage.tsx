@@ -90,7 +90,7 @@ export function CustomerDetailPage() {
 
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-6 xl:col-span-2">
-          <Panel title={t('detail.history')} bodyClassName="px-0 py-3">
+          <Panel title={t('detail.history')} bodyClassName="py-3">
             {bookings.length === 0 ? (
               <p className="px-5 text-sm text-ink-muted">{t('noBookings')}</p>
             ) : (
@@ -163,7 +163,7 @@ export function CustomerDetailPage() {
             )}
           </Panel>
 
-          <Panel title={t('detail.payments')} bodyClassName="px-0 py-3">
+          <Panel title={t('detail.payments')} bodyClassName="py-3">
             {payments.length === 0 ? (
               <p className="px-5 text-sm text-ink-muted">{t('detail.noPayments')}</p>
             ) : (

@@ -90,19 +90,6 @@ export function nightsBetween(startDate: string, endDate: string): number | null
   return Number.isInteger(days) && days > 0 ? days : null
 }
 
-const TURKISH: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' }
-
-/** URL part from a title: "Ocak Umresi 2027" → "ocak-umresi-2027". */
-export function slugify(title: string): string {
-  return title
-    .toLocaleLowerCase('tr')
-    .replace(/[çğıöşü]/g, (char) => TURKISH[char] ?? char)
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
 const lines = (text: string) =>
   text
     .split('\n')

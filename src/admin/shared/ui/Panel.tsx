@@ -13,6 +13,7 @@ export function Panel({
   actions?: ReactNode
   children: ReactNode
   className?: string
+  /** Replaces the default body padding (`px-5 py-4`). */
   bodyClassName?: string
 }) {
   return (
@@ -21,7 +22,7 @@ export function Panel({
         <h2 className="text-sm tracking-wide">{title}</h2>
         {actions && <div className="flex items-center gap-2 text-sm">{actions}</div>}
       </div>
-      <div className={cn('px-5 py-4', bodyClassName)}>{children}</div>
+      <div className={bodyClassName ?? 'px-5 py-4'}>{children}</div>
     </section>
   )
 }

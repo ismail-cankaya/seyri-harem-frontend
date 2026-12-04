@@ -1,0 +1,150 @@
+{
+  "title": "İçerik",
+  "tabs": {
+    "label": "İçerik bölümleri",
+    "faq": "SSS",
+    "guides": "Rehber yazıları",
+    "testimonials": "Misafir yorumları",
+    "announcement": "Kampanya şeridi"
+  },
+  "viewOnSite": "Sitede görüntüle",
+  "edit": "Düzenle",
+  "delete": "Sil",
+  "save": "Kaydet",
+  "saving": "Kaydediliyor…",
+  "saved": "Kaydedildi. Değişiklik sitede görünüyor.",
+  "failed": "İşlem tamamlanamadı. Tekrar deneyin.",
+  "required": "Bu alan zorunlu.",
+  "tooLong": "En fazla {{max}} karakter.",
+  "deleteDialog": {
+    "confirm": "Sil"
+  },
+  "faq": {
+    "title": "Sıkça sorulan sorular",
+    "description": "SSS sayfasında kategorilere göre, işaretlenenler tur sayfalarında da görünür.",
+    "add": "Yeni soru",
+    "new": "Yeni soru",
+    "editTitle": "Soruyu düzenle",
+    "count": "{{count}} soru",
+    "emptyCategory": "Bu kategoride soru yok.",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "onTours": "Tüm tur sayfalarında",
+    "onTiers": "{{tiers}} turlarında",
+    "deleteTitle": "Soru silinsin mi?",
+    "deleteBody": "“{{question}}” SSS sayfasından ve tur sayfalarından kaldırılır.",
+    "categories": {
+      "general": "Genel",
+      "payment": "Ödeme",
+      "travel": "Yolculuk",
+      "documents": "Belgeler",
+      "campaign": "Kampanyalar"
+    },
+    "fields": {
+      "category": "Kategori",
+      "question": "Soru",
+      "answer": "Cevap",
+      "placement": "Tur sayfalarında gösterim",
+      "onTours": "Her tur sayfasında göster",
+      "onToursHint": "Rezervasyondan önce herkesin sorduğu sorular için.",
+      "tiers": "Yalnızca şu paketlerin tur sayfalarında",
+      "tiersHint": "Boş bırakırsanız yalnızca SSS sayfasında görünür."
+    }
+  },
+  "guides": {
+    "title": "Rehber yazıları",
+    "description": "Hac, umre ve ihram hazırlığı yazıları. Okuma süresi metinden hesaplanır.",
+    "add": "Yeni yazı",
+    "new": "Yeni rehber yazısı",
+    "editTitle": "Yazıyı düzenle",
+    "count": "{{count}} yazı",
+    "minutes": "{{count}} dk okuma",
+    "paragraphs": "{{count}} paragraf",
+    "deleteTitle": "Yazı silinsin mi?",
+    "deleteBody": "“{{title}}” siteden kaldırılır; yazının adresi 404 sayfasına düşer.",
+    "empty": {
+      "title": "Henüz rehber yazısı yok",
+      "body": "İlk yazıyı ekleyin; rehber sayfasında ve ilgili tur sayfalarında görünür."
+    },
+    "categories": {
+      "hac": "Hac",
+      "umre": "Umre",
+      "ihram": "İhram"
+    },
+    "fields": {
+      "title": "Başlık",
+      "category": "Kategori",
+      "slug": "Adres",
+      "slugHint": "Başlıktan üretilir. Yayınlandıktan sonra değişmez, paylaşılan bağlantılar bozulmasın.",
+      "slugLocked": "Yayınlanmış yazının adresi değişmez.",
+      "slugInvalid": "Küçük harf, rakam ve tire kullanın.",
+      "slugTaken": "Bu adres başka bir yazıda kullanılıyor.",
+      "summary": "Özet",
+      "summaryHint": "Kartlarda ve arama sonuçlarında görünür.",
+      "body": "Metin",
+      "bodyHint": "Paragrafları boş bir satırla ayırın."
+    }
+  },
+  "testimonials": {
+    "title": "Misafir yorumları",
+    "description": "Ana sayfada ve tur sayfalarında gösterilir; tur sayfası önce aynı paketin yorumlarını gösterir.",
+    "add": "Yeni yorum",
+    "new": "Yeni misafir yorumu",
+    "editTitle": "Yorumu düzenle",
+    "count": "{{count}} yorum",
+    "placeholder": "Temsili",
+    "placeholderNotice": "Temsili yorumlar sitede “Örnek metin” etiketiyle gösterilir. Misafirin onayıyla gerçek yorumu gelince işareti kaldırın.",
+    "deleteTitle": "Yorum silinsin mi?",
+    "deleteBody": "{{name}} adlı misafirin yorumu siteden kaldırılır.",
+    "empty": {
+      "title": "Henüz misafir yorumu yok",
+      "body": "Yorum ekleyene kadar ana sayfadaki yorum bölümü gizli kalır."
+    },
+    "fields": {
+      "name": "Ad",
+      "nameHint": "Misafirin izin verdiği biçimde, ör. “Ayşe K.”",
+      "city": "Şehir",
+      "tourTitle": "Katıldığı tur",
+      "packageTier": "Paket",
+      "noTier": "Pakete bağlı değil",
+      "quote": "Yorum",
+      "photo": "Fotoğraf",
+      "photoHint": "Misafirin kendi fotoğrafı gelene kadar arşivden temsili bir fotoğraf.",
+      "placeholder": "Temsili yorum",
+      "placeholderHint": "Misafirin onayladığı gerçek bir yorum değilse işaretli kalsın."
+    }
+  },
+  "announcement": {
+    "title": "Kampanya şeridi",
+    "description": "Sitenin en üstündeki ince şerit. Ziyaretçi kapatabilir; metin değişince yeniden görünür.",
+    "panel": "Şerit içeriği",
+    "preview": "Önizleme",
+    "previewEmpty": "Şerit kapalı; sitede görünmüyor.",
+    "status": {
+      "live": "Yayında",
+      "off": "Kapalı"
+    },
+    "takeDown": "Şeridi kaldır",
+    "takeDownTitle": "Şerit kaldırılsın mı?",
+    "takeDownBody": "Şerit siteden hemen kalkar. Metni daha sonra yeniden yayınlayabilirsiniz.",
+    "publish": "Yayınla",
+    "update": "Güncelle",
+    "unchanged": "Değişiklik yok.",
+    "fields": {
+      "text": "Metin",
+      "textHint": "Tek satırda okunacak kısa bir cümle.",
+      "counter": "{{count}} / {{max}}",
+      "link": "Bağlantı",
+      "linkLabel": "Bağlantı metni",
+      "noLink": "Bağlantı yok"
+    },
+    "targets": {
+      "faqCampaign": "SSS: Kampanyalar",
+      "faq": "Sıkça sorulan sorular",
+      "tours": "Turlar",
+      "packages": "Paketler",
+      "groupRequest": "Grup talebi",
+      "contact": "İletişim"
+    }
+  }
+}

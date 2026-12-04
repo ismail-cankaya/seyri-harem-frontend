@@ -16,7 +16,17 @@ import {
   type Booking,
   type BookingStatus,
 } from '@/entities/booking'
+import {
+  ANNOUNCEMENT_MAX,
+  moveFaq,
+  readingMinutes,
+  type AnnouncementInput,
+  type FaqInput,
+  type TestimonialInput,
+} from '@/entities/content'
 import type { Payment } from '@/entities/payment'
+import { PHOTO_KEYS } from '@/shared/config/photos'
+import { SLUG_PATTERN, slugify } from '@/shared/lib/slug'
 import { tourStatusTargets, type Hotel, type Tour } from '@/entities/tour'
 import { can, type Permission } from '@/entities/user'
 import { ApiError } from '../client'
@@ -294,6 +304,54 @@ export function toAdminBooking(booking: Booking): AdminBooking {
   if (!tour) throw new ApiError('not_found')
   const { deposit } = priceBooking(tour, booking.rooms, booking.extras, booking.discount)
   return { ...booking, tour: tourRef(tour), deposit }
+}
+
+type ContentSection = 'faq' | 'guide' | 'testimonial' | 'announcement'
+
+function logContent(
+  section: ContentSection,
+  action: 'created' | 'updated' | 'deleted',
+  detail = '',
+) {
+  log({ actor: actor(), type: 'content_updated', data: { section, action, detail } })
+  saveDb()
+}
+
+const filled = (...texts: Array<string | undefined>) =>
+  texts.every((text) => text !== undefined && text.trim() !== '')
+
+function cleanFaq(input: FaqInput): FaqInput {
+  if (!filled(input.question, input.answer)) throw new ApiError('validation')
+  return {
+    category: input.category,
+    question: input.question.trim(),
+    answer: input.answer.trim(),
+    ...(input.onTours ? { onTours: true } : {}),
+    ...(input.packageTiers?.length ? { packageTiers: [...input.packageTiers] } : {}),
+  }
+}
+
+function cleanTestimonial(input: TestimonialInput): TestimonialInput {
+  if (!filled(input.name, input.city, input.tourTitle, input.quote)) {
+    throw new ApiError('validation')
+  }
+  if (!PHOTO_KEYS.includes(input.photo)) throw new ApiError('validation')
+  return {
+    ...input,
+    name: input.name.trim(),
+    city: input.city.trim(),
+    tourTitle: input.tourTitle.trim(),
+    quote: input.quote.trim(),
+  }
+}
+
+function sameAnnouncement(a: AnnouncementInput, b: AnnouncementInput): boolean {
+  return (
+    a.text === b.text &&
+    a.link?.label === b.link?.label &&
+    a.link?.to === b.link?.to &&
+    a.link?.hash === b.link?.hash
+  )
 }
 
 export const mockAdminApi: AdminApiClient = {
@@ -638,5 +696,128 @@ export const mockAdminApi: AdminApiClient = {
           .map(toAdminBooking),
         payments: adminPayments().filter((payment) => references.has(payment.bookingReference)),
       }
+    }),
+
+  saveFaq: (input, id) =>
+    guarded('content.manage', () => {
+      const faq = cleanFaq(input)
+      const db = getDb()
+      if (id === undefined) {
+        db.faqs.push({ id: newId('faq'), ...faq })
+        logContent('faq', 'created', faq.question)
+      } else {
+        const index = db.faqs.findIndex((entry) => entry.id === id)
+        if (index < 0) throw new ApiError('not_found')
+        db.faqs[index] = { id, ...faq }
+        logContent('faq', 'updated', faq.question)
+      }
+      return db.faqs
+    }),
+
+  deleteFaq: (id) =>
+    guarded('content.manage', () => {
+      const db = getDb()
+      const faq = db.faqs.find((entry) => entry.id === id)
+      if (!faq) throw new ApiError('not_found')
+      db.faqs = db.faqs.filter((entry) => entry.id !== id)
+      logContent('faq', 'deleted', faq.question)
+      return db.faqs
+    }),
+
+  moveFaq: (id, direction) =>
+    guarded('content.manage', () => {
+      const db = getDb()
+      if (!db.faqs.some((entry) => entry.id === id)) throw new ApiError('not_found')
+      db.faqs = moveFaq(db.faqs, id, direction)
+      saveDb()
+      return db.faqs
+    }),
+
+  saveGuide: (input, slug) =>
+    guarded('content.manage', () => {
+      const db = getDb()
+      const body = input.body.map((paragraph) => paragraph.trim()).filter(Boolean)
+      if (!filled(input.title, input.summary) || body.length === 0) {
+        throw new ApiError('validation')
+      }
+      const fields = {
+        category: input.category,
+        title: input.title.trim(),
+        summary: input.summary.trim(),
+        body,
+        readingMinutes: readingMinutes(body),
+      }
+      if (slug === undefined) {
+        const next = input.slug?.trim() || slugify(input.title)
+        if (!SLUG_PATTERN.test(next)) throw new ApiError('validation', 'slug')
+        if (db.guides.some((guide) => guide.slug === next)) throw new ApiError('slug_taken')
+        db.guides.unshift({ slug: next, ...fields })
+        logContent('guide', 'created', fields.title)
+      } else {
+        const index = db.guides.findIndex((guide) => guide.slug === slug)
+        if (index < 0) throw new ApiError('not_found')
+        db.guides[index] = { slug, ...fields }
+        logContent('guide', 'updated', fields.title)
+      }
+      return db.guides
+    }),
+
+  deleteGuide: (slug) =>
+    guarded('content.manage', () => {
+      const db = getDb()
+      const guide = db.guides.find((entry) => entry.slug === slug)
+      if (!guide) throw new ApiError('not_found')
+      db.guides = db.guides.filter((entry) => entry.slug !== slug)
+      logContent('guide', 'deleted', guide.title)
+      return db.guides
+    }),
+
+  saveTestimonial: (input, id) =>
+    guarded('content.manage', () => {
+      const testimonial = cleanTestimonial(input)
+      const db = getDb()
+      if (id === undefined) {
+        db.testimonials.unshift({ id: newId('t'), ...testimonial })
+        logContent('testimonial', 'created', testimonial.name)
+      } else {
+        const index = db.testimonials.findIndex((entry) => entry.id === id)
+        if (index < 0) throw new ApiError('not_found')
+        db.testimonials[index] = { id, ...testimonial }
+        logContent('testimonial', 'updated', testimonial.name)
+      }
+      return db.testimonials
+    }),
+
+  deleteTestimonial: (id) =>
+    guarded('content.manage', () => {
+      const db = getDb()
+      const testimonial = db.testimonials.find((entry) => entry.id === id)
+      if (!testimonial) throw new ApiError('not_found')
+      db.testimonials = db.testimonials.filter((entry) => entry.id !== id)
+      logContent('testimonial', 'deleted', testimonial.name)
+      return db.testimonials
+    }),
+
+  updateAnnouncement: (input) =>
+    guarded('content.manage', () => {
+      const db = getDb()
+      const current = db.settings.announcement
+      if (input === null) {
+        if (current) {
+          db.settings.announcement = null
+          logContent('announcement', 'deleted')
+        }
+        return db.settings
+      }
+      const text = input.text.trim()
+      const link = input.link ? { ...input.link, label: input.link.label.trim() } : undefined
+      if (!text || text.length > ANNOUNCEMENT_MAX || (link && !link.label)) {
+        throw new ApiError('validation')
+      }
+      const next: AnnouncementInput = { text, ...(link ? { link } : {}) }
+      if (current && sameAnnouncement(current, next)) return db.settings
+      db.settings.announcement = { id: newId('ann'), ...next }
+      logContent('announcement', current ? 'updated' : 'created', text)
+      return db.settings
     }),
 }

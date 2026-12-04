@@ -1,5 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { BookingStatus } from '@/entities/booking'
+import type {
+  AnnouncementInput,
+  Faq,
+  FaqInput,
+  GuideInput,
+  SiteSettings,
+  Testimonial,
+  TestimonialInput,
+} from '@/entities/content'
 import type { TourStatus } from '@/entities/tour'
 import type {
   AdminBookingDetail,
@@ -213,4 +222,85 @@ export function useCustomerQuery(id: string) {
     queryFn: () => adminApi.getCustomer(id),
     ...live,
   })
+}
+
+// Content: the panel reads the visitor queries, so a write updates the site's cache directly.
+
+function useContentWrite<TVariables, TResult>(
+  write: (variables: TVariables) => Promise<TResult>,
+  queryKey: readonly unknown[],
+) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: write,
+    onSuccess: (result) => {
+      client.setQueryData(queryKey, result)
+      void client.invalidateQueries({ queryKey: ['admin', 'activity'] })
+    },
+  })
+}
+
+export function useSaveFaqMutation() {
+  return useContentWrite<{ input: FaqInput; id?: string }, Faq[]>(
+    ({ input, id }) => adminApi.saveFaq(input, id),
+    queryKeys.faqs,
+  )
+}
+
+export function useDeleteFaqMutation() {
+  return useContentWrite<string, Faq[]>((id) => adminApi.deleteFaq(id), queryKeys.faqs)
+}
+
+export function useMoveFaqMutation() {
+  return useContentWrite<{ id: string; direction: 'up' | 'down' }, Faq[]>(
+    ({ id, direction }) => adminApi.moveFaq(id, direction),
+    queryKeys.faqs,
+  )
+}
+
+export function useSaveGuideMutation() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ input, slug }: { input: GuideInput; slug?: string }) =>
+      adminApi.saveGuide(input, slug),
+    onSuccess: (guides) => {
+      client.setQueryData(queryKeys.guides, guides)
+      // Each guide's own page is cached by slug.
+      for (const guide of guides) client.setQueryData(queryKeys.guide(guide.slug), guide)
+      void client.invalidateQueries({ queryKey: ['admin', 'activity'] })
+    },
+  })
+}
+
+export function useDeleteGuideMutation() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (slug: string) => adminApi.deleteGuide(slug),
+    onSuccess: (guides, slug) => {
+      client.setQueryData(queryKeys.guides, guides)
+      client.removeQueries({ queryKey: queryKeys.guide(slug) })
+      void client.invalidateQueries({ queryKey: ['admin', 'activity'] })
+    },
+  })
+}
+
+export function useSaveTestimonialMutation() {
+  return useContentWrite<{ input: TestimonialInput; id?: string }, Testimonial[]>(
+    ({ input, id }) => adminApi.saveTestimonial(input, id),
+    queryKeys.testimonials,
+  )
+}
+
+export function useDeleteTestimonialMutation() {
+  return useContentWrite<string, Testimonial[]>(
+    (id) => adminApi.deleteTestimonial(id),
+    queryKeys.testimonials,
+  )
+}
+
+export function useUpdateAnnouncementMutation() {
+  return useContentWrite<AnnouncementInput | null, SiteSettings>(
+    (input) => adminApi.updateAnnouncement(input),
+    queryKeys.settings,
+  )
 }

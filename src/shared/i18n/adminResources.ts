@@ -1,6 +1,7 @@
 import admin from '@/locales/tr/admin.json'
 import adminBookings from '@/locales/tr/adminBookings.json'
 import adminCalendar from '@/locales/tr/adminCalendar.json'
+import adminContent from '@/locales/tr/adminContent.json'
 import adminCustomers from '@/locales/tr/adminCustomers.json'
 import adminDashboard from '@/locales/tr/adminDashboard.json'
 import adminManifest from '@/locales/tr/adminManifest.json'
@@ -18,6 +19,7 @@ export const adminResources = {
     admin,
     adminBookings,
     adminCalendar,
+    adminContent,
     adminCustomers,
     adminDashboard,
     adminManifest,

@@ -139,6 +139,16 @@
     "rooming_auto_one": "oda yerleşimi: {{count}} misafir otomatik yerleşti",
     "rooming_auto_other": "oda yerleşimi: {{count}} misafir otomatik yerleşti",
     "content_updated": "site içeriği güncellendi {{detail}}",
+    "content": {
+      "created": "{{section}} eklendi: {{detail}}",
+      "updated": "{{section}} güncellendi: {{detail}}",
+      "deleted": "{{section}} silindi: {{detail}}"
+    },
+    "announcement": {
+      "created": "kampanya şeridi yayınlandı: {{detail}}",
+      "updated": "kampanya şeridi değişti: {{detail}}",
+      "deleted": "kampanya şeridi kaldırıldı"
+    },
     "settings_updated": "ayarlar güncellendi {{detail}}",
     "data_exported": "veri dışa aktarıldı {{detail}}",
     "exportDetail": "{{kind}}, {{rows}} satır"
@@ -170,5 +180,10 @@
     "manifest_xlsx": "yolcu listesi (Excel)",
     "rooming_xlsx": "oda listesi (Excel)"
   },
-  "roomLabel": "{{type}} · {{number}}"
+  "roomLabel": "{{type}} · {{number}}",
+  "contentSection": {
+    "faq": "SSS sorusu",
+    "guide": "Rehber yazısı",
+    "testimonial": "Misafir yorumu"
+  }
 }

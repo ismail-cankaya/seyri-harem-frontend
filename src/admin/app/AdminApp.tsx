@@ -64,6 +64,21 @@ const CustomerDetailPage = lazy(async () => ({
   default: (await import('@/admin/features/customers')).CustomerDetailPage,
 }))
 
+const content = (
+  name:
+    | 'AnnouncementPage'
+    | 'ContentIndexPage'
+    | 'FaqContentPage'
+    | 'GuidesContentPage'
+    | 'TestimonialsContentPage',
+) => lazy(async () => ({ default: (await import('@/admin/features/content'))[name] }))
+
+const ContentIndexPage = content('ContentIndexPage')
+const AnnouncementPage = content('AnnouncementPage')
+const FaqContentPage = content('FaqContentPage')
+const GuidesContentPage = content('GuidesContentPage')
+const TestimonialsContentPage = content('TestimonialsContentPage')
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -104,7 +119,13 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
   },
   {
     permission: 'content.manage',
-    screens: [{ key: 'content', element: <PlaceholderPage section="content" /> }],
+    screens: [
+      { key: 'content', element: <ContentIndexPage /> },
+      { key: 'contentAnnouncement', element: <AnnouncementPage /> },
+      { key: 'contentFaq', element: <FaqContentPage /> },
+      { key: 'contentGuides', element: <GuidesContentPage /> },
+      { key: 'contentTestimonials', element: <TestimonialsContentPage /> },
+    ],
   },
   {
     permission: 'settings.manage',

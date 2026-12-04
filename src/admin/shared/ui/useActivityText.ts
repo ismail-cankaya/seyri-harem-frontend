@@ -49,6 +49,16 @@ export function useActivityText() {
               }),
             })
           : t('activity.data_exported', { detail: String(data.detail ?? '') })
+      case 'content_updated': {
+        const action = data.action as 'created' | 'updated' | 'deleted' | undefined
+        const detail = String(data.detail ?? '')
+        if (!action) return t('activity.content_updated', { detail })
+        if (data.section === 'announcement') return t(`activity.announcement.${action}`, { detail })
+        return t(`activity.content.${action}`, {
+          section: t(`contentSection.${data.section as 'faq' | 'guide' | 'testimonial'}`),
+          detail,
+        })
+      }
       default:
         return t(`activity.${entry.type}`, { detail: String(data.detail ?? '') })
     }

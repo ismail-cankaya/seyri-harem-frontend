@@ -1,0 +1,5 @@
+export { AnnouncementPage } from './pages/AnnouncementPage'
+export { ContentIndexPage } from './pages/ContentIndexPage'
+export { FaqContentPage } from './pages/FaqContentPage'
+export { GuidesContentPage } from './pages/GuidesContentPage'
+export { TestimonialsContentPage } from './pages/TestimonialsContentPage'
