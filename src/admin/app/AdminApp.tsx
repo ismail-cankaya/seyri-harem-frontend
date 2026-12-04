@@ -44,6 +44,14 @@ const TourEditPage = lazy(async () => ({
   default: (await import('@/admin/features/tours')).TourEditPage,
 }))
 
+const ManifestPage = lazy(async () => ({
+  default: (await import('@/admin/features/manifest')).ManifestPage,
+}))
+
+const RoomingPage = lazy(async () => ({
+  default: (await import('@/admin/features/rooming')).RoomingPage,
+}))
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -64,6 +72,8 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
       { key: 'bookings', element: <BookingsPage /> },
       { key: 'bookingNew', element: <NewBookingPage /> },
       { key: 'bookingDetail', element: <BookingDetailPage /> },
+      { key: 'manifest', element: <ManifestPage /> },
+      { key: 'rooming', element: <RoomingPage /> },
       { key: 'customers', element: <PlaceholderPage section="customers" /> },
     ],
   },

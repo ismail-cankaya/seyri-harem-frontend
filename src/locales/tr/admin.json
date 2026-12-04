@@ -136,9 +136,12 @@
     "tour_updated": "tur güncellendi {{detail}}",
     "tour_status": "tur durumu değişti: {{detail}} → {{status}}",
     "rooming_updated": "oda yerleşimi güncellendi {{detail}}",
+    "rooming_auto_one": "oda yerleşimi: {{count}} misafir otomatik yerleşti",
+    "rooming_auto_other": "oda yerleşimi: {{count}} misafir otomatik yerleşti",
     "content_updated": "site içeriği güncellendi {{detail}}",
     "settings_updated": "ayarlar güncellendi {{detail}}",
-    "data_exported": "veri dışa aktarıldı {{detail}}"
+    "data_exported": "veri dışa aktarıldı {{detail}}",
+    "exportDetail": "{{kind}}, {{rows}} satır"
   },
   "tourStatus": {
     "draft": "Taslak",
@@ -160,5 +163,11 @@
     "bank_transfer": "Havale / EFT",
     "cash": "Nakit",
     "card_online": "Kredi kartı"
-  }
+  },
+  "exportKind": {
+    "bookings_csv": "rezervasyon listesi (CSV)",
+    "manifest_xlsx": "yolcu listesi (Excel)",
+    "rooming_xlsx": "oda listesi (Excel)"
+  },
+  "roomLabel": "{{type}} · {{number}}"
 }

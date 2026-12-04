@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Activity } from '@/entities/activity'
+import type { ExportRecord } from '@/entities/api'
 import type { BookingStatus } from '@/entities/booking'
 import type { TourStatus } from '@/entities/tour'
 import { formatMoney, type Currency } from '@/shared/lib/money'
@@ -35,6 +36,19 @@ export function useActivityText() {
               status: t(`tourStatus.${data.status as TourStatus}`),
             })
           : t('activity.tour_updated', { detail: String(data.detail ?? '') })
+      case 'rooming_updated':
+        return data.count
+          ? t('activity.rooming_auto', { count: Number(data.count) })
+          : t('activity.rooming_updated', { detail: String(data.detail ?? '') })
+      case 'data_exported':
+        return data.kind
+          ? t('activity.data_exported', {
+              detail: t('activity.exportDetail', {
+                kind: t(`exportKind.${data.kind as ExportRecord['kind']}`),
+                rows: Number(data.rows ?? 0),
+              }),
+            })
+          : t('activity.data_exported', { detail: String(data.detail ?? '') })
       default:
         return t(`activity.${entry.type}`, { detail: String(data.detail ?? '') })
     }

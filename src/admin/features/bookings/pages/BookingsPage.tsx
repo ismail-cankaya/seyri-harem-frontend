@@ -1,7 +1,12 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Download, Plus } from 'lucide-react'
-import { useAdminBookingsQuery, useAdminToursQuery, type AdminBooking } from '@/entities/api'
+import {
+  useAdminBookingsQuery,
+  useAdminToursQuery,
+  useLogExport,
+  type AdminBooking,
+} from '@/entities/api'
 import { Button, buttonClasses } from '@/shared/ui'
 import { cn } from '@/shared/lib/cn'
 import { downloadFile } from '@/shared/lib/download'
@@ -36,6 +41,7 @@ export function BookingsPage() {
   const canExport = useCan('data.export')
   const [now] = useState(() => new Date())
   const columns = useBookingColumns(now)
+  const logExport = useLogExport()
 
   const roomTypes = useMemo(() => roomTypeIndex(tours.data ?? []), [tours.data])
   const rows = useMemo(
@@ -45,12 +51,14 @@ export function BookingsPage() {
   const due = filter.view === 'due'
   const filterCount = activeFilterCount({ ...filter, view: undefined })
 
-  const exportCsv = (list: AdminBooking[]) =>
+  const exportCsv = (list: AdminBooking[]) => {
     downloadFile(
       t('csv.filename', { date: todayISO() }),
       bookingsCsv(list, t as (key: string) => string),
       'text/csv;charset=utf-8',
     )
+    logExport({ kind: 'bookings_csv', rows: list.length })
+  }
 
   const header = (
     <PageHeader

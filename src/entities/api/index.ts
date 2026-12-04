@@ -16,6 +16,8 @@ export type {
   AdminBookingDetail,
   AdminPayment,
   AdminTourDetail,
+  AdminTourRoster,
+  ExportRecord,
   RecordPaymentInput,
   TourInput,
   TourRef,

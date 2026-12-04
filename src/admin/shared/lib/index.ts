@@ -1,4 +1,5 @@
 export {
+  formatNumericDate,
   durationUntil,
   formatDateTime,
   formatPhone,

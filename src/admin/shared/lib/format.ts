@@ -20,6 +20,12 @@ const shortDateFormatter = new Intl.DateTimeFormat('tr-TR', {
   year: 'numeric',
   timeZone: 'UTC',
 })
+const numericDateFormatter = new Intl.DateTimeFormat('tr-TR', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 const monthShortFormatter = new Intl.DateTimeFormat('tr-TR', {
   month: 'short',
   timeZone: 'UTC',
@@ -38,6 +44,11 @@ export function formatDateTime(value: string): string {
 /** "5 Oca 2027" from an ISO date. */
 export function formatShortDate(value: ISODate): string {
   return shortDateFormatter.format(parseISODate(value))
+}
+
+/** "05.05.1970": passports, birth dates and spreadsheets. */
+export function formatNumericDate(value: ISODate): string {
+  return numericDateFormatter.format(parseISODate(value))
 }
 
 /** "Oca" from a `YYYY-MM` key. */

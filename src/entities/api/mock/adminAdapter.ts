@@ -1,11 +1,14 @@
 import { sortActivity } from '@/entities/activity'
 import {
+  autoPlace,
   canTransition,
   generateReference,
   getAvailability,
   inventoryIssues,
   isActiveBooking,
+  moveGuest,
   priceBooking,
+  roomingPlan,
   seatBreakdown,
   soldInventory,
   statusForPaidAmount,
@@ -24,6 +27,7 @@ import type {
   AdminBookingDetail,
   AdminPayment,
   AdminTourDetail,
+  AdminTourRoster,
   RecordPaymentInput,
   TourInput,
   TourRef,
@@ -199,6 +203,23 @@ function buildTour(input: TourInput, id: string, status: Tour['status']): Tour {
     rooms: input.rooms.map((room) => ({ ...room, id: room.id ?? newId('room') })),
     extras: input.extras.map((extra) => ({ ...extra, id: extra.id ?? newId('extra') })),
   }
+}
+
+function roster(tour: Tour): AdminTourRoster {
+  return {
+    tour,
+    bookings: allBookings()
+      .filter((booking) => booking.tourId === tour.id && isActiveBooking(booking))
+      .sort(
+        (a, b) => a.createdAt.localeCompare(b.createdAt) || a.reference.localeCompare(b.reference),
+      )
+      .map(toAdminBooking),
+    assignments: { ...(getDb().rooming[tour.id] ?? {}) },
+  }
+}
+
+function planOf(current: AdminTourRoster) {
+  return roomingPlan(current.tour, current.bookings, current.assignments)
 }
 
 export function toAdminBooking(booking: Booking): AdminBooking {
@@ -492,5 +513,59 @@ export const mockAdminApi: AdminApiClient = {
       })
       saveDb()
       return tourDetail(tour)
+    }),
+
+  getRoster: (tourId) => guarded('bookings.manage', () => roster(findTourOrFail(tourId))),
+
+  assignRoom: (tourId, key, target) =>
+    guarded('bookings.manage', () => {
+      const tour = findTourOrFail(tourId)
+      const current = roster(tour)
+      const plan = planOf(current)
+      const result = moveGuest(plan, current.assignments, key, target)
+      if ('error' in result) {
+        throw new ApiError(result.error === 'not_found' ? 'not_found' : 'validation', result.error)
+      }
+      getDb().rooming[tour.id] = result.assignments
+      const booking = current.bookings.find((entry) => key.startsWith(`${entry.reference}:`))
+      const passenger = booking?.passengers[Number(key.split(':')[1])]
+      log({
+        actor: actor(),
+        type: 'rooming_updated',
+        tourId: tour.id,
+        ...(booking ? { bookingReference: booking.reference } : {}),
+        data: {
+          detail: passenger ? `${passenger.firstName} ${passenger.lastName}` : key,
+          ...(target ? { room: target } : {}),
+        },
+      })
+      saveDb()
+      return roster(tour)
+    }),
+
+  autoPlaceRooming: (tourId) =>
+    guarded('bookings.manage', () => {
+      const tour = findTourOrFail(tourId)
+      const current = roster(tour)
+      const plan = planOf(current)
+      const next = autoPlace(plan, current.assignments)
+      const placed = Object.keys(next).length - Object.keys(current.assignments).length
+      if (placed > 0) {
+        getDb().rooming[tour.id] = next
+        log({ actor: actor(), type: 'rooming_updated', tourId: tour.id, data: { count: placed } })
+        saveDb()
+      }
+      return roster(tour)
+    }),
+
+  logExport: (record) =>
+    guarded('data.export', () => {
+      log({
+        actor: actor(),
+        type: 'data_exported',
+        ...(record.tourId ? { tourId: record.tourId } : {}),
+        data: { kind: record.kind, rows: record.rows },
+      })
+      saveDb()
     }),
 }

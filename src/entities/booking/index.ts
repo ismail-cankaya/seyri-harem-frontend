@@ -72,3 +72,19 @@ export {
   type InventoryIssue,
   type SoldInventory,
 } from './inventory'
+export {
+  autoPlace,
+  bedsUsed,
+  findGuest,
+  guestKey,
+  moveError,
+  moveGuest,
+  roomingPlan,
+  roomKey,
+  roomOf,
+  type PhysicalRoom,
+  type RoomingAssignments,
+  type RoomingGuest,
+  type RoomingMoveError,
+  type RoomingPlan,
+} from './rooming'

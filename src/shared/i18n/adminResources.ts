@@ -2,6 +2,8 @@ import admin from '@/locales/tr/admin.json'
 import adminBookings from '@/locales/tr/adminBookings.json'
 import adminCalendar from '@/locales/tr/adminCalendar.json'
 import adminDashboard from '@/locales/tr/adminDashboard.json'
+import adminManifest from '@/locales/tr/adminManifest.json'
+import adminRooming from '@/locales/tr/adminRooming.json'
 import adminTours from '@/locales/tr/adminTours.json'
 
 /**
@@ -10,5 +12,13 @@ import adminTours from '@/locales/tr/adminTours.json'
  * (`registerAdminResources`). Add each new admin namespace here.
  */
 export const adminResources = {
-  tr: { admin, adminBookings, adminCalendar, adminDashboard, adminTours },
+  tr: {
+    admin,
+    adminBookings,
+    adminCalendar,
+    adminDashboard,
+    adminManifest,
+    adminRooming,
+    adminTours,
+  },
 } as const

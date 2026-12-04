@@ -3,6 +3,7 @@ import type {
   Booking,
   BookingStatus,
   PriceBreakdown,
+  RoomingAssignments,
   SeatBreakdown,
   SoldInventory,
 } from '@/entities/booking'
@@ -76,6 +77,22 @@ export type AdminTourDetail = {
   activeBookings: number
 }
 
+/** Everyone travelling on a tour: its active bookings with passengers and the rooming. */
+export type AdminTourRoster = {
+  tour: Tour
+  /** Active bookings (pending, deposit, paid, completed), oldest first. */
+  bookings: AdminBooking[]
+  /** Shared guests placed by staff: guest key → room key (`rooming.ts`). */
+  assignments: RoomingAssignments
+}
+
+/** A file staff exported, for the activity log (ADR-0003: exports are logged). */
+export type ExportRecord = {
+  kind: 'bookings_csv' | 'manifest_xlsx' | 'rooming_xlsx'
+  tourId?: string
+  rows: number
+}
+
 /**
  * Panel contract, separate from the visitor `ApiClient` so the site never loads it. Every call
  * needs a staff session; the server authorises each one by role (ADR-0004).
@@ -106,4 +123,10 @@ export type AdminApiClient = {
   updateTour(id: string, input: TourInput): Promise<AdminTourDetail>
   /** Only `tourStatusTargets` moves. */
   setTourStatus(id: string, status: TourStatus): Promise<AdminTourDetail>
+  getRoster(tourId: string): Promise<AdminTourRoster>
+  /** Moves a shared guest into a room (`null`: back to the waiting list); `moveError` rules. */
+  assignRoom(tourId: string, guestKey: string, roomKey: string | null): Promise<AdminTourRoster>
+  /** Places every waiting shared guest (`autoPlace`). */
+  autoPlaceRooming(tourId: string): Promise<AdminTourRoster>
+  logExport(record: ExportRecord): Promise<void>
 }

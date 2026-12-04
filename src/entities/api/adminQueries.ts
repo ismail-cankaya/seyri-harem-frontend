@@ -5,6 +5,8 @@ import type {
   AdminBookingDetail,
   AdminCreateBookingInput,
   AdminTourDetail,
+  AdminTourRoster,
+  ExportRecord,
   RecordPaymentInput,
   TourInput,
 } from './admin'
@@ -21,6 +23,7 @@ export const adminQueryKeys = {
   booking: (reference: string) => ['admin', 'booking', reference] as const,
   tour: (id: string) => ['admin', 'tour', id] as const,
   hotels: ['admin', 'hotels'] as const,
+  roster: (tourId: string) => ['admin', 'roster', tourId] as const,
 }
 
 /** Panel lists refresh when the window regains focus: staff keep the panel open all day. */
@@ -152,4 +155,48 @@ export function useUpdateTourMutation(id: string) {
 
 export function useTourStatusMutation(id: string) {
   return useTourMutation((status: TourStatus) => adminApi.setTourStatus(id, status))
+}
+
+export function useRosterQuery(tourId: string) {
+  return useQuery({
+    queryKey: adminQueryKeys.roster(tourId),
+    queryFn: () => adminApi.getRoster(tourId),
+    ...live,
+  })
+}
+
+/** Rooming changes touch only the roster and the activity log. */
+function useRosterMutation<TInput>(
+  tourId: string,
+  run: (input: TInput) => Promise<AdminTourRoster>,
+) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: run,
+    onSuccess: (roster) => {
+      client.setQueryData(adminQueryKeys.roster(tourId), roster)
+      void client.invalidateQueries({ queryKey: ['admin', 'activity'] })
+    },
+  })
+}
+
+export function useAssignRoomMutation(tourId: string) {
+  return useRosterMutation(tourId, (input: { guestKey: string; roomKey: string | null }) =>
+    adminApi.assignRoom(tourId, input.guestKey, input.roomKey),
+  )
+}
+
+export function useAutoPlaceMutation(tourId: string) {
+  return useRosterMutation(tourId, () => adminApi.autoPlaceRooming(tourId))
+}
+
+/** Writes an export to the activity log; the download itself never waits for it. */
+export function useLogExport() {
+  const client = useQueryClient()
+  return (record: ExportRecord) => {
+    void adminApi
+      .logExport(record)
+      .then(() => client.invalidateQueries({ queryKey: ['admin', 'activity'] }))
+      .catch(() => undefined)
+  }
 }

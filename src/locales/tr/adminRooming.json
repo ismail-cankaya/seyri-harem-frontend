@@ -1,0 +1,61 @@
+{
+  "title": "Oda yerleşimi",
+  "description": "{{tour}} · {{dates}}",
+  "manifest": "Yolcu listesi",
+  "autoPlace": "Otomatik yerleştir",
+  "export": "Excel olarak indir",
+  "filename": "oda-listesi-{{slug}}.xlsx",
+  "summary": "{{placed}} / {{total}} misafir yerleşti",
+  "intro": "Özel odalar rezervasyonla birlikte yerleşir. Paylaşımlı yatakları sürükleyip bırakın ya da her misafirin altındaki seçimle odaya taşıyın; bir odada tek cinsiyet olur ve kapasite aşılamaz.",
+  "waiting": {
+    "title": "Yerleşmeyi bekleyenler",
+    "empty": "Bekleyen misafir yok.",
+    "drop": "Odadan çıkarmak için buraya bırakın"
+  },
+  "roomType": "{{type}}",
+  "roomTypeSummary": "{{count}} oda · {{private}} özel · {{shared}} paylaşımlı · {{empty}} boş",
+  "use": {
+    "private": "Özel · {{reference}}",
+    "male": "Erkek",
+    "female": "Kadın",
+    "empty": "Boş"
+  },
+  "beds": "{{used}}/{{capacity}}",
+  "emptyBed": "Boş yatak",
+  "moveLabel": "{{name}} için oda",
+  "moveTo": "Odaya taşı…",
+  "toWaiting": "Bekleyenlere al",
+  "dragHint": "Sürükleyerek taşıyın",
+  "blocked": {
+    "room_type": "Farklı oda tipi",
+    "private_room": "Özel oda",
+    "gender": "Farklı cinsiyet",
+    "capacity": "Oda dolu",
+    "not_shared": "Özel oda misafiri"
+  },
+  "errors": {
+    "room_type": "Misafir yalnızca rezervasyondaki oda tipine yerleşebilir.",
+    "private_room": "Özel odaya başka misafir yerleştirilemez.",
+    "gender": "Bu odada diğer cinsiyetten misafir var.",
+    "capacity": "Oda dolu.",
+    "not_shared": "Özel oda misafirleri rezervasyonlarıyla birlikte yerleşir.",
+    "generic": "Yerleşim kaydedilemedi. Tekrar deneyin."
+  },
+  "moved": "{{name}}: {{room}}",
+  "movedToWaiting": "{{name}} bekleyenlere alındı",
+  "placedCount_one": "{{count}} misafir yerleşti",
+  "placedCount_other": "{{count}} misafir yerleşti",
+  "xlsx": {
+    "sheet": "Oda listesi",
+    "room": "Oda",
+    "use": "Kullanım",
+    "bed": "Yatak",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "gender": "Cinsiyet",
+    "ageGroup": "Yaş grubu",
+    "passportNumber": "Pasaport no",
+    "reference": "Rezervasyon",
+    "unplaced": "Yerleşmedi"
+  }
+}

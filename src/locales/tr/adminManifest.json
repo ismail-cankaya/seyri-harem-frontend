@@ -1,0 +1,57 @@
+{
+  "title": "Yolcu listesi",
+  "description": "{{tour}} · {{dates}}",
+  "rooming": "Oda yerleşimi",
+  "export": "Excel olarak indir",
+  "filename": "yolcu-listesi-{{slug}}.xlsx",
+  "stats": {
+    "total": "Yolcu",
+    "totalHint": "{{adult}} yetişkin · {{child}} çocuk · {{infant}} bebek",
+    "warnings": "Pasaport uyarısı",
+    "warningsHint": "Dönüşten sonra 6 ay geçerli olmalı",
+    "unplaced": "Odası belli olmayan",
+    "unplacedHint": "Oda yerleşiminden atanır"
+  },
+  "search": "Yolcu ara",
+  "searchPlaceholder": "Ad, pasaport ya da referans",
+  "warningsOnly": "Yalnızca pasaport uyarıları",
+  "result_one": "{{count}} yolcu",
+  "result_other": "{{count}} yolcu",
+  "columns": {
+    "no": "Sıra",
+    "name": "Ad soyad",
+    "gender": "Cinsiyet",
+    "birthDate": "Doğum tarihi",
+    "nationality": "Uyruk",
+    "passport": "Pasaport",
+    "expiry": "Son geçerlilik",
+    "room": "Oda",
+    "booking": "Rezervasyon",
+    "contact": "İletişim"
+  },
+  "passportWarning": "{{date}} tarihine kadar geçerli olmalı",
+  "unplaced": "Yerleşmedi",
+  "empty": {
+    "title": "Bu turda henüz yolcu yok.",
+    "filtered": "Aramaya uyan yolcu yok."
+  },
+  "xlsx": {
+    "sheet": "Yolcu listesi",
+    "no": "Sıra",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "gender": "Cinsiyet",
+    "birthDate": "Doğum tarihi",
+    "ageGroup": "Yaş grubu",
+    "nationality": "Uyruk",
+    "passportNumber": "Pasaport no",
+    "passportExpiry": "Pasaport son geçerlilik",
+    "passportWarning": "Pasaport uyarısı",
+    "room": "Oda",
+    "reference": "Rezervasyon",
+    "status": "Durum",
+    "contact": "İletişim kişisi",
+    "phone": "Telefon",
+    "yes": "Evet"
+  }
+}
