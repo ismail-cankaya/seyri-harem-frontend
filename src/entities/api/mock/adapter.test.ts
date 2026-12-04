@@ -1,7 +1,7 @@
 import type { Passenger } from '@/entities/passenger'
 import { ApiError, type CreateBookingInput } from '../client'
 import { mockApi } from './adapter'
-import { resetMockDb } from './db'
+import { MOCK_DB_STORAGE_KEY, resetMockDb } from './db'
 
 const passenger: Passenger = {
   firstName: 'Ayşe',
@@ -143,7 +143,7 @@ describe('mock leads', () => {
     })
     expect(lead.number).toMatch(/^T-[A-Z2-9]{6}$/)
     expect(lead).toMatchObject({ status: 'new', source: 'web', kind: 'callback' })
-    const stored = JSON.parse(window.localStorage.getItem('sh-mock-db-v1')!) as {
+    const stored = JSON.parse(window.localStorage.getItem(MOCK_DB_STORAGE_KEY)!) as {
       leads: Array<{ number: string }>
     }
     expect(stored.leads.map((item) => item.number)).toEqual([lead.number])

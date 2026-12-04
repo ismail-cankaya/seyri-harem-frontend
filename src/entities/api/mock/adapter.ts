@@ -10,7 +10,7 @@ import {
 import { generateLeadNumber, type Lead, type LeadInput } from '@/entities/lead'
 import type { User } from '@/entities/user'
 import { isBookable, type Tour } from '@/entities/tour'
-import { faqs, gallery, guides, packages, settings, team, testimonials } from '@/mocks/content'
+import { gallery, packages, team } from '@/mocks/content'
 import { site } from '@/shared/config/site'
 import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { i18n } from '@/shared/i18n'
@@ -26,14 +26,21 @@ import {
 import {
   allBookings,
   allUsers,
+  expireHolds,
+  findTour,
   getDb,
   isRememberedConfirmation,
+  log,
   rememberConfirmation,
   saveDb,
-  tours,
 } from './db'
 
 const DELAY_MS = import.meta.env.MODE === 'test' ? 0 : 250
+
+/** Tours the public site may show: drafts stay in the panel. */
+function publicTours(): Tour[] {
+  return getDb().tours.filter((tour) => tour.status !== 'draft')
+}
 
 function respond<T>(value: T): Promise<T> {
   // structuredClone: callers must never mutate the mock database through a response.
@@ -45,6 +52,7 @@ function fail(code: ConstructorParameters<typeof ApiError>[0]): Promise<never> {
 }
 
 function withAvailability(tour: Tour): TourWithAvailability {
+  expireHolds()
   const bookings = allBookings().filter((booking) => booking.tourId === tour.id)
   return { ...tour, availability: getAvailability(tour, bookings) }
 }
@@ -63,7 +71,7 @@ function sessionUser(): User | null {
 }
 
 function toView(booking: Booking): BookingView {
-  const tour = tours.find((candidate) => candidate.id === booking.tourId)
+  const tour = findTour(booking.tourId)
   if (!tour) throw new ApiError('not_found')
   const price = priceBooking(tour, booking.rooms, booking.extras)
   const message = i18n.t('booking:whatsappMessage', {
@@ -114,15 +122,16 @@ function registerUser(input: RegisterInput): User {
 }
 
 export const mockApi: ApiClient = {
-  listTours: () => respond(tours.map(withAvailability)),
+  listTours: () => respond(publicTours().map(withAvailability)),
 
   getTour: (slug) => {
-    const tour = tours.find((candidate) => candidate.slug === slug)
+    const tour = publicTours().find((candidate) => candidate.slug === slug)
     return tour ? respond(withAvailability(tour)) : fail('not_found')
   },
 
   createBooking: (input: CreateBookingInput) => {
-    const tour = tours.find((candidate) => candidate.id === input.tourId)
+    expireHolds()
+    const tour = findTour(input.tourId)
     if (!tour || !isBookable(tour, todayISO())) return fail('unavailable')
     const existing = allBookings().filter((booking) => booking.tourId === tour.id)
     const errors = validateAllocations(tour, existing, input.rooms)
@@ -161,10 +170,17 @@ export const mockApi: ApiClient = {
       paid: 0,
       currency: tour.currency,
       createdAt: now.toISOString(),
-      holdExpiresAt: new Date(now.getTime() + settings.holdHours * 3_600_000).toISOString(),
+      holdExpiresAt: new Date(now.getTime() + getDb().settings.holdHours * 3_600_000).toISOString(),
       source: 'web',
     }
     getDb().bookings.push(booking)
+    log({
+      actor: booking.contact.fullName,
+      type: 'booking_created',
+      bookingReference: booking.reference,
+      tourId: booking.tourId,
+      data: { source: 'web' },
+    })
     saveDb()
     rememberConfirmation(reference)
     return respond(toView(booking))
@@ -246,16 +262,16 @@ export const mockApi: ApiClient = {
     return current ? respond({ ...current, ...input }) : fail('unauthorized')
   },
 
-  getSettings: () => respond(settings),
-  listFaqs: () => respond(faqs),
-  listGuides: () => respond(guides),
+  getSettings: () => respond(getDb().settings),
+  listFaqs: () => respond(getDb().faqs),
+  listGuides: () => respond(getDb().guides),
   getGuide: (slug) => {
-    const guide = guides.find((candidate) => candidate.slug === slug)
+    const guide = getDb().guides.find((candidate) => candidate.slug === slug)
     return guide ? respond(guide) : fail('not_found')
   },
   listPackages: () => respond(packages),
   listTeam: () => respond(team),
-  listTestimonials: () => respond(testimonials),
+  listTestimonials: () => respond(getDb().testimonials),
   listGallery: () => respond(gallery),
 
   createLead: (input: LeadInput) => {

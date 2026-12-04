@@ -1,12 +1,13 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MOCK_DB_STORAGE_KEY } from '@/entities/api/mock/db'
 import { i18n } from '@/shared/i18n'
 import { renderRoute } from '@/test/renderRoute'
 
 const t = i18n.t as unknown as (key: string, options?: Record<string, unknown>) => string
 
 function storedLeads(): Array<Record<string, unknown>> {
-  const raw = window.localStorage.getItem('sh-mock-db-v1')
+  const raw = window.localStorage.getItem(MOCK_DB_STORAGE_KEY)
   return raw ? (JSON.parse(raw) as { leads: Array<Record<string, unknown>> }).leads : []
 }
 

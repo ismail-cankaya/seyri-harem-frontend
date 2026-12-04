@@ -9,3 +9,6 @@ export {
 } from './client'
 export { api } from './instance'
 export * from './queries'
+export type { AdminApiClient, AdminBooking, AdminPayment, TourRef } from './admin'
+export { adminApi } from './adminInstance'
+export * from './adminQueries'
