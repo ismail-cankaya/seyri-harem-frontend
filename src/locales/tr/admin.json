@@ -103,5 +103,31 @@
     "next": "Sonraki sayfa",
     "page": "Sayfa {{page}} / {{pages}}",
     "empty": "Gösterilecek kayıt yok."
+  },
+  "seats": {
+    "summary": "{{capacity}} koltuk: {{paid}} ödendi, {{deposit}} peşinatlı, {{pending}} ödeme bekliyor, {{free}} boş",
+    "paid_one": "{{count}} ödendi",
+    "paid_other": "{{count}} ödendi",
+    "deposit_one": "{{count}} peşinat",
+    "deposit_other": "{{count}} peşinat",
+    "pending_one": "{{count}} bekliyor",
+    "pending_other": "{{count}} bekliyor",
+    "free_one": "{{count}} boş",
+    "free_other": "{{count}} boş"
+  },
+  "activity": {
+    "empty": "Henüz bir işlem yok.",
+    "booking_created": "web sitesinden rezervasyon yapıldı",
+    "booking_created_admin": "panelden rezervasyon oluşturuldu",
+    "payment_recorded": "{{amount}} ödeme kaydedildi",
+    "status_changed": "durum değişti: {{from}} → {{to}}",
+    "hold_extended": "tutma süresi {{until}} tarihine uzatıldı",
+    "note_added": "not eklendi: “{{text}}”",
+    "tour_created": "tur oluşturuldu {{detail}}",
+    "tour_updated": "tur güncellendi {{detail}}",
+    "rooming_updated": "oda yerleşimi güncellendi {{detail}}",
+    "content_updated": "site içeriği güncellendi {{detail}}",
+    "settings_updated": "ayarlar güncellendi {{detail}}",
+    "data_exported": "veri dışa aktarıldı {{detail}}"
   }
 }

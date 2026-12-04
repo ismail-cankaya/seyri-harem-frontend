@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { lazy, type ReactNode } from 'react'
 import { Route, Routes } from 'react-router'
 import type { Permission } from '@/entities/user'
 import { registerAdminResources } from '@/shared/i18n/registerAdminResources'
@@ -12,6 +12,10 @@ import { RequirePermission, RequireStaff } from './RequireStaff'
 // The admin copy travels with this chunk, never with the visitor bundle.
 registerAdminResources()
 
+const DashboardPage = lazy(async () => ({
+  default: (await import('@/admin/features/dashboard')).DashboardPage,
+}))
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -22,7 +26,7 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
   {
     permission: 'panel.access',
     screens: [
-      { key: 'dashboard', element: <PlaceholderPage section="dashboard" /> },
+      { key: 'dashboard', element: <DashboardPage /> },
       { key: 'calendar', element: <PlaceholderPage section="calendar" /> },
     ],
   },

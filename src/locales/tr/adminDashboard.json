@@ -1,0 +1,44 @@
+{
+  "title": "Genel bakış",
+  "description": "Bugün takip edilmesi gerekenler ve yaklaşan turların durumu.",
+  "viewAll": "Tümünü gör",
+  "cards": {
+    "active": "Aktif rezervasyon",
+    "activeHint": "Ödeme bekleyen, kaporalı ve ödenmiş",
+    "pending": "Bekleyen ödeme",
+    "pendingHint_one": "{{count}} rezervasyonda açık bakiye",
+    "pendingHint_other": "{{count}} rezervasyonda açık bakiye",
+    "collected": "Bu ayki tahsilat",
+    "collectedHint_one": "{{count}} ödeme kaydı",
+    "collectedHint_other": "{{count}} ödeme kaydı",
+    "occupancy": "Doluluk",
+    "occupancyHint": "Yaklaşan turlarda {{taken}} / {{capacity}} yer"
+  },
+  "worklist": {
+    "title": "Bekleyen ödemeler",
+    "booking": "Rezervasyon",
+    "tour": "Tur",
+    "status": "Durum",
+    "balance": "Kalan",
+    "deadline": "Süre",
+    "holdLeft": "Tutma süresi: {{time}}",
+    "beforeDeparture": "Kalkış {{date}} öncesi",
+    "all_one": "Bekleyen {{count}} rezervasyonun tümü",
+    "all_other": "Bekleyen {{count}} rezervasyonun tümü",
+    "empty": "Bekleyen ödeme yok",
+    "emptyBody": "Açık bakiyesi olan rezervasyonlar burada listelenir."
+  },
+  "upcoming": {
+    "title": "Yaklaşan turlar",
+    "calendar": "Takvim",
+    "empty": "Satışta tur yok"
+  },
+  "chart": {
+    "title": "Aylık tahsilat",
+    "month": "Ay",
+    "amount": "Tutar"
+  },
+  "activity": {
+    "title": "Son işlemler"
+  }
+}
