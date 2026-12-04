@@ -13,6 +13,7 @@ import type {
   FaqInput,
   Guide,
   GuideInput,
+  SettingsInput,
   SiteSettings,
   Testimonial,
   TestimonialInput,
@@ -21,6 +22,7 @@ import type { Payment, PaymentMethod } from '@/entities/payment'
 import type { ISODate } from '@/shared/lib/date'
 import type { Currency } from '@/shared/lib/money'
 import type { Hotel, Tour, TourStatus } from '@/entities/tour'
+import type { User } from '@/entities/user'
 import type { CreateBookingInput, TourWithAvailability } from './client'
 
 /** The tour fields a list row needs. */
@@ -132,6 +134,15 @@ export type AdminCustomerDetail = {
   payments: AdminPayment[]
 }
 
+/** Someone who can sign in to the panel. */
+export type PanelUser = Pick<User, 'id' | 'fullName' | 'email' | 'phone'> & {
+  role: 'staff' | 'admin'
+  /** Invited and has not set a password yet. */
+  invited: boolean
+}
+
+export type InvitePanelUserInput = Pick<PanelUser, 'fullName' | 'email' | 'phone' | 'role'>
+
 /**
  * Panel contract, separate from the visitor `ApiClient` so the site never loads it. Every call
  * needs a staff session; the server authorises each one by role (ADR-0004).
@@ -188,4 +199,17 @@ export type AdminApiClient = {
   deleteTestimonial(id: string): Promise<Testimonial[]>
   /** `null` takes the strip down. A changed strip gets a new id, so it shows to everyone again. */
   updateAnnouncement(input: AnnouncementInput | null): Promise<SiteSettings>
+
+  /** settings.manage. A shorter or longer hold applies to bookings made from now on. */
+  updateSettings(input: SettingsInput): Promise<SiteSettings>
+
+  /** users.manage: staff and admins, admins first. */
+  listPanelUsers(): Promise<PanelUser[]>
+  /** Adds an account; the backend e-mails the invitation to set a password. */
+  invitePanelUser(input: InvitePanelUserInput): Promise<PanelUser[]>
+  /**
+   * Changes a role, or takes panel access away (`null`: the account stays as a customer). Nobody
+   * changes their own role, and the last admin keeps theirs.
+   */
+  setPanelUserRole(id: string, role: PanelUser['role'] | null): Promise<PanelUser[]>
 }

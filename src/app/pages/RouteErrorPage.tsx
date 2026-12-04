@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { isRouteErrorResponse, useRouteError } from 'react-router'
 import { whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { LocalizedLink } from '@/shared/routing'
 import { PageMeta } from '@/shared/seo'
 import { Button, buttonClasses, Container, NotFound } from '@/shared/ui'
@@ -10,6 +11,7 @@ import { Button, buttonClasses, Container, NotFound } from '@/shared/ui'
  * rendering. Keeps the visitor on the site with a way forward instead of a blank screen.
  */
 export function RouteErrorPage() {
+  const contact = useSiteContact()
   const error = useRouteError()
   const { t } = useTranslation()
 
@@ -26,7 +28,7 @@ export function RouteErrorPage() {
           {t('notFound.toHome')}
         </LocalizedLink>
         <a
-          href={whatsappHref(t('whatsapp.defaultMessage'))}
+          href={whatsappHref(t('whatsapp.defaultMessage'), contact)}
           target="_blank"
           rel="noreferrer"
           className={buttonClasses('ghost', 'md')}

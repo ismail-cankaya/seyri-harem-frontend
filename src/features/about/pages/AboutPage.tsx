@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { TeamSection } from '@/features/home'
-import { site } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { Container, PhotoPlaceholder } from '@/shared/ui'
 
 export function AboutPage() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['pages', 'common'])
   const story = t('about.story', { returnObjects: true }) as string[]
 
@@ -23,18 +24,21 @@ export function AboutPage() {
             <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr]">
               <dt className="text-sm text-ink-muted">{t('about.office')}</dt>
               <dd>
-                {site.address.street}, {site.address.district} / {site.address.city}
+                {contact.address.street}, {contact.address.district} / {contact.address.city}
               </dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr]">
               <dt className="text-sm text-ink-muted">{t('about.hours')}</dt>
               <dd className="tabular">
-                {t('contact.hoursValue', { opens: site.hours.opens, closes: site.hours.closes })}
+                {t('contact.hoursValue', {
+                  opens: contact.hours.opens,
+                  closes: contact.hours.closes,
+                })}
               </dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr]">
               <dt className="text-sm text-ink-muted">{t('about.license')}</dt>
-              <dd>{site.tursabNumber ?? t('about.licensePending')}</dd>
+              <dd>{contact.tursabNumber ?? t('about.licensePending')}</dd>
             </div>
           </dl>
         </div>

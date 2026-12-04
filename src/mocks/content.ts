@@ -7,6 +7,7 @@ import type {
   TeamMember,
   Testimonial,
 } from '@/entities/content'
+import { defaultContact } from '@/shared/config/site'
 
 export const settings: SiteSettings = {
   announcement: {
@@ -16,6 +17,7 @@ export const settings: SiteSettings = {
   },
   holdHours: 48,
   paymentMethods: { whatsapp: true, bankTransfer: false, online: false },
+  contact: defaultContact,
 }
 
 export const faqs: Faq[] = [

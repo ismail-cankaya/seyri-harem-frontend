@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useToursQuery } from '@/entities/api'
 import { DEFAULT_SEARCH, monthsWithTours, TourSearchForm, upcomingTours } from '@/features/tours'
 import { whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { formatDate } from '@/shared/lib/date'
 import { buttonClasses, Container, Photo } from '@/shared/ui'
 import { DepartureBoard } from './DepartureBoard'
@@ -15,6 +16,7 @@ import { DepartureBoard } from './DepartureBoard'
  * it on top; the sticky header is z-40).
  */
 export function VuslatIntro() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['home', 'common'])
   const { data, isPending, isError, refetch } = useToursQuery()
   const upcoming = upcomingTours(data ?? [])
@@ -54,7 +56,7 @@ export function VuslatIntro() {
           )}
           <div className="mt-8">
             <a
-              href={whatsappHref(t('common:whatsapp.defaultMessage'))}
+              href={whatsappHref(t('common:whatsapp.defaultMessage'), contact)}
               target="_blank"
               rel="noreferrer"
               className={buttonClasses('whatsapp', 'md')}

@@ -5,6 +5,7 @@ import type {
   Faq,
   FaqInput,
   GuideInput,
+  SettingsInput,
   SiteSettings,
   Testimonial,
   TestimonialInput,
@@ -16,6 +17,8 @@ import type {
   AdminTourDetail,
   AdminTourRoster,
   ExportRecord,
+  InvitePanelUserInput,
+  PanelUser,
   RecordPaymentInput,
   TourInput,
 } from './admin'
@@ -35,6 +38,7 @@ export const adminQueryKeys = {
   roster: (tourId: string) => ['admin', 'roster', tourId] as const,
   customers: ['admin', 'customers'] as const,
   customer: (id: string) => ['admin', 'customer', id] as const,
+  panelUsers: ['admin', 'panel-users'] as const,
 }
 
 /** Panel lists refresh when the window regains focus: staff keep the panel open all day. */
@@ -224,7 +228,8 @@ export function useCustomerQuery(id: string) {
   })
 }
 
-// Content: the panel reads the visitor queries, so a write updates the site's cache directly.
+// Content and settings: the panel reads the visitor queries, so a write updates the site's
+// cache directly.
 
 function useContentWrite<TVariables, TResult>(
   write: (variables: TVariables) => Promise<TResult>,
@@ -302,5 +307,32 @@ export function useUpdateAnnouncementMutation() {
   return useContentWrite<AnnouncementInput | null, SiteSettings>(
     (input) => adminApi.updateAnnouncement(input),
     queryKeys.settings,
+  )
+}
+
+// Settings and panel accounts
+
+export function useUpdateSettingsMutation() {
+  return useContentWrite<SettingsInput, SiteSettings>(
+    (input) => adminApi.updateSettings(input),
+    queryKeys.settings,
+  )
+}
+
+export function usePanelUsersQuery() {
+  return useQuery({ queryKey: adminQueryKeys.panelUsers, queryFn: adminApi.listPanelUsers })
+}
+
+export function useInvitePanelUserMutation() {
+  return useContentWrite<InvitePanelUserInput, PanelUser[]>(
+    (input) => adminApi.invitePanelUser(input),
+    adminQueryKeys.panelUsers,
+  )
+}
+
+export function useSetPanelUserRoleMutation() {
+  return useContentWrite<{ id: string; role: PanelUser['role'] | null }, PanelUser[]>(
+    ({ id, role }) => adminApi.setPanelUserRole(id, role),
+    adminQueryKeys.panelUsers,
   )
 }

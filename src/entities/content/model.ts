@@ -1,4 +1,5 @@
 import type { PhotoKey } from '@/shared/config/photos'
+import type { SiteContact } from '@/shared/config/site'
 import type { PackageTier } from '@/entities/tour'
 import type { RouteKey } from '@/shared/routing'
 
@@ -84,8 +85,14 @@ export type Announcement = {
   link?: { label: string; to: RouteKey; hash?: string }
 }
 
+export type PaymentMethods = { whatsapp: boolean; bankTransfer: boolean; online: boolean }
+
+/** Site-wide settings, edited in the panel (ADR-0004) and read by every page. */
 export type SiteSettings = {
   announcement: Announcement | null
+  /** Hours a new unpaid booking keeps its places (ADR-0003). */
   holdHours: number
-  paymentMethods: { whatsapp: boolean; bankTransfer: boolean; online: boolean }
+  /** Payment ways the booking flow offers; only WhatsApp works until the gateways land. */
+  paymentMethods: PaymentMethods
+  contact: SiteContact
 }

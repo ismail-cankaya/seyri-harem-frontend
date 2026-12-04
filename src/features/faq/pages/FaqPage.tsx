@@ -2,11 +2,13 @@ import { useTranslation } from 'react-i18next'
 import { useFaqsQuery } from '@/entities/api'
 import { FAQ_CATEGORIES } from '@/entities/content'
 import { whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { LocalizedLink } from '@/shared/routing'
 import { Accordion, buttonClasses, Container } from '@/shared/ui'
 import { faqPageJsonLd, PageMeta } from '@/shared/seo'
 
 export function FaqPage() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['pages', 'common', 'seo'])
   const { data: faqs = [], isPending } = useFaqsQuery()
 
@@ -64,7 +66,7 @@ export function FaqPage() {
       )}
 
       <a
-        href={whatsappHref(t('common:whatsapp.defaultMessage'))}
+        href={whatsappHref(t('common:whatsapp.defaultMessage'), contact)}
         target="_blank"
         rel="noreferrer"
         className={buttonClasses('whatsapp', 'lg', 'mt-14')}

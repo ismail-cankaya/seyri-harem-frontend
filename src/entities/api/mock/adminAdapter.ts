@@ -20,6 +20,7 @@ import {
   ANNOUNCEMENT_MAX,
   moveFaq,
   readingMinutes,
+  settingsIssues,
   type AnnouncementInput,
   type FaqInput,
   type TestimonialInput,
@@ -40,6 +41,7 @@ import type {
   AdminPayment,
   AdminTourDetail,
   AdminTourRoster,
+  PanelUser,
   RecordPaymentInput,
   TourInput,
   TourRef,
@@ -352,6 +354,29 @@ function sameAnnouncement(a: AnnouncementInput, b: AnnouncementInput): boolean {
     a.link?.to === b.link?.to &&
     a.link?.hash === b.link?.hash
   )
+}
+
+function panelUsers(): PanelUser[] {
+  return allUsers()
+    .flatMap((user): PanelUser[] =>
+      user.role === 'customer'
+        ? []
+        : [
+            {
+              id: user.id,
+              fullName: user.fullName,
+              email: user.email,
+              phone: user.phone,
+              role: user.role,
+              invited: user.password === '',
+            },
+          ],
+    )
+    .sort(
+      (a, b) =>
+        (a.role === b.role ? 0 : a.role === 'admin' ? -1 : 1) ||
+        a.fullName.localeCompare(b.fullName, 'tr'),
+    )
 }
 
 export const mockAdminApi: AdminApiClient = {
@@ -819,5 +844,72 @@ export const mockAdminApi: AdminApiClient = {
       db.settings.announcement = { id: newId('ann'), ...next }
       logContent('announcement', current ? 'updated' : 'created', text)
       return db.settings
+    }),
+
+  updateSettings: (input) =>
+    guarded('settings.manage', () => {
+      const issues = settingsIssues(input)
+      if (issues.length) throw new ApiError('validation', issues.join(','))
+      const db = getDb()
+      const before = db.settings
+      const changed = (['contact', 'holdHours', 'paymentMethods'] as const).filter(
+        (key) => JSON.stringify(before[key]) !== JSON.stringify(input[key]),
+      )
+      if (changed.length === 0) return db.settings
+      db.settings = { ...before, ...structuredClone(input) }
+      log({
+        actor: actor(),
+        type: 'settings_updated',
+        data: { changed: changed.join(','), holdHours: input.holdHours },
+      })
+      saveDb()
+      return db.settings
+    }),
+
+  listPanelUsers: () => guarded('users.manage', panelUsers),
+
+  invitePanelUser: (input) =>
+    guarded('users.manage', () => {
+      const email = input.email.trim().toLowerCase()
+      if (!input.fullName.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new ApiError('validation')
+      }
+      if (allUsers().some((user) => user.email === email)) throw new ApiError('email_taken')
+      getDb().users.push({
+        id: newId('u'),
+        fullName: input.fullName.trim(),
+        email,
+        phone: input.phone,
+        role: input.role,
+        // Set by the invitee from the e-mailed link; nobody can sign in until then.
+        password: '',
+      })
+      log({
+        actor: actor(),
+        type: 'settings_updated',
+        data: { user: input.fullName.trim(), role: input.role, action: 'invited' },
+      })
+      saveDb()
+      return panelUsers()
+    }),
+
+  setPanelUserRole: (id, role) =>
+    guarded('users.manage', () => {
+      const user = allUsers().find((candidate) => candidate.id === id)
+      if (!user || user.role === 'customer') throw new ApiError('not_found')
+      if (user.id === getDb().sessionUserId) throw new ApiError('forbidden', 'self')
+      const admins = allUsers().filter((candidate) => candidate.role === 'admin')
+      if (user.role === 'admin' && role !== 'admin' && admins.length === 1) {
+        throw new ApiError('forbidden', 'last_admin')
+      }
+      if (user.role === (role ?? 'customer')) return panelUsers()
+      user.role = role ?? 'customer'
+      log({
+        actor: actor(),
+        type: 'settings_updated',
+        data: { user: user.fullName, role: role ?? 'customer', action: role ? 'role' : 'removed' },
+      })
+      saveDb()
+      return panelUsers()
     }),
 }

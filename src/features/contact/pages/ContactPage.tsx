@@ -1,31 +1,40 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useConsent } from '@/shared/hooks/useConsent'
-import { site, telHref, whatsappHref } from '@/shared/config/site'
+import {
+  mapsHref,
+  socialHandle,
+  telHref,
+  whatsappHref,
+  type SiteContact,
+} from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { Button, buttonClasses, Container } from '@/shared/ui'
 import { ContactForm } from '../ui/ContactForm'
 
-const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(
-  `${site.address.street}, ${site.address.district}, ${site.address.city}`,
-)}&output=embed`
+const mapEmbed = ({ address }: SiteContact) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(
+    `${address.street}, ${address.district}, ${address.city}`,
+  )}&output=embed`
 
 export function ContactPage() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['pages', 'common'])
 
   const rows = [
     {
       label: t('contact.phone'),
       value: (
-        <a href={telHref()} className="tabular underline-offset-4 hover:underline">
-          {site.phone.display}
+        <a href={telHref(contact)} className="tabular underline-offset-4 hover:underline">
+          {contact.phone.display}
         </a>
       ),
     },
     {
       label: t('contact.email'),
       value: (
-        <a href={`mailto:${site.email}`} className="underline-offset-4 hover:underline">
-          {site.email}
+        <a href={`mailto:${contact.email}`} className="underline-offset-4 hover:underline">
+          {contact.email}
         </a>
       ),
     },
@@ -33,9 +42,9 @@ export function ContactPage() {
       label: t('contact.address'),
       value: (
         <>
-          {site.address.street}, {site.address.district} / {site.address.city}
+          {contact.address.street}, {contact.address.district} / {contact.address.city}
           <a
-            href={site.mapsUrl}
+            href={mapsHref(contact)}
             target="_blank"
             rel="noreferrer"
             className="mt-1 block text-sm text-accent-ink underline underline-offset-4"
@@ -49,23 +58,27 @@ export function ContactPage() {
       label: t('contact.hours'),
       value: (
         <span className="tabular">
-          {t('contact.hoursValue', { opens: site.hours.opens, closes: site.hours.closes })}
+          {t('contact.hoursValue', { opens: contact.hours.opens, closes: contact.hours.closes })}
         </span>
       ),
     },
-    {
-      label: t('contact.instagram'),
-      value: (
-        <a
-          href={site.social.instagram}
-          target="_blank"
-          rel="noreferrer"
-          className="underline-offset-4 hover:underline"
-        >
-          {site.social.instagramHandle}
-        </a>
-      ),
-    },
+    ...(contact.social.instagram
+      ? [
+          {
+            label: t('contact.instagram'),
+            value: (
+              <a
+                href={contact.social.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="underline-offset-4 hover:underline"
+              >
+                {socialHandle(contact.social.instagram)}
+              </a>
+            ),
+          },
+        ]
+      : []),
   ]
 
   return (
@@ -75,7 +88,7 @@ export function ContactPage() {
           <h1 className="text-display-sm md:text-display-md">{t('common:pages.contact')}</h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{t('contact.lead')}</p>
           <a
-            href={whatsappHref(t('common:whatsapp.defaultMessage'))}
+            href={whatsappHref(t('common:whatsapp.defaultMessage'), contact)}
             target="_blank"
             rel="noreferrer"
             className={buttonClasses('whatsapp', 'lg', 'mt-8')}
@@ -119,6 +132,7 @@ export function ContactPage() {
  * visitor asks for it on this page (cookie bar, phase 4).
  */
 function OfficeMap() {
+  const contact = useSiteContact()
   const { t } = useTranslation('pages')
   const { choice } = useConsent()
   const [requested, setRequested] = useState(false)
@@ -128,7 +142,7 @@ function OfficeMap() {
     return (
       <iframe
         title={t('contact.map')}
-        src={MAP_EMBED}
+        src={mapEmbed(contact)}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         className={frame}
@@ -142,7 +156,7 @@ function OfficeMap() {
         {t('contact.loadMap')}
       </Button>
       <a
-        href={site.mapsUrl}
+        href={mapsHref(contact)}
         target="_blank"
         rel="noreferrer"
         className="text-sm text-accent-ink underline underline-offset-4"

@@ -63,7 +63,6 @@
     "title": "Ekran bulunamadı",
     "body": "Adres değişmiş ya da yanlış yazılmış olabilir."
   },
-  "placeholder": "Bu ekranı hazırlıyoruz.",
   "states": {
     "loading": "Yükleniyor…",
     "error": "Veriler yüklenemedi.",
@@ -150,6 +149,17 @@
       "deleted": "kampanya şeridi kaldırıldı"
     },
     "settings_updated": "ayarlar güncellendi {{detail}}",
+    "settings": {
+      "changed": "ayarlar güncellendi: {{sections}}",
+      "sections": {
+        "contact": "iletişim bilgileri",
+        "holdHours": "tutma süresi {{hours}} saat",
+        "paymentMethods": "ödeme yöntemleri"
+      },
+      "invited": "{{user}} panele davet edildi ({{role}})",
+      "role": "{{user}} için panel rolü: {{role}}",
+      "removed": "{{user}} için panel erişimi kaldırıldı"
+    },
     "data_exported": "veri dışa aktarıldı {{detail}}",
     "exportDetail": "{{kind}}, {{rows}} satır"
   },

@@ -11,7 +11,6 @@ import { generateLeadNumber, type Lead, type LeadInput } from '@/entities/lead'
 import type { User } from '@/entities/user'
 import { isBookable, type Tour } from '@/entities/tour'
 import { gallery, packages, team } from '@/mocks/content'
-import { site } from '@/shared/config/site'
 import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { i18n } from '@/shared/i18n'
 import { formatMoney } from '@/shared/lib/money'
@@ -87,7 +86,7 @@ function toView(booking: Booking): BookingView {
     booking,
     tour,
     price,
-    instruction: { type: 'whatsapp', phoneE164: site.whatsapp.e164, message },
+    instruction: { type: 'whatsapp', phoneE164: getDb().settings.contact.whatsapp.e164, message },
   }
 }
 
@@ -223,7 +222,10 @@ export const mockApi: ApiClient = {
   login: (email, password) => {
     const user = allUsers().find(
       (candidate) =>
-        candidate.email === email.trim().toLowerCase() && candidate.password === password,
+        candidate.email === email.trim().toLowerCase() &&
+        // Invited panel users have no password until they set one from the e-mail.
+        candidate.password !== '' &&
+        candidate.password === password,
     )
     if (!user) return fail('invalid_credentials')
     getDb().sessionUserId = user.id
@@ -257,7 +259,6 @@ export const mockApi: ApiClient = {
       user.phone = input.phone
       saveDb()
     }
-    // Seed (demo) accounts are read-only; echo the change for this session.
     const current = sessionUser()
     return current ? respond({ ...current, ...input }) : fail('unauthorized')
   },

@@ -8,6 +8,7 @@ import { ANNOUNCEMENT_MAX, type Announcement } from '@/entities/content'
 import { cn } from '@/shared/lib/cn'
 import { Badge, Button } from '@/shared/ui'
 import {
+  dangerButtonClass,
   DenseField,
   DenseInput,
   DenseSelect,
@@ -23,7 +24,7 @@ import {
   TARGET_KEYS,
   type AnnouncementFormValues,
 } from '../model/forms'
-import { ConfirmDialog, dangerButton } from '../ui/ConfirmDialog'
+import { ConfirmDialog } from '../ui/ConfirmDialog'
 import { ContentHeader } from '../ui/ContentHeader'
 import { useFieldError } from '../ui/useFieldError'
 
@@ -177,7 +178,7 @@ function AnnouncementForm({ current }: { current: Announcement | null }) {
               <button
                 type="button"
                 onClick={() => setConfirmingTakeDown(true)}
-                className={dangerButton}
+                className={dangerButtonClass}
               >
                 {t('announcement.takeDown')}
               </button>

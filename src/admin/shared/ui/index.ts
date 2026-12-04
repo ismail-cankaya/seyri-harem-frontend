@@ -1,4 +1,4 @@
-export { DenseField, DenseInput, DenseSelect, DenseTextarea } from './controls'
+export { dangerButtonClass, DenseField, DenseInput, DenseSelect, DenseTextarea } from './controls'
 export { DataTable, type DataTableProps } from './DataTable'
 export { adminColumns, type AdminColumn } from './dataTable'
 export { presetRange, type DateRange, type DateRangePreset } from './dateRange'

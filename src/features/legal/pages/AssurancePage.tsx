@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useSettingsQuery } from '@/entities/api'
-import { site } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { LocalizedLink } from '@/shared/routing'
 import { Container } from '@/shared/ui'
 
@@ -11,6 +11,7 @@ const CANCELLATION = ['early', 'middle', 'late', 'visa', 'transfer'] as const
  * refund terms. Concrete terms come from the client; until then the outline is marked as pending.
  */
 export function AssurancePage() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['pages', 'common'])
   const { data: settings } = useSettingsQuery()
   const holdHours = settings?.holdHours ?? 48
@@ -18,8 +19,8 @@ export function AssurancePage() {
   const sections = [
     {
       id: 'tursab',
-      body: site.tursabNumber
-        ? t('assurance.tursab.body', { number: site.tursabNumber })
+      body: contact.tursabNumber
+        ? t('assurance.tursab.body', { number: contact.tursabNumber })
         : t('assurance.tursab.pending'),
     },
     { id: 'insurance', body: t('assurance.insurance.body') },

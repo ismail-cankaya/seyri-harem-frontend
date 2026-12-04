@@ -20,6 +20,8 @@ export type {
   AdminTourDetail,
   AdminTourRoster,
   ExportRecord,
+  InvitePanelUserInput,
+  PanelUser,
   RecordPaymentInput,
   TourInput,
   TourRef,

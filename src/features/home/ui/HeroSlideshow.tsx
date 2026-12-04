@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import type { PhotoKey } from '@/shared/config/photos'
 import { whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { cn } from '@/shared/lib/cn'
 import { LocalizedLink } from '@/shared/routing'
@@ -20,6 +21,7 @@ const SWIPE_PX = 48
  * and no autoplay; visitors step through with the buttons, arrow keys or a swipe.
  */
 export function HeroSlideshow() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['home', 'common'])
   const slides = t('slideshow.slides', { returnObjects: true }) as Slide[]
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
@@ -134,7 +136,7 @@ export function HeroSlideshow() {
             {t('slideshow.primary')}
           </LocalizedLink>
           <a
-            href={whatsappHref(t('common:whatsapp.defaultMessage'))}
+            href={whatsappHref(t('common:whatsapp.defaultMessage'), contact)}
             target="_blank"
             rel="noreferrer"
             className={buttonClasses(

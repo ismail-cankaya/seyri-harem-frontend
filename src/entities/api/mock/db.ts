@@ -40,10 +40,10 @@ export type MockDb = {
 }
 
 /** Bump when the seed or the shape changes; older stored drafts are rebuilt. */
-const VERSION = 3
+const VERSION = 4
 /** Where the draft database lives in the browser; tests read it to see what was stored. */
-export const MOCK_DB_STORAGE_KEY = 'sh-mock-db-v3'
-const LEGACY_KEYS = ['sh-mock-db-v1', 'sh-mock-db-v2']
+export const MOCK_DB_STORAGE_KEY = 'sh-mock-db-v4'
+const LEGACY_KEYS = ['sh-mock-db-v1', 'sh-mock-db-v2', 'sh-mock-db-v3']
 const SESSION_REFS_KEY = 'sh-mock-confirmations'
 
 function build(): MockDb {
@@ -55,7 +55,8 @@ function build(): MockDb {
     bookings: seed.bookings,
     payments: seed.payments,
     activity: seed.activity,
-    users: seed.members,
+    // Demo accounts live in the database too, so the panel can change roles.
+    users: [...structuredClone(seedUsers), ...seed.members],
     sessionUserId: null,
     settings: structuredClone(settings),
     faqs: structuredClone(faqs),
@@ -115,7 +116,7 @@ export function allBookings(): Booking[] {
 }
 
 export function allUsers(): StoredUser[] {
-  return [...seedUsers, ...getDb().users]
+  return getDb().users
 }
 
 export function findTour(id: string): Tour | undefined {

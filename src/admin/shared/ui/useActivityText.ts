@@ -59,6 +59,29 @@ export function useActivityText() {
           detail,
         })
       }
+      case 'settings_updated': {
+        const user = String(data.user ?? '')
+        if (data.action === 'removed') return t('activity.settings.removed', { user })
+        if (data.action === 'invited' || data.action === 'role') {
+          return t(`activity.settings.${data.action}`, {
+            user,
+            role: t(`roles.${data.role as 'staff' | 'admin'}`),
+          })
+        }
+        if (!data.changed) return t('activity.settings_updated', { detail: '' })
+        const sections = String(data.changed)
+          .split(',')
+          .map((section) =>
+            t(
+              `activity.settings.sections.${section as 'contact' | 'holdHours' | 'paymentMethods'}`,
+              {
+                hours: Number(data.holdHours ?? 0),
+              },
+            ),
+          )
+          .join(', ')
+        return t('activity.settings.changed', { sections })
+      }
       default:
         return t(`activity.${entry.type}`, { detail: String(data.detail ?? '') })
     }

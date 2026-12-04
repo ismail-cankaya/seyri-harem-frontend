@@ -4,7 +4,8 @@ import { ArrowRight, Phone, type LucideIcon } from 'lucide-react'
 import { useGuidesQuery, useToursQuery } from '@/entities/api'
 import { startingPrice } from '@/entities/tour'
 import { upcomingTours } from '@/features/tours'
-import { site, telHref, whatsappHref } from '@/shared/config/site'
+import { telHref, whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
@@ -28,6 +29,7 @@ export function SiteMenu({
   onNavigate: () => void
   signedIn: boolean
 }) {
+  const contact = useSiteContact()
   const { t } = useTranslation()
   const panelRef = useRef<HTMLDivElement>(null)
 
@@ -80,14 +82,14 @@ export function SiteMenu({
           <NextDepartureCard onNavigate={onNavigate} />
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <a
-              href={telHref()}
+              href={telHref(contact)}
               className={buttonClasses('outline', 'md', 'tabular sm:flex-1 lg:flex-none xl:flex-1')}
             >
               <Phone aria-hidden className="size-4" />
-              {site.phone.display}
+              {contact.phone.display}
             </a>
             <a
-              href={whatsappHref(t('whatsapp.defaultMessage'))}
+              href={whatsappHref(t('whatsapp.defaultMessage'), contact)}
               target="_blank"
               rel="noreferrer"
               className={buttonClasses('whatsapp', 'md', 'sm:flex-1 lg:flex-none xl:flex-1')}

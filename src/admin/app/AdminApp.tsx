@@ -6,7 +6,6 @@ import { adminRoutePattern, type AdminRouteKey } from '@/admin/shared/routing'
 import { AdminLayout } from './AdminLayout'
 import { AdminLoginPage } from './AdminLoginPage'
 import { AdminNotFound } from './AdminNotFound'
-import { PlaceholderPage } from './PlaceholderPage'
 import { RequirePermission, RequireStaff } from './RequireStaff'
 
 // The admin copy travels with this chunk, never with the visitor bundle.
@@ -79,6 +78,10 @@ const FaqContentPage = content('FaqContentPage')
 const GuidesContentPage = content('GuidesContentPage')
 const TestimonialsContentPage = content('TestimonialsContentPage')
 
+const SettingsPage = lazy(async () => ({
+  default: (await import('@/admin/features/settings')).SettingsPage,
+}))
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -129,7 +132,7 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
   },
   {
     permission: 'settings.manage',
-    screens: [{ key: 'settings', element: <PlaceholderPage section="settings" /> }],
+    screens: [{ key: 'settings', element: <SettingsPage /> }],
   },
 ]
 

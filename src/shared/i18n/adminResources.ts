@@ -7,6 +7,7 @@ import adminDashboard from '@/locales/tr/adminDashboard.json'
 import adminManifest from '@/locales/tr/adminManifest.json'
 import adminPayments from '@/locales/tr/adminPayments.json'
 import adminRooming from '@/locales/tr/adminRooming.json'
+import adminSettings from '@/locales/tr/adminSettings.json'
 import adminTours from '@/locales/tr/adminTours.json'
 
 /**
@@ -25,6 +26,7 @@ export const adminResources = {
     adminManifest,
     adminPayments,
     adminRooming,
+    adminSettings,
     adminTours,
   },
 } as const

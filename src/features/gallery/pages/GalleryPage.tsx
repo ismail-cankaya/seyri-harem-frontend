@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGalleryQuery } from '@/entities/api'
 import type { PhotoKey } from '@/shared/config/photos'
-import { site } from '@/shared/config/site'
+import { socialHandle } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { buttonClasses, Container, Lightbox, Photo, QueryError } from '@/shared/ui'
 
 /** Photo albums; each thumbnail opens the lightbox on that album. */
 export function GalleryPage() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['pages', 'common'])
   const { data: albums = [], isPending, isError, refetch } = useGalleryQuery()
   const [open, setOpen] = useState<{ items: PhotoKey[]; index: number } | null>(null)
@@ -62,17 +64,19 @@ export function GalleryPage() {
         </div>
       )}
 
-      <div className="mt-16 flex flex-col gap-4 border-t border-border pt-10 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-xl text-lg">{t('gallery.instagram')}</p>
-        <a
-          href={site.social.instagram}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonClasses('outline', 'lg')}
-        >
-          {site.social.instagramHandle}
-        </a>
-      </div>
+      {contact.social.instagram && (
+        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-10 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-xl text-lg">{t('gallery.instagram')}</p>
+          <a
+            href={contact.social.instagram}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonClasses('outline', 'lg')}
+          >
+            {socialHandle(contact.social.instagram)}
+          </a>
+        </div>
+      )}
 
       <Lightbox
         items={open?.items ?? []}

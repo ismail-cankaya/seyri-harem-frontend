@@ -4,7 +4,8 @@ import { useLocation } from 'react-router'
 import { Menu, Phone, X } from 'lucide-react'
 import { useSessionQuery } from '@/entities/api'
 import { useScrolled } from '@/shared/hooks/useScrolled'
-import { site, telHref } from '@/shared/config/site'
+import { telHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { cn } from '@/shared/lib/cn'
 import { lockScroll } from '@/shared/lib/smoothScroll'
 import { LocalizedLink, LocalizedNavLink } from '@/shared/routing'
@@ -21,6 +22,7 @@ const MENU_ID = 'site-menu'
  * menu opens, then solid.
  */
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+  const contact = useSiteContact()
   const { t } = useTranslation()
   const scrolled = useScrolled()
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -107,15 +109,15 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
         <div className="ml-auto flex items-center gap-1 sm:gap-3">
           <a
-            href={telHref()}
+            href={telHref(contact)}
             className={cn('hidden items-center gap-2 text-sm tabular xl:flex', quiet)}
           >
             <Phone aria-hidden className="size-4 text-accent" />
-            {site.phone.display}
+            {contact.phone.display}
           </a>
           <a
-            href={telHref()}
-            aria-label={t('nav.callUs', { phone: site.phone.display })}
+            href={telHref(contact)}
+            aria-label={t('nav.callUs', { phone: contact.phone.display })}
             className={cn(
               'grid size-11 place-items-center rounded-full xl:hidden',
               clear ? 'hover:bg-on-primary/10' : 'hover:bg-ink/5',

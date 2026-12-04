@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { PHOTO_KEYS, photos } from '@/shared/config/photos'
-import { site, socialLinks, telHref, whatsappHref } from '@/shared/config/site'
+import { socialHandle, socialLinks, telHref, whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { consentStore } from '@/shared/lib/consent'
 import { LocalizedLink, type RouteKey } from '@/shared/routing'
 import { Container } from '@/shared/ui'
@@ -31,6 +32,7 @@ function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
 }
 
 export function SiteFooter() {
+  const contact = useSiteContact()
   const { t } = useTranslation()
 
   return (
@@ -40,8 +42,8 @@ export function SiteFooter() {
           <Logo inverse className="h-16" />
           <p className="mt-4 max-w-xs leading-relaxed text-on-primary-muted">{t('footer.about')}</p>
           <p className="mt-6 text-sm text-on-primary-muted">
-            {site.tursabNumber
-              ? t('footer.tursab', { number: site.tursabNumber })
+            {contact.tursabNumber
+              ? t('footer.tursab', { number: contact.tursabNumber })
               : t('footer.tursabPending')}
           </p>
         </div>
@@ -74,27 +76,30 @@ export function SiteFooter() {
           <h2 className="mb-1.5 font-body text-sm font-medium tracking-normal text-on-primary-muted normal-case">
             {t('footer.contact')}
           </h2>
-          <a href={telHref()} className="tabular hover:text-accent">
-            {site.phone.display}
+          <a href={telHref(contact)} className="tabular hover:text-accent">
+            {contact.phone.display}
           </a>
-          <a href={whatsappHref(t('whatsapp.defaultMessage'))} className="hover:text-accent">
+          <a
+            href={whatsappHref(t('whatsapp.defaultMessage'), contact)}
+            className="hover:text-accent"
+          >
             {t('whatsapp.floating')}
           </a>
-          <a href={`mailto:${site.email}`} className="hover:text-accent">
-            {site.email}
+          <a href={`mailto:${contact.email}`} className="hover:text-accent">
+            {contact.email}
           </a>
           <span className="text-on-primary-muted">
-            {site.address.street}, {site.address.district} / {site.address.city}
+            {contact.address.street}, {contact.address.district} / {contact.address.city}
           </span>
           <span className="text-on-primary-muted tabular">
-            {t('footer.hours', { opens: site.hours.opens, closes: site.hours.closes })}
+            {t('footer.hours', { opens: contact.hours.opens, closes: contact.hours.closes })}
           </span>
           <ul aria-label={t('footer.social')} className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-            {socialLinks().map(({ network, url }) => (
+            {socialLinks(contact).map(({ network, url }) => (
               <li key={network}>
                 <a href={url} className="hover:text-accent" rel="noreferrer" target="_blank">
                   {network === 'instagram'
-                    ? `${t('footer.instagram')} ${site.social.instagramHandle}`
+                    ? `${t('footer.instagram')} ${socialHandle(contact.social.instagram)}`
                     : t(`footer.socialNames.${network}`)}
                 </a>
               </li>

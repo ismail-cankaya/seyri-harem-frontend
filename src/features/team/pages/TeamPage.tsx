@@ -2,12 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { useTeamQuery } from '@/entities/api'
 import { TeamMemberCard, type TeamRole } from '@/entities/content'
 import { whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { buttonClasses, Container, QueryError } from '@/shared/ui'
 
 const ROLES: TeamRole[] = ['hoca', 'groupLeader', 'localGuide']
 
 /** Who travels with the guests: hocas, group leaders and local guides. */
 export function TeamPage() {
+  const contact = useSiteContact()
   const { t } = useTranslation(['pages', 'common', 'domain'])
   const { data: team = [], isPending, isError, refetch } = useTeamQuery()
   const anyPlaceholder = team.some((member) => member.placeholder)
@@ -65,7 +67,7 @@ export function TeamPage() {
       <Container className="flex flex-col gap-4 py-14 md:flex-row md:items-center md:justify-between">
         <p className="max-w-xl text-lg">{t('team.ctaText')}</p>
         <a
-          href={whatsappHref(t('common:whatsapp.defaultMessage'))}
+          href={whatsappHref(t('common:whatsapp.defaultMessage'), contact)}
           target="_blank"
           rel="noreferrer"
           className={buttonClasses('whatsapp', 'lg')}

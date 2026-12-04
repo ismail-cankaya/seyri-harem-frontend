@@ -85,3 +85,7 @@ export function DenseField({
     </div>
   )
 }
+
+/** Outlined button in the danger colour; `Button` variants would fight over the text colour. */
+export const dangerButtonClass =
+  'inline-flex h-9 items-center justify-center rounded-full border border-danger px-4 text-sm font-medium whitespace-nowrap text-danger transition-colors hover:bg-danger/5 disabled:pointer-events-none disabled:opacity-45'

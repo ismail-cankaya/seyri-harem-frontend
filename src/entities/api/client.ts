@@ -57,6 +57,8 @@ export type ApiErrorCode =
   | 'unauthorized'
   | 'slug_taken'
   | 'below_sold'
+  /** A rule about panel accounts: your own role, the last admin. */
+  | 'forbidden'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode

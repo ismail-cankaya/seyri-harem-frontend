@@ -1,0 +1,89 @@
+{
+  "title": "Ayarlar",
+  "description": "Sitede görünen iletişim bilgileri, rezervasyon kuralları ve panel kullanıcıları.",
+  "save": "Ayarları kaydet",
+  "saving": "Kaydediliyor…",
+  "saved": "Kaydedildi. Değişiklik sitede görünüyor.",
+  "unsaved": "Kaydedilmemiş değişiklikler var.",
+  "failed": "Kaydedilemedi. Alanları kontrol edip tekrar deneyin.",
+  "errors": {
+    "required": "Bu alan zorunlu.",
+    "phone": "Geçerli bir telefon numarası girin, ör. 0505 769 07 51.",
+    "email": "Geçerli bir e-posta adresi girin.",
+    "time": "Saati 08:30 biçiminde girin.",
+    "url": "https:// ile başlayan tam adres girin.",
+    "holdHours": "{{min}} ile {{max}} saat arasında bir tam sayı girin.",
+    "emailTaken": "Bu e-posta ile bir hesap zaten var."
+  },
+  "contact": {
+    "title": "İletişim bilgileri",
+    "hint": "Sitenin üst menüsünde, alt bilgisinde, iletişim sayfasında ve WhatsApp butonlarında kullanılır.",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp hattı",
+    "whatsappHint": "Rezervasyon sonrası ödeme mesajı bu numaraya gider.",
+    "email": "E-posta",
+    "street": "Adres",
+    "district": "İlçe",
+    "city": "İl",
+    "opens": "Açılış",
+    "closes": "Kapanış",
+    "hours": "Çalışma saatleri",
+    "social": "Sosyal medya",
+    "socialHint": "Boş bırakılan hesap sitede gösterilmez.",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "facebook": "Facebook",
+    "tursab": "TÜRSAB belge no",
+    "tursabHint": "Boş bırakılırsa sitede “yakında eklenecek” yazar."
+  },
+  "booking": {
+    "title": "Rezervasyon",
+    "holdHours": "Koltuk tutma süresi",
+    "holdHoursHint": "Ödeme gelmeyen yeni rezervasyonun yerleri bu kadar saat tutulur, sonra satışa açılır. Mevcut rezervasyonlar etkilenmez.",
+    "hours": "saat",
+    "presets": "Hazır süreler",
+    "preset": "{{count}} saat"
+  },
+  "payments": {
+    "title": "Ödeme yöntemleri",
+    "hint": "Ziyaretçi rezervasyondan sonra yalnızca açık yöntemleri görür.",
+    "on": "Açık",
+    "soon": "Yakında",
+    "methods": {
+      "whatsapp": "WhatsApp ile ödeme planı",
+      "bankTransfer": "Havale / EFT",
+      "online": "Online kart ödemesi"
+    },
+    "notes": {
+      "whatsapp": "Referans koduyla yazan misafire ödeme planı ve hesap bilgisi WhatsApp'tan iletilir.",
+      "bankTransfer": "Hesap bilgileri onay sayfasında gösterilecek.",
+      "online": "Ödeme altyapısı bağlandığında açılacak."
+    }
+  },
+  "users": {
+    "title": "Panel kullanıcıları",
+    "hint": "Personel rezervasyon ve ödemeleri yönetir; yönetici ayrıca turları, içeriği, ayarları ve kullanıcıları yönetir.",
+    "invite": "Kullanıcı davet et",
+    "inviteTitle": "Panele kullanıcı davet et",
+    "inviteBody": "Davet e-postasındaki bağlantıyla kişi kendi şifresini belirler.",
+    "send": "Davet gönder",
+    "name": "Ad soyad",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "role": "Rol",
+    "status": "Durum",
+    "active": "Aktif",
+    "invited": "Davet gönderildi",
+    "you": "Siz",
+    "roleOf": "{{name}} rolü",
+    "remove": "Erişimi kaldır",
+    "removeTitle": "Panel erişimi kaldırılsın mı?",
+    "removeBody": "{{name}} panele giremez; hesabı müşteri hesabı olarak kalır.",
+    "errors": {
+      "self": "Kendi rolünüzü değiştiremezsiniz.",
+      "last_admin": "En az bir yönetici kalmalı.",
+      "failed": "İşlem tamamlanamadı."
+    }
+  }
+}

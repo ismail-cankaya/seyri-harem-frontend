@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { useGalleryQuery } from '@/entities/api'
-import { site } from '@/shared/config/site'
+import { socialHandle } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { LocalizedLink } from '@/shared/routing'
 import { buttonClasses, Photo, Section } from '@/shared/ui'
 
 /** Six photos from the gallery with links to the gallery and to Instagram. */
 export function InstagramStrip() {
+  const contact = useSiteContact()
   const { t } = useTranslation('home')
   const { data: albums = [] } = useGalleryQuery()
   // Two from each album, so Medine, Mekke and the visits all show.
@@ -23,14 +25,16 @@ export function InstagramStrip() {
           <LocalizedLink to="gallery" className={buttonClasses('outline', 'md')}>
             {t('gallery.all')}
           </LocalizedLink>
-          <a
-            href={site.social.instagram}
-            target="_blank"
-            rel="noreferrer"
-            className={buttonClasses('ghost', 'md')}
-          >
-            {t('gallery.instagram', { handle: site.social.instagramHandle })}
-          </a>
+          {contact.social.instagram && (
+            <a
+              href={contact.social.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClasses('ghost', 'md')}
+            >
+              {t('gallery.instagram', { handle: socialHandle(contact.social.instagram) })}
+            </a>
+          )}
         </div>
       }
     >

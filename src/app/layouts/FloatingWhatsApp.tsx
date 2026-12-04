@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { MessageCircle } from 'lucide-react'
 import { whatsappHref } from '@/shared/config/site'
+import { useSiteContact } from '@/shared/config/siteContact'
 
 export function FloatingWhatsApp() {
+  const contact = useSiteContact()
   const { t } = useTranslation()
   return (
     <a
-      href={whatsappHref(t('whatsapp.defaultMessage'))}
+      href={whatsappHref(t('whatsapp.defaultMessage'), contact)}
       target="_blank"
       rel="noreferrer"
       aria-label={t('whatsapp.floating')}

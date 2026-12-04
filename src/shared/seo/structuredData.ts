@@ -1,8 +1,8 @@
-import { site, socialLinks } from '@/shared/config/site'
+import { defaultContact, site, socialLinks, type SiteContact } from '@/shared/config/site'
 import { href, type RouteKey, type RouteParams } from '@/shared/routing'
 
 /** schema.org TravelAgency for the whole site (rendered on the home page). */
-export function travelAgencyJsonLd() {
+export function travelAgencyJsonLd(contact: SiteContact = defaultContact) {
   return {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
@@ -13,17 +13,17 @@ export function travelAgencyJsonLd() {
       url: `${site.url}/brand/logo.png`,
     },
     image: `${site.url}/og/default.jpg`,
-    telephone: site.phone.e164,
-    email: site.email,
+    telephone: contact.phone.e164,
+    email: contact.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: site.address.street,
-      addressLocality: site.address.district,
-      addressRegion: site.address.city,
+      streetAddress: contact.address.street,
+      addressLocality: contact.address.district,
+      addressRegion: contact.address.city,
       addressCountry: site.address.country,
     },
-    openingHours: `Mo-Su ${site.hours.opens}-${site.hours.closes}`,
-    sameAs: socialLinks().map((link) => link.url),
+    openingHours: `Mo-Su ${contact.hours.opens}-${contact.hours.closes}`,
+    sameAs: socialLinks(contact).map((link) => link.url),
   }
 }
 

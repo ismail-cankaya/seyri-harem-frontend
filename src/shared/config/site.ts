@@ -23,7 +23,6 @@ export const site = {
   hours: { opens: '08:30', closes: '23:30' },
   social: {
     instagram: 'https://www.instagram.com/seyriharem_turizm/',
-    instagramHandle: '@seyriharem_turizm',
     /** TODO(client): the accounts below; links appear only once a value is set. */
     tiktok: null as string | null,
     youtube: null as string | null,
@@ -31,28 +30,80 @@ export const site = {
   },
   /** TODO(client): TÜRSAB licence number. Rendered as a placeholder while null. */
   tursabNumber: null as string | null,
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Kaynarca+Mah.+%C3%9C%C3%A7ta%C5%9F+Sk.+No%3A4%2FA+Pendik+%C4%B0stanbul',
 } as const
+
+/**
+ * The contact details staff can change in the panel (ADR-0004 settings). `site` holds the
+ * defaults; at runtime the site reads the saved values through `useSiteContact()` and builds
+ * every `tel:` and `wa.me` link with the helpers below.
+ */
+export type SiteContact = {
+  phone: { display: string; e164: string }
+  whatsapp: { e164: string }
+  email: string
+  address: { street: string; district: string; city: string }
+  hours: { opens: string; closes: string }
+  social: Record<SocialNetwork, string | null>
+  tursabNumber: string | null
+}
+
+export const defaultContact: SiteContact = {
+  phone: { ...site.phone },
+  whatsapp: { ...site.whatsapp },
+  email: site.email,
+  address: {
+    street: site.address.street,
+    district: site.address.district,
+    city: site.address.city,
+  },
+  hours: { ...site.hours },
+  social: {
+    instagram: site.social.instagram,
+    tiktok: site.social.tiktok,
+    youtube: site.social.youtube,
+    facebook: site.social.facebook,
+  },
+  tursabNumber: site.tursabNumber,
+}
 
 export type SocialNetwork = 'instagram' | 'tiktok' | 'youtube' | 'facebook'
 
 /** Social accounts that exist, in display order. */
-export function socialLinks(): Array<{ network: SocialNetwork; url: string }> {
+export function socialLinks(
+  contact: Pick<SiteContact, 'social'> = defaultContact,
+): Array<{ network: SocialNetwork; url: string }> {
   const networks: SocialNetwork[] = ['instagram', 'tiktok', 'youtube', 'facebook']
   return networks.flatMap((network) => {
-    const url = site.social[network]
+    const url = contact.social[network]
     return url ? [{ network, url }] : []
   })
 }
 
-export function telHref(): string {
-  return `tel:${site.phone.e164}`
+/** "@account" from a profile link such as https://www.instagram.com/account/. */
+export function socialHandle(url: string | null): string {
+  if (!url) return ''
+  const path = url.replace(/^https?:\/\/[^/]+/, '').replace(/^\/+|\/+$/g, '')
+  return path ? `@${path.split('/')[0]}` : ''
+}
+
+/** Google Maps search for the office address. */
+export function mapsHref(contact: Pick<SiteContact, 'address'> = defaultContact): string {
+  const { street, district, city } = contact.address
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${street} ${district} ${city}`,
+  )}`
+}
+
+export function telHref(contact: Pick<SiteContact, 'phone'> = defaultContact): string {
+  return `tel:${contact.phone.e164}`
 }
 
 /** wa.me link; the optional message is prefilled in the chat. */
-export function whatsappHref(message?: string): string {
-  return whatsappHrefTo(site.whatsapp.e164, message)
+export function whatsappHref(
+  message?: string,
+  contact: Pick<SiteContact, 'whatsapp'> = defaultContact,
+): string {
+  return whatsappHrefTo(contact.whatsapp.e164, message)
 }
 
 /** wa.me link that opens a chat with someone else (the panel writing to a customer). */

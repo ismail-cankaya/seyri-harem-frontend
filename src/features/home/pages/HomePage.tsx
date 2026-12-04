@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useSiteContact } from '@/shared/config/siteContact'
 import { PageMeta, travelAgencyJsonLd } from '@/shared/seo'
 import { FaqPreview } from '../ui/FaqPreview'
 import { HeroSlideshow } from '../ui/HeroSlideshow'
@@ -12,13 +13,14 @@ import { VuslatIntro } from '../ui/VuslatIntro'
 
 export function HomePage() {
   const { t } = useTranslation('seo')
+  const contact = useSiteContact()
   return (
     <>
       <PageMeta
         rawTitle
         title={t('homeTitle')}
         description={t('descriptions.home')}
-        jsonLd={[travelAgencyJsonLd()]}
+        jsonLd={[travelAgencyJsonLd(contact)]}
       />
       <HeroSlideshow />
       <JourneyRoute />
