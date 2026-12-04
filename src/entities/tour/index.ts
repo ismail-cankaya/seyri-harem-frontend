@@ -3,6 +3,7 @@ export {
   isBookable,
   startingPrice,
   totalNights,
+  tourStatusTargets,
   type ExtraPricing,
   type Hotel,
   type ItineraryDay,

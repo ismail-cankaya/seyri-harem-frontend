@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { Activity } from '@/entities/activity'
 import type { BookingStatus } from '@/entities/booking'
+import type { TourStatus } from '@/entities/tour'
 import { formatMoney, type Currency } from '@/shared/lib/money'
 import { formatDateTime } from '@/admin/shared/lib'
 
@@ -27,6 +28,13 @@ export function useActivityText() {
         return t(
           data.source === 'admin' ? 'activity.booking_created_admin' : 'activity.booking_created',
         )
+      case 'tour_updated':
+        return data.status
+          ? t('activity.tour_status', {
+              detail: String(data.detail ?? ''),
+              status: t(`tourStatus.${data.status as TourStatus}`),
+            })
+          : t('activity.tour_updated', { detail: String(data.detail ?? '') })
       default:
         return t(`activity.${entry.type}`, { detail: String(data.detail ?? '') })
     }

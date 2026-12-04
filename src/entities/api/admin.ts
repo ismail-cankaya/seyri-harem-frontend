@@ -1,8 +1,14 @@
 import type { Activity } from '@/entities/activity'
-import type { Booking, BookingStatus, PriceBreakdown } from '@/entities/booking'
+import type {
+  Booking,
+  BookingStatus,
+  PriceBreakdown,
+  SeatBreakdown,
+  SoldInventory,
+} from '@/entities/booking'
 import type { Payment, PaymentMethod } from '@/entities/payment'
 import type { ISODate } from '@/shared/lib/date'
-import type { Tour } from '@/entities/tour'
+import type { Hotel, Tour, TourStatus } from '@/entities/tour'
 import type { CreateBookingInput, TourWithAvailability } from './client'
 
 /** The tour fields a list row needs. */
@@ -52,6 +58,25 @@ export type AdminCreateBookingInput = Omit<CreateBookingInput, 'createAccount'> 
 }
 
 /**
+ * A tour as staff save it. Hotels are picked from the catalog by id; new room types and extras
+ * come without an id and get one from the server. Status changes go through `setTourStatus`.
+ */
+export type TourInput = Omit<Tour, 'id' | 'status' | 'hotels' | 'rooms' | 'extras'> & {
+  hotelIds: string[]
+  rooms: Array<Omit<Tour['rooms'][number], 'id'> & { id?: string }>
+  extras: Array<Omit<Tour['extras'][number], 'id'> & { id?: string }>
+}
+
+/** One tour for its edit screen: live availability and the sold floor of its inventory. */
+export type AdminTourDetail = {
+  tour: TourWithAvailability
+  sold: SoldInventory
+  seats: Omit<SeatBreakdown, 'availability'>
+  /** Bookings that hold places (pending, deposit, paid). */
+  activeBookings: number
+}
+
+/**
  * Panel contract, separate from the visitor `ApiClient` so the site never loads it. Every call
  * needs a staff session; the server authorises each one by role (ADR-0004).
  */
@@ -72,4 +97,13 @@ export type AdminApiClient = {
   addNote(reference: string, text: string): Promise<AdminBookingDetail>
   /** Same availability rule as the site (ADR-0005); the hold starts like a web booking's. */
   createBooking(input: AdminCreateBookingInput): Promise<AdminBookingDetail>
+  /** Hotels the company works with, for the tour form. */
+  listHotels(): Promise<Hotel[]>
+  getTour(id: string): Promise<AdminTourDetail>
+  /** A new tour starts as a draft. */
+  createTour(input: TourInput): Promise<AdminTourDetail>
+  /** Refused with `below_sold` when the edit drops under what is sold (`inventoryIssues`). */
+  updateTour(id: string, input: TourInput): Promise<AdminTourDetail>
+  /** Only `tourStatusTargets` moves. */
+  setTourStatus(id: string, status: TourStatus): Promise<AdminTourDetail>
 }

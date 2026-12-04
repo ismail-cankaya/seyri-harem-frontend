@@ -3,14 +3,18 @@ import {
   canTransition,
   generateReference,
   getAvailability,
+  inventoryIssues,
+  isActiveBooking,
   priceBooking,
+  seatBreakdown,
+  soldInventory,
   statusForPaidAmount,
   validateAllocations,
   type Booking,
   type BookingStatus,
 } from '@/entities/booking'
 import type { Payment } from '@/entities/payment'
-import type { Tour } from '@/entities/tour'
+import { tourStatusTargets, type Hotel, type Tour } from '@/entities/tour'
 import { can, type Permission } from '@/entities/user'
 import { ApiError } from '../client'
 import type {
@@ -19,7 +23,9 @@ import type {
   AdminCreateBookingInput,
   AdminBookingDetail,
   AdminPayment,
+  AdminTourDetail,
   RecordPaymentInput,
+  TourInput,
   TourRef,
 } from '../admin'
 import { allBookings, allUsers, expireHolds, findTour, getDb, log, newId, saveDb } from './db'
@@ -108,6 +114,91 @@ function holdUntil(hours: number, from: Date = new Date()): string {
 function tourRef(tour: Tour): TourRef {
   const { id, slug, title, startDate, endDate, packageTier, status, currency } = tour
   return { id, slug, title, startDate, endDate, packageTier, status, currency }
+}
+
+function tourDetail(tour: Tour): AdminTourDetail {
+  const bookings = allBookings().filter((booking) => booking.tourId === tour.id)
+  const { availability, ...seats } = seatBreakdown(tour, bookings)
+  return {
+    tour: { ...tour, availability },
+    sold: soldInventory(availability),
+    seats,
+    activeBookings: bookings.filter(isActiveBooking).length,
+  }
+}
+
+function findTourOrFail(id: string): Tour {
+  const tour = findTour(id)
+  if (!tour) throw new ApiError('not_found')
+  return tour
+}
+
+/** Every hotel used by a tour, once. The API keeps them in their own table. */
+function hotelCatalog(): Hotel[] {
+  const hotels = new Map<string, Hotel>()
+  for (const tour of getDb().tours) for (const hotel of tour.hotels) hotels.set(hotel.id, hotel)
+  return [...hotels.values()].sort(
+    (a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name, 'tr'),
+  )
+}
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const DAY_MS = 86_400_000
+const whole = (value: number, min: number, max = Number.MAX_SAFE_INTEGER) =>
+  Number.isInteger(value) && value >= min && value <= max
+const price = (value: number | null) => value === null || whole(value, 0)
+
+/** The checks Laravel's form request will make; the panel form runs the same ones first. */
+function checkTourInput(input: TourInput): void {
+  const nights = (Date.parse(input.endDate) - Date.parse(input.startDate)) / DAY_MS
+  const valid =
+    input.title.trim().length >= 3 &&
+    SLUG.test(input.slug) &&
+    nights > 0 &&
+    input.makkahNights + input.madinahNights === nights &&
+    whole(input.seatCapacity, 1, 1000) &&
+    input.depositRate >= 0 &&
+    input.depositRate <= 1 &&
+    whole(input.installmentCount, 0, 12) &&
+    input.rooms.length > 0 &&
+    input.rooms.every(
+      (room) =>
+        whole(room.capacity, 1, 6) &&
+        whole(room.roomCount, 1, 500) &&
+        price(room.privatePrice) &&
+        price(room.sharedPrice) &&
+        whole(room.childPrice, 0) &&
+        whole(room.infantPrice, 0) &&
+        (input.roomMode === 'fixed'
+          ? room.sharedPrice !== null
+          : room.privatePrice !== null || room.sharedPrice !== null),
+    ) &&
+    input.extras.every((extra) => extra.name.trim() !== '' && whole(extra.price, 0)) &&
+    input.itinerary.every((day) => whole(day.day, 1, nights + 1) && day.title.trim() !== '')
+  if (!valid) throw new ApiError('validation')
+}
+
+function slugTaken(slug: string, tourId?: string): boolean {
+  return getDb().tours.some((tour) => tour.slug === slug && tour.id !== tourId)
+}
+
+function buildTour(input: TourInput, id: string, status: Tour['status']): Tour {
+  const catalog = hotelCatalog()
+  const hotels = input.hotelIds.map((hotelId) => {
+    const hotel = catalog.find((candidate) => candidate.id === hotelId)
+    if (!hotel) throw new ApiError('validation')
+    return hotel
+  })
+  const { hotelIds: _hotelIds, ...fields } = input
+  return {
+    ...fields,
+    id,
+    status,
+    title: input.title.trim(),
+    hotels,
+    rooms: input.rooms.map((room) => ({ ...room, id: room.id ?? newId('room') })),
+    extras: input.extras.map((extra) => ({ ...extra, id: extra.id ?? newId('extra') })),
+  }
 }
 
 export function toAdminBooking(booking: Booking): AdminBooking {
@@ -350,5 +441,56 @@ export const mockAdminApi: AdminApiClient = {
       }
       saveDb()
       return detail(booking)
+    }),
+
+  listHotels: () => guarded('tours.manage', hotelCatalog),
+
+  getTour: (id) => guarded('tours.manage', () => tourDetail(findTourOrFail(id))),
+
+  createTour: (input) =>
+    guarded('tours.manage', () => {
+      checkTourInput(input)
+      if (slugTaken(input.slug)) throw new ApiError('slug_taken')
+      const tour = buildTour(input, newId('tour'), 'draft')
+      getDb().tours.push(tour)
+      log({ actor: actor(), type: 'tour_created', tourId: tour.id, data: { detail: tour.title } })
+      saveDb()
+      return tourDetail(tour)
+    }),
+
+  updateTour: (id, input) =>
+    guarded('tours.manage', () => {
+      const previous = findTourOrFail(id)
+      if (previous.status === 'completed') throw new ApiError('validation')
+      checkTourInput(input)
+      if (slugTaken(input.slug, id)) throw new ApiError('slug_taken')
+      const next = buildTour(input, id, previous.status)
+      if (inventoryIssues(previous, next, tourDetail(previous).sold).length > 0) {
+        throw new ApiError('below_sold')
+      }
+      const db = getDb()
+      db.tours = db.tours.map((tour) => (tour.id === id ? next : tour))
+      log({ actor: actor(), type: 'tour_updated', tourId: id, data: { detail: next.title } })
+      saveDb()
+      return tourDetail(next)
+    }),
+
+  setTourStatus: (id, status) =>
+    guarded('tours.manage', () => {
+      const tour = findTourOrFail(id)
+      const { activeBookings } = tourDetail(tour)
+      const today = new Date().toISOString().slice(0, 10)
+      if (!tourStatusTargets(tour, activeBookings > 0, today).includes(status)) {
+        throw new ApiError('validation')
+      }
+      tour.status = status
+      log({
+        actor: actor(),
+        type: 'tour_updated',
+        tourId: id,
+        data: { detail: tour.title, status },
+      })
+      saveDb()
+      return tourDetail(tour)
     }),
 }

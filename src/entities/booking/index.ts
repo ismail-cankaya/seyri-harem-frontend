@@ -65,3 +65,10 @@ export {
   sharedBedsOf,
   type SharedGender,
 } from './selection'
+export {
+  inventoryIssues,
+  roomInUse,
+  soldInventory,
+  type InventoryIssue,
+  type SoldInventory,
+} from './inventory'

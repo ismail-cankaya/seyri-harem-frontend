@@ -2,6 +2,7 @@ import admin from '@/locales/tr/admin.json'
 import adminBookings from '@/locales/tr/adminBookings.json'
 import adminCalendar from '@/locales/tr/adminCalendar.json'
 import adminDashboard from '@/locales/tr/adminDashboard.json'
+import adminTours from '@/locales/tr/adminTours.json'
 
 /**
  * Admin panel copy. Kept out of `resources` so the visitor bundle never carries it: the admin
@@ -9,5 +10,5 @@ import adminDashboard from '@/locales/tr/adminDashboard.json'
  * (`registerAdminResources`). Add each new admin namespace here.
  */
 export const adminResources = {
-  tr: { admin, adminBookings, adminCalendar, adminDashboard },
+  tr: { admin, adminBookings, adminCalendar, adminDashboard, adminTours },
 } as const

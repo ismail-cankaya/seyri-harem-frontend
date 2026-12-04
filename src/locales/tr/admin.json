@@ -134,6 +134,7 @@
     "note_added": "not eklendi: “{{text}}”",
     "tour_created": "tur oluşturuldu {{detail}}",
     "tour_updated": "tur güncellendi {{detail}}",
+    "tour_status": "tur durumu değişti: {{detail}} → {{status}}",
     "rooming_updated": "oda yerleşimi güncellendi {{detail}}",
     "content_updated": "site içeriği güncellendi {{detail}}",
     "settings_updated": "ayarlar güncellendi {{detail}}",

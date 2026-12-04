@@ -15,7 +15,9 @@ export type {
   AdminBooking,
   AdminBookingDetail,
   AdminPayment,
+  AdminTourDetail,
   RecordPaymentInput,
+  TourInput,
   TourRef,
 } from './admin'
 export { adminApi } from './adminInstance'

@@ -1,0 +1,175 @@
+{
+  "title": "Turlar",
+  "description": "Tarihler, oda envanteri, fiyatlar ve satış durumu.",
+  "newButton": "Yeni tur",
+  "views": {
+    "label": "Tur görünümü",
+    "upcoming": "Yaklaşan",
+    "draft": "Taslak",
+    "past": "Geçmiş",
+    "all": "Tümü"
+  },
+  "result_one": "{{count}} tur",
+  "result_other": "{{count}} tur",
+  "columns": {
+    "tour": "Tur",
+    "dates": "Tarihler",
+    "status": "Durum",
+    "mode": "Oda modu",
+    "occupancy": "Doluluk",
+    "remaining": "Kalan",
+    "actions": "Bağlantılar"
+  },
+  "roomMode": {
+    "selectable": "Seçmeli",
+    "fixed": "Sabit paket"
+  },
+  "remaining_one": "{{count}} yer",
+  "remaining_other": "{{count}} yer",
+  "showBookings": "Rezervasyonlar",
+  "empty": {
+    "title": "Bu görünümde tur yok.",
+    "body": "Yeni bir tur oluşturup yayınlayabilirsiniz."
+  },
+  "form": {
+    "newTitle": "Yeni tur",
+    "newDescription": "Tur taslak olarak kaydedilir; yayınladığınızda sitede görünür.",
+    "editDescription": "Satılmış yerler korunur: kontenjan ve oda sayısı satılanın altına inemez.",
+    "completedNote": "Tamamlanan turlar düzenlenemez.",
+    "sections": {
+      "general": "Genel bilgiler",
+      "dates": "Tarihler ve satış",
+      "rooms": "Oda envanteri",
+      "hotels": "Oteller",
+      "extras": "Ek hizmetler",
+      "content": "Dahil olanlar ve öne çıkanlar",
+      "program": "Gün gün program"
+    },
+    "title": "Tur adı",
+    "slug": "Adres",
+    "slugHint": "Sitedeki adres: {{path}}",
+    "summary": "Kısa açıklama",
+    "packageTier": "Paket",
+    "currency": "Para birimi",
+    "departureCity": "Kalkış şehri",
+    "airline": "Havayolu",
+    "startDate": "Gidiş",
+    "endDate": "Dönüş",
+    "makkahNights": "Mekke gecesi",
+    "madinahNights": "Medine gecesi",
+    "nightsHint": "Toplam {{count}} gece",
+    "seatCapacity": "Koltuk kontenjanı",
+    "soldSeats": "Satılan: {{count}} koltuk",
+    "depositPercent": "Peşinat oranı (%)",
+    "installmentCount": "Taksit sayısı",
+    "roomMode": "Oda modu",
+    "roomModeHelp": {
+      "selectable": "Misafir özel oda ya da paylaşımlı yatak seçer.",
+      "fixed": "Oda tipi pakette sabittir; misafir yalnızca kişi sayısını seçer."
+    },
+    "roomModeLocked": "Satış başladığı için oda modu değiştirilemez.",
+    "room": {
+      "legend": "{{n}}. oda tipi",
+      "roomType": "Oda tipi",
+      "roomCount": "Oda sayısı",
+      "privatePrice": "Özel oda fiyatı",
+      "sharedPrice": "Paylaşımlı yatak, kişi başı",
+      "packagePrice": "Paket fiyatı, kişi başı",
+      "childPrice": "Çocuk fiyatı (2–11)",
+      "infantPrice": "Bebek fiyatı (0–1)",
+      "features": "Özellikler",
+      "priceHint": "Boş bırakılırsa bu şekilde satılmaz.",
+      "sold": "Kullanımda: {{count}} oda",
+      "inUse": "Bu oda tipinde satış var; tipi değiştirilemez ve kaldırılamaz.",
+      "remove": "{{n}}. oda tipini kaldır",
+      "add": "Oda tipi ekle"
+    },
+    "linesHint": "Her satıra bir madde.",
+    "hotels": {
+      "makkah": "Mekke oteli",
+      "madinah": "Medine oteli",
+      "choose": "Seçin",
+      "option": "{{name}} · {{stars}}★ · Harem'e {{distance}} m"
+    },
+    "extras": {
+      "legend": "{{n}}. ek hizmet",
+      "name": "Hizmet adı",
+      "description": "Açıklama",
+      "price": "Fiyat",
+      "pricing": "Fiyatlama",
+      "maxQuantity": "En fazla adet",
+      "maxQuantityHint": "Boş bırakılırsa sınırsız.",
+      "remove": "{{n}}. ek hizmeti kaldır",
+      "add": "Ek hizmet ekle",
+      "empty": "Bu turda ek hizmet yok."
+    },
+    "content": {
+      "includes": "Fiyata dahil",
+      "excludes": "Fiyata dahil değil",
+      "highlights": "Öne çıkanlar",
+      "visits": "Ziyaret yerleri"
+    },
+    "program": {
+      "legend": "Program satırı {{n}}",
+      "day": "Gün",
+      "title": "Başlık",
+      "description": "Açıklama",
+      "remove": "{{n}}. program satırını kaldır",
+      "add": "Gün ekle"
+    },
+    "save": "Kaydet",
+    "create": "Turu oluştur",
+    "saving": "Kaydediliyor…",
+    "saved": "Değişiklikler kaydedildi.",
+    "invalid": "Kaydetmeden önce işaretli alanları düzeltin.",
+    "apiErrors": {
+      "slug_taken": "Bu adres başka bir turda kullanılıyor.",
+      "below_sold": "Bu değişiklik satılmış yerlerin altına iniyor; sayfayı yenileyip tekrar deneyin.",
+      "generic": "Kaydedilemedi. Tekrar deneyin."
+    },
+    "errors": {
+      "required": "Bu alan zorunlu.",
+      "title": "En az 3 karakter yazın.",
+      "slug": "Yalnızca küçük harf, rakam ve tire kullanın.",
+      "date": "Geçerli bir tarih girin.",
+      "endBeforeStart": "Dönüş, gidişten sonra olmalı.",
+      "nights": "Geçerli bir gece sayısı girin.",
+      "nightsSplit": "Mekke ve Medine geceleri toplamı {{count}} olmalı.",
+      "seats": "1 ile 1000 arasında bir sayı girin.",
+      "seatsBelowSold": "Satılan {{min}} koltuğun altına düşürülemez.",
+      "percent": "0 ile 100 arasında bir oran girin.",
+      "installments": "0 ile 12 arasında bir sayı girin.",
+      "noRooms": "En az bir oda tipi ekleyin.",
+      "roomCount": "En az 1 oda girin.",
+      "roomsBelowSold": "Kullanımdaki {{min}} odanın altına düşürülemez.",
+      "price": "Geçerli bir tutar girin.",
+      "roomPrice": "Özel oda ya da kişi başı fiyattan en az birini girin.",
+      "packagePrice": "Paket fiyatını girin.",
+      "maxQuantity": "En az 1 girin ya da boş bırakın.",
+      "day": "Tur süresi içinde bir gün girin."
+    }
+  },
+  "sales": {
+    "title": "Satış durumu",
+    "bookings_one": "{{count}} aktif rezervasyon",
+    "bookings_other": "{{count}} aktif rezervasyon",
+    "showBookings": "Rezervasyonları gör",
+    "viewOnSite": "Sitede gör",
+    "roomUsage": "{{used}} / {{total}} oda",
+    "noSales": "Henüz satış yok."
+  },
+  "status": {
+    "label": "Durum işlemleri",
+    "publish": "Yayınla",
+    "reopen": "Satışa aç",
+    "close": "Satışa kapat",
+    "draft": "Taslağa al",
+    "complete": "Tamamlandı olarak işaretle",
+    "changed": "Tur durumu: {{status}}",
+    "error": "Durum değiştirilemedi."
+  },
+  "notFound": {
+    "title": "Tur bulunamadı",
+    "body": "Tur kaldırılmış ya da adres yanlış yazılmış olabilir."
+  }
+}

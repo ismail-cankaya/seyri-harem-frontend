@@ -1,6 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { BookingStatus } from '@/entities/booking'
-import type { AdminBookingDetail, AdminCreateBookingInput, RecordPaymentInput } from './admin'
+import type { TourStatus } from '@/entities/tour'
+import type {
+  AdminBookingDetail,
+  AdminCreateBookingInput,
+  AdminTourDetail,
+  RecordPaymentInput,
+  TourInput,
+} from './admin'
 import { adminApi } from './adminInstance'
 import { queryKeys } from './queries'
 
@@ -12,6 +19,8 @@ export const adminQueryKeys = {
   payments: ['admin', 'payments'] as const,
   activity: (limit?: number) => ['admin', 'activity', limit ?? 'all'] as const,
   booking: (reference: string) => ['admin', 'booking', reference] as const,
+  tour: (id: string) => ['admin', 'tour', id] as const,
+  hotels: ['admin', 'hotels'] as const,
 }
 
 /** Panel lists refresh when the window regains focus: staff keep the panel open all day. */
@@ -98,4 +107,49 @@ export function useCreateAdminBookingMutation() {
       void client.invalidateQueries({ queryKey: queryKeys.tours })
     },
   })
+}
+
+export function useAdminTourQuery(id: string) {
+  return useQuery({
+    queryKey: adminQueryKeys.tour(id),
+    queryFn: () => adminApi.getTour(id),
+    ...live,
+  })
+}
+
+/** The hotel catalog changes rarely; one fetch per panel session is enough. */
+export function useHotelsQuery() {
+  return useQuery({
+    queryKey: adminQueryKeys.hotels,
+    queryFn: adminApi.listHotels,
+    staleTime: Infinity,
+  })
+}
+
+/** A tour changed: its screen updates at once; panel lists and the site's tour pages refresh. */
+function useTourMutation<TInput>(run: (input: TInput) => Promise<AdminTourDetail>) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: run,
+    onSuccess: (detail) => {
+      client.setQueryData(adminQueryKeys.tour(detail.tour.id), detail)
+      void client.invalidateQueries({
+        queryKey: adminQueryKeys.root,
+        predicate: (query) => query.queryKey[1] !== 'tour' || query.queryKey[2] !== detail.tour.id,
+      })
+      void client.invalidateQueries({ queryKey: queryKeys.tours })
+    },
+  })
+}
+
+export function useCreateTourMutation() {
+  return useTourMutation((input: TourInput) => adminApi.createTour(input))
+}
+
+export function useUpdateTourMutation(id: string) {
+  return useTourMutation((input: TourInput) => adminApi.updateTour(id, input))
+}
+
+export function useTourStatusMutation(id: string) {
+  return useTourMutation((status: TourStatus) => adminApi.setTourStatus(id, status))
 }

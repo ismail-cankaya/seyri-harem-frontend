@@ -128,3 +128,32 @@ export function startingPrice(tour: Pick<Tour, 'rooms'>): number | null {
   })
   return prices.length > 0 ? Math.min(...prices) : null
 }
+
+/**
+ * Statuses staff can move a tour to. A draft goes on sale only before departure; a tour on
+ * sale can close and reopen; it returns to draft only while nothing is sold (the site would
+ * otherwise lose a page guests booked from); a departed tour is marked completed.
+ */
+export function tourStatusTargets(
+  tour: Pick<Tour, 'status' | 'startDate' | 'endDate'>,
+  hasActiveBookings: boolean,
+  today: ISODate,
+): TourStatus[] {
+  const departed = tour.startDate <= today
+  const returned = tour.endDate < today
+  switch (tour.status) {
+    case 'draft':
+      return departed ? [] : ['published']
+    case 'published':
+    case 'closed': {
+      const targets: TourStatus[] = []
+      if (tour.status === 'published') targets.push('closed')
+      else if (!departed) targets.push('published')
+      if (!hasActiveBookings && !departed) targets.push('draft')
+      if (returned) targets.push('completed')
+      return targets
+    }
+    case 'completed':
+      return []
+  }
+}

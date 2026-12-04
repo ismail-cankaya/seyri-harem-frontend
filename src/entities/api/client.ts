@@ -55,6 +55,8 @@ export type ApiErrorCode =
   | 'invalid_credentials'
   | 'email_taken'
   | 'unauthorized'
+  | 'slug_taken'
+  | 'below_sold'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode
