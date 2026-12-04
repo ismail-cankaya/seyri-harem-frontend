@@ -16,6 +16,10 @@ const DashboardPage = lazy(async () => ({
   default: (await import('@/admin/features/dashboard')).DashboardPage,
 }))
 
+const CalendarPage = lazy(async () => ({
+  default: (await import('@/admin/features/calendar')).CalendarPage,
+}))
+
 type Screen = { key: AdminRouteKey; element: ReactNode }
 
 /**
@@ -27,7 +31,7 @@ const SCREENS: Array<{ permission: Permission; screens: Screen[] }> = [
     permission: 'panel.access',
     screens: [
       { key: 'dashboard', element: <DashboardPage /> },
-      { key: 'calendar', element: <PlaceholderPage section="calendar" /> },
+      { key: 'calendar', element: <CalendarPage /> },
     ],
   },
   {

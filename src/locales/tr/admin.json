@@ -113,7 +113,13 @@
     "pending_one": "{{count}} bekliyor",
     "pending_other": "{{count}} bekliyor",
     "free_one": "{{count}} boş",
-    "free_other": "{{count}} boş"
+    "free_other": "{{count}} boş",
+    "legend": {
+      "paid": "Ödendi",
+      "deposit": "Peşinat ödendi",
+      "pending": "Ödeme bekliyor",
+      "free": "Boş"
+    }
   },
   "activity": {
     "empty": "Henüz bir işlem yok.",
@@ -129,5 +135,11 @@
     "content_updated": "site içeriği güncellendi {{detail}}",
     "settings_updated": "ayarlar güncellendi {{detail}}",
     "data_exported": "veri dışa aktarıldı {{detail}}"
+  },
+  "tourStatus": {
+    "draft": "Taslak",
+    "published": "Yayında",
+    "closed": "Satışa kapalı",
+    "completed": "Tamamlandı"
   }
 }

@@ -10,10 +10,13 @@ import { cn } from '@/shared/lib/cn'
 export function SeatBar({
   breakdown,
   showLegend = true,
+  size = 'sm',
   className,
 }: {
   breakdown: Pick<SeatBreakdown, 'capacity' | 'paid' | 'deposit' | 'pending' | 'free'>
   showLegend?: boolean
+  /** `lg` is the taller bar the calendar draws across a tour's dates. */
+  size?: 'sm' | 'lg'
   className?: string
 }) {
   const { t } = useTranslation('admin')
@@ -32,14 +35,17 @@ export function SeatBar({
       <div
         aria-hidden
         title={summary}
-        className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full bg-surface"
+        className={cn(
+          'flex w-full gap-0.5 overflow-hidden bg-surface',
+          size === 'lg' ? 'h-6 rounded-sm' : 'h-2.5 rounded-full',
+        )}
       >
         {segments.map(
           (segment) =>
             segment.value > 0 && (
               <span
                 key={segment.key}
-                className={cn('h-full first:rounded-l-full', segment.swatch)}
+                className={cn('h-full', size === 'sm' && 'first:rounded-l-full', segment.swatch)}
                 style={{ width: width(segment.value) }}
               />
             ),

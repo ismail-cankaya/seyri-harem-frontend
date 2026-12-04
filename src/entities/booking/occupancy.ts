@@ -1,4 +1,4 @@
-import type { Tour } from '@/entities/tour'
+import type { Tour, TourRoom } from '@/entities/tour'
 import { getAvailability, type TourAvailability } from './availability'
 import { isActiveBooking, seatedGuests, type Booking } from './model'
 
@@ -41,4 +41,30 @@ export function seatBreakdown(
 /** Share of seats taken, 0–1. */
 export function occupancyRate(breakdown: Pick<SeatBreakdown, 'capacity' | 'free'>): number {
   return breakdown.capacity === 0 ? 0 : (breakdown.capacity - breakdown.free) / breakdown.capacity
+}
+
+/** Rooms of one room type in use, from the same availability result (ADR-0005). */
+export type RoomUsage = {
+  roomId: string
+  roomType: TourRoom['roomType']
+  /** Rooms taken: private rooms plus the rooms shared beds fill, per gender. */
+  used: number
+  total: number
+  sharedBeds: number
+}
+
+export function roomUsage(
+  tour: Pick<Tour, 'rooms'>,
+  availability: Pick<TourAvailability, 'rooms'>,
+): RoomUsage[] {
+  return tour.rooms.map((room) => {
+    const rooms = availability.rooms.find((entry) => entry.roomId === room.id)
+    return {
+      roomId: room.id,
+      roomType: room.roomType,
+      used: rooms ? rooms.privateRoomsUsed + rooms.sharedRoomsUsed : 0,
+      total: room.roomCount,
+      sharedBeds: rooms ? rooms.sharedBeds.male + rooms.sharedBeds.female : 0,
+    }
+  })
 }

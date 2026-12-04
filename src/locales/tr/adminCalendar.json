@@ -1,0 +1,17 @@
+{
+  "title": "Doluluk takvimi",
+  "description": "Ay içinde yolda olan turlar, koltuk ve oda doluluğuyla.",
+  "monthNav": "Ay seçimi",
+  "previous": "Önceki ay",
+  "next": "Sonraki ay",
+  "thisMonth": "Bu ay",
+  "tours_one": "{{count}} tur",
+  "tours_other": "{{count}} tur",
+  "empty": "Bu ayda tur yok",
+  "emptyBody": "Önceki ya da sonraki aya geçebilirsiniz.",
+  "seatsTaken": "{{taken}} / {{capacity}} koltuk dolu",
+  "seatsLine": "{{paid}} ödendi · {{deposit}} peşinat · {{pending}} bekliyor · {{free}} boş",
+  "rooms": "{{used}} / {{total}} oda",
+  "manifest": "Yolcu listesi",
+  "rooming": "Oda yerleşimi"
+}

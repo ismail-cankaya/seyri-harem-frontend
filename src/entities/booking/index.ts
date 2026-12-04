@@ -36,5 +36,11 @@ export {
 } from './reference'
 export { canTransition, nextStatuses, statusForPaidAmount } from './status'
 export { AvailabilityBadge } from './ui/AvailabilityBadge'
-export { occupancyRate, seatBreakdown, type SeatBreakdown } from './occupancy'
+export {
+  occupancyRate,
+  roomUsage,
+  seatBreakdown,
+  type RoomUsage,
+  type SeatBreakdown,
+} from './occupancy'
 export { compareUrgency, isPaymentDue } from './due'
