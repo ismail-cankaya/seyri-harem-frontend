@@ -44,3 +44,4 @@ export {
   type SeatBreakdown,
 } from './occupancy'
 export { compareUrgency, isPaymentDue } from './due'
+export { usePriceLineLabel } from './ui/usePriceLineLabel'

@@ -70,7 +70,8 @@
     "retry": "Tekrar dene"
   },
   "overlay": {
-    "close": "Kapat"
+    "close": "Kapat",
+    "cancel": "Vazgeç"
   },
   "filters": {
     "reset_one": "Filtreyi temizle",
@@ -152,5 +153,11 @@
   "source": {
     "web": "Site",
     "admin": "Panel"
+  },
+  "paymentMethod": {
+    "whatsapp": "WhatsApp üzerinden",
+    "bank_transfer": "Havale / EFT",
+    "cash": "Nakit",
+    "card_online": "Kredi kartı"
   }
 }

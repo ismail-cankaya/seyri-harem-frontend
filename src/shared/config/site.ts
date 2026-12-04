@@ -52,8 +52,18 @@ export function telHref(): string {
 
 /** wa.me link; the optional message is prefilled in the chat. */
 export function whatsappHref(message?: string): string {
-  const number = site.whatsapp.e164.replace(/\D/g, '')
+  return whatsappHrefTo(site.whatsapp.e164, message)
+}
+
+/** wa.me link that opens a chat with someone else (the panel writing to a customer). */
+export function whatsappHrefTo(phoneE164: string, message?: string): string {
+  const number = phoneE164.replace(/\D/g, '')
   return message
     ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
     : `https://wa.me/${number}`
+}
+
+/** tel: link to someone else's number (the panel calling a customer). */
+export function telHrefTo(phoneE164: string): string {
+  return `tel:${phoneE164}`
 }

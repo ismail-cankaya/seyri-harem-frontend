@@ -3,9 +3,8 @@ import { useTranslation } from 'react-i18next'
 import type { AdminBooking } from '@/entities/api'
 import { countGuests } from '@/entities/booking'
 import { formatMoney } from '@/shared/lib/money'
-import { formatTrMobile } from '@/shared/lib/phone'
 import { cn } from '@/shared/lib/cn'
-import { durationUntil, formatShortDate } from '@/admin/shared/lib'
+import { durationUntil, formatPhone, formatShortDate } from '@/admin/shared/lib'
 import { AdminLink } from '@/admin/shared/routing'
 import { adminColumns, StatusBadge, type AdminColumn } from '@/admin/shared/ui'
 import { istanbulDate } from '../model/filter'
@@ -13,9 +12,6 @@ import { istanbulDate } from '../model/filter'
 const col = adminColumns<AdminBooking>()
 
 const HOLD_WARNING_MS = 12 * 3_600_000
-
-export const phoneLabel = (value: string) =>
-  value.startsWith('+90') ? formatTrMobile(value) : value
 
 /** Columns of the bookings list; `deadline` matters most in the payment worklist view. */
 export function useBookingColumns(now: Date): AdminColumn<AdminBooking>[] {
@@ -44,7 +40,7 @@ export function useBookingColumns(now: Date): AdminColumn<AdminBooking>[] {
           <div className="min-w-36">
             <p>{row.original.contact.fullName}</p>
             <p className="text-xs whitespace-nowrap text-ink-muted tabular">
-              {phoneLabel(row.original.contact.phone)}
+              {formatPhone(row.original.contact.phone)}
             </p>
           </div>
         ),

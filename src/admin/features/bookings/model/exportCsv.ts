@@ -2,7 +2,7 @@ import type { AdminBooking } from '@/entities/api'
 import { countGuests } from '@/entities/booking'
 import { paymentState } from '@/entities/payment'
 import { toCsv } from '@/shared/lib/csv'
-import { formatTrMobile } from '@/shared/lib/phone'
+import { formatPhone } from '@/admin/shared/lib'
 import { istanbulDate } from './filter'
 
 type Translate = (key: string) => string
@@ -46,9 +46,7 @@ export function bookingsCsv(bookings: AdminBooking[], t: Translate): string {
       t(`domain:bookingStatus.${booking.status}`),
       t(`admin:paymentState.${paymentState(booking)}`),
       booking.contact.fullName,
-      booking.contact.phone.startsWith('+90')
-        ? formatTrMobile(booking.contact.phone)
-        : booking.contact.phone,
+      formatPhone(booking.contact.phone),
       booking.contact.email ?? '',
       guests.adults,
       guests.children,

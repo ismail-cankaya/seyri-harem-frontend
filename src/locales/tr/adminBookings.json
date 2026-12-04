@@ -59,5 +59,144 @@
     "balance": "Kalan",
     "currency": "Para birimi",
     "source": "Kaynak"
+  },
+  "detail": {
+    "created": "Oluşturma: {{date}}",
+    "holdLeft": "Tutma süresi: {{time}}",
+    "notFound": "Rezervasyon bulunamadı",
+    "notFoundBody": "Referans kodunu kontrol edin ya da listeden arayın."
+  },
+  "payment": {
+    "title": "Ödeme",
+    "add": "Ödeme ekle",
+    "addTitle": "Ödeme ekle",
+    "addDescription": "{{reference}} · açık bakiye {{balance}}",
+    "save": "Ödemeyi kaydet",
+    "progress": "Ödenen oran",
+    "summary": {
+      "total": "Toplam",
+      "paid": "Ödenen",
+      "balance": "Kalan",
+      "deposit": "Peşinat"
+    },
+    "plan": "Ödeme planı",
+    "depositStep": "Peşinat (%{{rate}})",
+    "installmentStep": "{{index}}. taksit",
+    "stepState": {
+      "paid": "Ödendi",
+      "partial": "{{amount}} ödendi",
+      "open": "Bekliyor"
+    },
+    "lines": "Fiyat",
+    "adjustment": "Panel düzeltmesi",
+    "history": "Ödeme geçmişi",
+    "noPayments": "Henüz ödeme kaydı yok.",
+    "amount": "Tutar",
+    "method": "Yöntem",
+    "date": "Ödeme tarihi",
+    "recordedBy": "Kaydeden",
+    "note": "Not",
+    "receipt": "Dekont",
+    "receiptHint": "Görsel ya da PDF. Taslakta yalnızca dosya adı saklanır.",
+    "fillDeposit": "Peşinata tamamla: {{amount}}",
+    "fillBalance": "Kalanın tamamı: {{amount}}",
+    "errors": {
+      "required": "Bu alan gerekli.",
+      "amountInvalid": "Geçerli bir tutar yazın (ör. 1.250,50).",
+      "amountOverBalance": "Tutar açık bakiyeden büyük olamaz.",
+      "dateInFuture": "Ödeme tarihi bugünden sonra olamaz.",
+      "noteTooLong": "Not en fazla 500 karakter olabilir.",
+      "rejected": "Ödeme kaydedilemedi: rezervasyonun durumu ya da bakiyesi değişmiş olabilir."
+    }
+  },
+  "status": {
+    "open": "Durumu değiştir",
+    "title": "Durumu değiştir",
+    "current": "Şu anki durum: {{status}}",
+    "to": "Yeni durum",
+    "choose": "Seçin",
+    "reason": "Açıklama",
+    "confirm": "Durumu değiştir",
+    "confirmCancel": "Rezervasyonu iptal et",
+    "none": "Bu rezervasyon için elle seçilebilecek bir durum yok. Ödenmiş aşamalar ödeme kaydıyla gelir.",
+    "effects": {
+      "pending_payment": "Rezervasyon yeniden yer tutar; yeni bir tutma süresi başlar. Yer kalmadıysa geri alınamaz.",
+      "deposit_paid": "Peşinat ödenmiş olarak işaretlenir.",
+      "paid": "Ödemenin tamamlandığı işaretlenir.",
+      "completed": "Tur bittiği için rezervasyon tamamlandı olarak kapanır.",
+      "cancelled": "Rezervasyon iptal edilir ve yerleri serbest kalır. Bu işlem geri alınamaz.",
+      "expired": "Tutma süresi dolmuş sayılır ve yerler serbest kalır."
+    },
+    "errors": {
+      "reason": "İptal için bir açıklama yazın.",
+      "unavailable": "Turda bu rezervasyona yetecek yer kalmamış."
+    }
+  },
+  "hold": {
+    "open": "Süreyi uzat",
+    "title": "Tutma süresini uzat",
+    "current": "Şu an {{until}} tarihine kadar tutuluyor.",
+    "by": "Ne kadar uzatılsın?",
+    "hours_one": "{{count}} saat",
+    "hours_other": "{{count}} saat",
+    "confirm_one": "{{count}} saat uzat",
+    "confirm_other": "{{count}} saat uzat"
+  },
+  "rooms": {
+    "title": "Odalar ve yolcular",
+    "private": "özel oda",
+    "package": "paket",
+    "shared": "paylaşımlı, {{gender}}",
+    "noPassengers": "Yolcu bilgisi henüz girilmedi.",
+    "caption": "{{room}}. odadaki yolcular",
+    "name": "Ad soyad",
+    "group": "Yaş grubu",
+    "birthDate": "Doğum tarihi",
+    "passport": "Pasaport",
+    "expiry": "Geçerlilik",
+    "passportShort": "Dönüşten sonra 6 aydan az geçerli",
+    "ageGroup": {
+      "adult": "Yetişkin",
+      "child": "Çocuk",
+      "infant": "Bebek"
+    },
+    "extras": "Ek hizmetler",
+    "customerNote": "Müşterinin notu"
+  },
+  "contact": {
+    "title": "İletişim",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "account": "Hesap",
+    "member": "Üye",
+    "guest": "Misafir",
+    "source": "Kaynak",
+    "call": "Ara",
+    "tour": "Tur",
+    "manifest": "Yolcu listesi",
+    "rooming": "Oda yerleşimi",
+    "tourBookings": "Turun rezervasyonları"
+  },
+  "whatsapp": {
+    "label": "WhatsApp mesajı seç",
+    "button": "WhatsApp",
+    "templates": {
+      "reminder": "Ödeme hatırlatma",
+      "received": "Ödeme alındı",
+      "confirmed": "Ödeme tamamlandı",
+      "blank": "Boş mesaj"
+    },
+    "messages": {
+      "reminder": "Merhaba {{name}}, {{reference}} referans kodlu {{tour}} ({{dates}}) rezervasyonunuz için {{amount}} ödeme bekleniyor. Ödeme bilgileri için bu mesaja yanıt verebilirsiniz.",
+      "reminderHold": "Merhaba {{name}}, {{reference}} referans kodlu {{tour}} ({{dates}}) rezervasyonunuz için yerleriniz {{until}} tarihine kadar tutuluyor. Yerlerin kesinleşmesi için {{amount}} peşinat bekleniyor. Ödeme bilgileri için bu mesaja yanıt verebilirsiniz.",
+      "received": "Merhaba {{name}}, {{reference}} rezervasyonunuz için {{amount}} ödemenizi aldık, teşekkür ederiz. Kalan bakiye: {{balance}}.",
+      "confirmed": "Merhaba {{name}}, {{reference}} rezervasyonunuzun ödemesi tamamlandı. {{tour}} ({{dates}}) için yolculuk bilgilerini ayrıca paylaşacağız. Hayırlı yolculuklar."
+    }
+  },
+  "notes": {
+    "title": "Notlar ve işlem günlüğü",
+    "label": "İç not",
+    "hint": "Yalnızca panelde görünür; müşteriye gitmez.",
+    "add": "Not ekle"
   }
 }

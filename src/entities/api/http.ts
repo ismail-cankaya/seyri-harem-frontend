@@ -16,6 +16,8 @@ export const httpApi: ApiClient = new Proxy({} as ApiClient, {
 export const httpAdminApi: AdminApiClient = new Proxy({} as AdminApiClient, {
   get(_, method) {
     return () =>
-      Promise.reject(new Error(`httpAdminApi.${String(method)} is not implemented yet (phase 7)`))
+      Promise.reject(
+        new Error(`httpAdminApi.${String(method)} is not implemented yet (backend phases)`),
+      )
   },
 })

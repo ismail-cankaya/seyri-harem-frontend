@@ -1,5 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { BookingStatus } from '@/entities/booking'
+import type { AdminBookingDetail, RecordPaymentInput } from './admin'
 import { adminApi } from './adminInstance'
+import { queryKeys } from './queries'
 
 /** Admin query keys share the `admin` root so a mutation can refresh the whole panel. */
 export const adminQueryKeys = {
@@ -8,6 +11,7 @@ export const adminQueryKeys = {
   bookings: ['admin', 'bookings'] as const,
   payments: ['admin', 'payments'] as const,
   activity: (limit?: number) => ['admin', 'activity', limit ?? 'all'] as const,
+  booking: (reference: string) => ['admin', 'booking', reference] as const,
 }
 
 /** Panel lists refresh when the window regains focus: staff keep the panel open all day. */
@@ -31,4 +35,54 @@ export function useActivityQuery(limit?: number) {
     queryFn: () => adminApi.listActivity(limit),
     ...live,
   })
+}
+
+export function useAdminBookingQuery(reference: string) {
+  return useQuery({
+    queryKey: adminQueryKeys.booking(reference),
+    queryFn: () => adminApi.getBooking(reference),
+    ...live,
+  })
+}
+
+/**
+ * A booking changed: show the new detail at once, then refresh every panel list and the site's
+ * availability (a payment, a cancellation or a revived hold moves seats).
+ */
+function useBookingMutation<TInput>(
+  reference: string,
+  run: (input: TInput) => Promise<AdminBookingDetail>,
+) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: run,
+    onSuccess: (detail) => {
+      client.setQueryData(adminQueryKeys.booking(reference), detail)
+      void client.invalidateQueries({
+        queryKey: adminQueryKeys.root,
+        predicate: (query) => query.queryKey[1] !== 'booking' || query.queryKey[2] !== reference,
+      })
+      void client.invalidateQueries({ queryKey: queryKeys.tours })
+    },
+  })
+}
+
+export function useRecordPaymentMutation(reference: string) {
+  return useBookingMutation(reference, (input: RecordPaymentInput) =>
+    adminApi.recordPayment(reference, input),
+  )
+}
+
+export function useChangeStatusMutation(reference: string) {
+  return useBookingMutation(reference, (input: { to: BookingStatus; reason?: string }) =>
+    adminApi.changeStatus(reference, input.to, input.reason),
+  )
+}
+
+export function useExtendHoldMutation(reference: string) {
+  return useBookingMutation(reference, (hours: number) => adminApi.extendHold(reference, hours))
+}
+
+export function useAddNoteMutation(reference: string) {
+  return useBookingMutation(reference, (text: string) => adminApi.addNote(reference, text))
 }

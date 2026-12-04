@@ -1,10 +1,25 @@
 import { sortActivity } from '@/entities/activity'
-import { getAvailability, priceBooking, type Booking } from '@/entities/booking'
+import {
+  canTransition,
+  getAvailability,
+  priceBooking,
+  statusForPaidAmount,
+  type Booking,
+  type BookingStatus,
+} from '@/entities/booking'
+import type { Payment } from '@/entities/payment'
 import type { Tour } from '@/entities/tour'
 import { can, type Permission } from '@/entities/user'
 import { ApiError } from '../client'
-import type { AdminApiClient, AdminBooking, AdminPayment, TourRef } from '../admin'
-import { allBookings, allUsers, expireHolds, findTour, getDb } from './db'
+import type {
+  AdminApiClient,
+  AdminBooking,
+  AdminBookingDetail,
+  AdminPayment,
+  RecordPaymentInput,
+  TourRef,
+} from '../admin'
+import { allBookings, allUsers, expireHolds, findTour, getDb, log, newId, saveDb } from './db'
 
 const DELAY_MS = import.meta.env.MODE === 'test' ? 0 : 200
 
@@ -30,6 +45,61 @@ function guarded<T>(permission: Permission, run: () => T): Promise<T> {
   } catch (error) {
     return Promise.reject(error)
   }
+}
+
+function actor(): string {
+  return allUsers().find((user) => user.id === getDb().sessionUserId)?.fullName ?? 'Sistem'
+}
+
+function findBooking(reference: string): Booking {
+  const booking = allBookings().find((candidate) => candidate.reference === reference)
+  if (!booking) throw new ApiError('not_found')
+  return booking
+}
+
+function detail(booking: Booking): AdminBookingDetail {
+  const tour = findTour(booking.tourId)
+  if (!tour) throw new ApiError('not_found')
+  const db = getDb()
+  return {
+    booking: toAdminBooking(booking),
+    tour,
+    price: priceBooking(tour, booking.rooms, booking.extras),
+    payments: db.payments
+      .filter((payment) => payment.bookingReference === booking.reference)
+      .sort((a, b) => a.paidAt.localeCompare(b.paidAt) || a.id.localeCompare(b.id)),
+    activity: sortActivity(
+      db.activity.filter((entry) => entry.bookingReference === booking.reference),
+    ),
+  }
+}
+
+/** Status change with its log line; leaving `pending_payment` releases the hold timer. */
+function moveStatus(booking: Booking, to: BookingStatus, reason?: string): void {
+  const from = booking.status
+  booking.status = to
+  if (to !== 'pending_payment') booking.holdExpiresAt = null
+  log({
+    actor: actor(),
+    type: 'status_changed',
+    bookingReference: booking.reference,
+    tourId: booking.tourId,
+    data: reason ? { from, to, reason } : { from, to },
+  })
+}
+
+/** Would this booking fit if it held its places again? (Lapsed hold coming back.) */
+function fitsAgain(booking: Booking): boolean {
+  const tour = findTour(booking.tourId)
+  if (!tour) return false
+  const others = allBookings().filter(
+    (candidate) => candidate.tourId === tour.id && candidate.reference !== booking.reference,
+  )
+  return !getAvailability(tour, [...others, { ...booking, status: 'pending_payment' }]).overbooked
+}
+
+function holdUntil(hours: number, from: Date = new Date()): string {
+  return new Date(from.getTime() + hours * 3_600_000).toISOString()
 }
 
 function tourRef(tour: Tour): TourRef {
@@ -84,5 +154,115 @@ export const mockAdminApi: AdminApiClient = {
     guarded('panel.access', () => {
       const entries = sortActivity(getDb().activity)
       return limit ? entries.slice(0, limit) : entries
+    }),
+
+  getBooking: (reference) => guarded('bookings.manage', () => detail(findBooking(reference))),
+
+  recordPayment: (reference, input: RecordPaymentInput) =>
+    guarded('payments.record', () => {
+      const booking = findBooking(reference)
+      const balance = booking.total - booking.paid
+      const takesPayments =
+        booking.status === 'pending_payment' || booking.status === 'deposit_paid'
+      if (
+        !takesPayments ||
+        !Number.isInteger(input.amount) ||
+        input.amount <= 0 ||
+        input.amount > balance ||
+        input.paidAt > new Date().toISOString().slice(0, 10)
+      ) {
+        throw new ApiError('validation')
+      }
+      const payment: Payment = {
+        id: newId('p'),
+        bookingReference: booking.reference,
+        amount: input.amount,
+        currency: booking.currency,
+        method: input.method,
+        paidAt: input.paidAt,
+        recordedBy: actor(),
+        ...(input.note?.trim() ? { note: input.note.trim() } : {}),
+        ...(input.receiptName ? { receiptName: input.receiptName } : {}),
+      }
+      getDb().payments.push(payment)
+      booking.paid += input.amount
+      log({
+        actor: actor(),
+        type: 'payment_recorded',
+        bookingReference: booking.reference,
+        tourId: booking.tourId,
+        data: { amount: input.amount, currency: booking.currency, method: input.method },
+      })
+      const { deposit } = toAdminBooking(booking)
+      const next = statusForPaidAmount(booking.paid, booking.total, deposit)
+      if (next !== booking.status && canTransition(booking.status, next)) moveStatus(booking, next)
+      saveDb()
+      return detail(booking)
+    }),
+
+  changeStatus: (reference, to, reason) =>
+    guarded('bookings.manage', () => {
+      const booking = findBooking(reference)
+      if (!canTransition(booking.status, to)) throw new ApiError('validation')
+      // Paid stages follow the money: they are reached by recording payments.
+      const { deposit } = toAdminBooking(booking)
+      if (to === 'deposit_paid' && booking.paid < deposit) throw new ApiError('validation')
+      if (to === 'paid' && booking.paid < booking.total) throw new ApiError('validation')
+      if (to === 'completed') {
+        const tour = findTour(booking.tourId)
+        if (!tour || tour.endDate >= new Date().toISOString().slice(0, 10)) {
+          throw new ApiError('validation')
+        }
+      }
+      if (booking.status === 'expired' && to === 'pending_payment') {
+        if (!fitsAgain(booking)) throw new ApiError('unavailable')
+        moveStatus(booking, to, reason)
+        booking.holdExpiresAt = holdUntil(getDb().settings.holdHours)
+      } else {
+        moveStatus(booking, to, reason)
+      }
+      saveDb()
+      return detail(booking)
+    }),
+
+  extendHold: (reference, hours) =>
+    guarded('bookings.manage', () => {
+      const booking = findBooking(reference)
+      if (
+        booking.status !== 'pending_payment' ||
+        !Number.isInteger(hours) ||
+        hours < 1 ||
+        hours > 168
+      ) {
+        throw new ApiError('validation')
+      }
+      const now = new Date()
+      const current = booking.holdExpiresAt ? new Date(booking.holdExpiresAt) : now
+      booking.holdExpiresAt = holdUntil(hours, current > now ? current : now)
+      log({
+        actor: actor(),
+        type: 'hold_extended',
+        bookingReference: booking.reference,
+        tourId: booking.tourId,
+        data: { until: booking.holdExpiresAt, hours },
+      })
+      saveDb()
+      return detail(booking)
+    }),
+
+  addNote: (reference, text) =>
+    guarded('bookings.manage', () => {
+      const booking = findBooking(reference)
+      const note = text.trim()
+      if (!note || note.length > 1000) throw new ApiError('validation')
+      log({
+        actor: actor(),
+        type: 'note_added',
+        bookingReference: booking.reference,
+        tourId: booking.tourId,
+        data: { text: note },
+      })
+      saveDb()
+      return detail(booking)
     }),
 }

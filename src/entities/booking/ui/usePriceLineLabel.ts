@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import type { PriceLine } from '@/entities/booking'
+import type { PriceLine } from '../pricing'
 import { findRoom, type Tour } from '@/entities/tour'
 
 /** Human label of a price line, e.g. "2 × 2 kişilik oda, özel". */

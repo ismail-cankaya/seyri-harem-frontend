@@ -1,3 +1,4 @@
+import { formatTrMobile } from '@/shared/lib/phone'
 import { formatDistanceStrict } from 'date-fns'
 import { tr } from 'date-fns/locale'
 import { parseISODate, type ISODate } from '@/shared/lib/date'
@@ -61,4 +62,9 @@ export function relativeTime(value: string, now: Date = new Date()): string {
 /** "11 saat" between now and a later moment (hold countdowns). */
 export function durationUntil(value: string, now: Date = new Date()): string {
   return formatDistanceStrict(new Date(value), now, { locale: tr })
+}
+
+/** Turkish mobiles as "0505 769 07 51"; other numbers as stored (E.164). */
+export function formatPhone(e164: string): string {
+  return e164.startsWith('+90') ? formatTrMobile(e164) : e164
 }

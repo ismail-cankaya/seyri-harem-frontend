@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import type { PriceBreakdown } from '@/entities/booking'
 import type { Tour } from '@/entities/tour'
 import { formatDateRange } from '@/shared/lib/date'
 import { formatMoney } from '@/shared/lib/money'
-import { usePriceLineLabel } from './usePriceLineLabel'
+import { usePriceLineLabel, type PriceBreakdown } from '@/entities/booking'
 
 /** Running total shown beside every step (and in a sheet on phones). */
 export function PriceSummary({ tour, price }: { tour: Tour; price: PriceBreakdown }) {
