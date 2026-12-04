@@ -68,5 +68,40 @@
     "loading": "Yükleniyor…",
     "error": "Veriler yüklenemedi.",
     "retry": "Tekrar dene"
+  },
+  "overlay": {
+    "close": "Kapat"
+  },
+  "filters": {
+    "reset_one": "Filtreyi temizle",
+    "reset_other": "{{count}} filtreyi temizle",
+    "all": "Tümü",
+    "search": "Ara"
+  },
+  "dateRange": {
+    "from": "Başlangıç tarihi",
+    "to": "Bitiş tarihi",
+    "presets": {
+      "thisMonth": "Bu ay",
+      "lastMonth": "Geçen ay",
+      "last30": "Son 30 gün",
+      "thisYear": "Bu yıl"
+    }
+  },
+  "table": {
+    "sortAscending": "Artan sırala: {{column}}",
+    "columns": "Sütunlar",
+    "columnsLabel": "Görünen sütunları seç",
+    "selectAll": "Bu sayfadaki tüm satırları seç",
+    "selectRow": "Satırı seç: {{row}}",
+    "selected_one": "{{count}} satır seçildi",
+    "selected_other": "{{count}} satır seçildi",
+    "clearSelection": "Seçimi kaldır",
+    "rows": "{{from}}–{{to}} / {{total}}",
+    "pageSize": "Sayfa başına satır",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "page": "Sayfa {{page}} / {{pages}}",
+    "empty": "Gösterilecek kayıt yok."
   }
 }
