@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
-import { ChevronLeft } from 'lucide-react'
 import { useGuideQuery, useGuidesQuery } from '@/entities/api'
-import { LocalizedLink } from '@/shared/routing'
-import { buttonClasses, Container, NotFound } from '@/shared/ui'
-import { PageMeta } from '@/shared/seo'
+import { site } from '@/shared/config/site'
+import { href, LocalizedLink } from '@/shared/routing'
+import { articleJsonLd, breadcrumbJsonLd, crumbsToSchema, PageMeta } from '@/shared/seo'
+import { Breadcrumbs, buttonClasses, Container, NotFound, type Crumb } from '@/shared/ui'
 
 export function GuideDetailPage() {
-  const { t } = useTranslation('guides')
+  const { t } = useTranslation(['guides', 'common'])
   const { slug = '' } = useParams()
   const { data: guide, isPending, isError } = useGuideQuery(slug)
   const { data: all = [] } = useGuidesQuery()
@@ -25,17 +25,31 @@ export function GuideDetailPage() {
     .filter((item) => item.category === guide.category && item.slug !== guide.slug)
     .slice(0, 3)
 
+  const path = href('guideDetail', { slug: guide.slug })
+  const crumbs: Crumb[] = [
+    { label: t('common:pages.home'), to: 'home' },
+    { label: t('common:pages.guides'), to: 'guides' },
+    { label: guide.title },
+  ]
+
   return (
     <article>
-      <PageMeta title={guide.title} description={guide.summary} />
+      <PageMeta
+        title={guide.title}
+        description={guide.summary}
+        type="article"
+        jsonLd={[
+          breadcrumbJsonLd(crumbsToSchema(crumbs, path)),
+          articleJsonLd({
+            headline: guide.title,
+            description: guide.summary,
+            url: `${site.url}${path}`,
+            section: t(`categories.${guide.category}`),
+          }),
+        ]}
+      />
       <Container className="py-12 md:py-16">
-        <LocalizedLink
-          to="guides"
-          className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink"
-        >
-          <ChevronLeft aria-hidden className="size-4" />
-          {t('back')}
-        </LocalizedLink>
+        <Breadcrumbs items={crumbs} />
         <div className="mx-auto mt-8 max-w-[68ch]">
           <p className="text-sm text-accent-ink">
             {t(`categories.${guide.category}`)}

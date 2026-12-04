@@ -2,7 +2,8 @@
   "brand": {
     "name": "Seyr-i Harem",
     "suffix": "Turizm",
-    "tagline": "Birlikte Vuslata Yolculuk"
+    "tagline": "Birlikte Vuslata Yolculuk",
+    "logoAlt": "Seyr-i Harem Turizm anasayfa"
   },
   "actions": {
     "close": "Kapat",
@@ -14,18 +15,28 @@
     "copied": "Kopyalandı"
   },
   "notFound": {
-    "title": "Bu sayfa bulunamadı",
-    "body": "Adres değişmiş ya da yanlış yazılmış olabilir. Turlara veya anasayfaya buradan dönebilirsiniz.",
+    "title": "Bu sayfayı bulamadık",
+    "body": "Adres değişmiş ya da yanlış yazılmış olabilir. Turlara ya da anasayfaya buradan dönebilirsiniz.",
     "toHome": "Anasayfaya dön",
-    "toTours": "Umre turlarını gör"
+    "toTours": "Umre turlarına bakın"
   },
-  "draft": {
-    "pageInProgress": "Bu sayfa taslak aşamasında; içerik sonraki adımlarda eklenecek."
+  "errors": {
+    "retry": "Tekrar dene",
+    "whatsapp": "WhatsApp'tan yazın",
+    "query": {
+      "title": "Bilgileri şu an getiremedik",
+      "body": "Bağlantıda bir sorun olabilir. Biraz sonra tekrar deneyin; acele ediyorsanız WhatsApp'tan yazın, hemen yardımcı olalım."
+    },
+    "route": {
+      "title": "Bu sayfa açılırken bir sorun çıktı",
+      "body": "Sayfayı yenilemek çoğu zaman yetiyor. Olmazsa anasayfaya dönebilir ya da bize WhatsApp'tan yazabilirsiniz."
+    }
   },
   "pages": {
     "home": "Anasayfa",
     "tours": "Umre turları",
     "tourDetail": "Tur detayı",
+    "groupRequest": "Grup umre talebi",
     "packages": "Paketler",
     "booking": "Rezervasyon",
     "bookingConfirmation": "Rezervasyonunuz alındı",
@@ -38,31 +49,80 @@
     "accountProfile": "Profil bilgilerim",
     "guides": "Bilgi Merkezi",
     "guideDetail": "Rehber yazısı",
+    "preparation": "Umre hazırlık listesi",
     "faq": "Sıkça sorulan sorular",
     "about": "Hakkımızda",
+    "team": "Ekibimiz",
+    "gallery": "Galeri",
     "contact": "İletişim",
+    "assurance": "Seyahat güvencesi",
     "privacy": "Gizlilik politikası",
     "dataProtection": "KVKK aydınlatma metni",
-    "distanceSales": "Mesafeli satış sözleşmesi"
+    "distanceSales": "Mesafeli satış sözleşmesi",
+    "cookiePolicy": "Çerez politikası"
   },
   "skipToContent": "İçeriğe geç",
+  "breadcrumbs": "Bulunduğunuz yer",
   "nav": {
     "label": "Ana menü",
-    "tours": "Umre turları",
+    "tours": "Umre Turları",
     "guides": "Bilgi Merkezi",
     "about": "Hakkımızda",
     "contact": "İletişim",
-    "lookup": "Rezervasyon sorgula",
     "login": "Giriş yap",
+    "register": "Kayıt ol",
     "account": "Hesabım",
-    "bookCta": "Tur takvimi",
+    "menu": "Menü",
     "openMenu": "Menüyü aç",
-    "menuTitle": "Menü",
-    "callUs": "Bizi arayın"
+    "closeMenu": "Menüyü kapat",
+    "callUs": "Bizi arayın: {{phone}}"
+  },
+  "menu": {
+    "label": "Tüm sayfalar",
+    "asideLabel": "Sıradaki kafile ve iletişim",
+    "groups": {
+      "tours": "Turlar",
+      "info": "Bilgi",
+      "company": "Kurumsal"
+    },
+    "links": {
+      "allTours": "Tüm umre turları",
+      "byPackage": "Paketleri karşılaştır",
+      "byDate": "Tarih takvimi",
+      "lookup": "Rezervasyon sorgula",
+      "guides": "Bilgi Merkezi",
+      "faq": "Sık sorulan sorular",
+      "about": "Hakkımızda",
+      "contact": "İletişim",
+      "privacy": "Gizlilik politikası",
+      "dataProtection": "KVKK aydınlatma metni",
+      "distanceSales": "Mesafeli satış sözleşmesi",
+      "cookiePolicy": "Çerez politikası",
+      "groupRequest": "Grup umre talebi",
+      "team": "Ekibimiz",
+      "preparation": "Hazırlık listesi",
+      "assurance": "Seyahat güvencesi",
+      "gallery": "Galeri"
+    },
+    "descriptions": {
+      "allTours": "Yaklaşan bütün kafileler, fiyatlarıyla",
+      "byPackage": "Ekonomik, Konforlu ve Premium yan yana",
+      "byDate": "Hangi ay kim gidiyor, takvimde görün",
+      "lookup": "Referans kodunuzla durumunuza bakın",
+      "guides": "Umreye hazırlık yazılarımız",
+      "faq": "Aklınıza takılanların cevabı",
+      "groupRequest": "Dernek, cemaat ya da şirketiniz için ayrı kafile.",
+      "preparation": "Evrak, bavul ve yola çıkmadan önceki haftalar."
+    },
+    "latestGuides": "Son yazılar",
+    "next": {
+      "label": "Sıradaki kafile",
+      "cta": "Turu incele",
+      "empty": "Yeni tarihleri yakında açıyoruz. Haber almak için WhatsApp'tan yazabilirsiniz."
+    },
+    "whatsapp": "WhatsApp'tan yazın"
   },
   "announcement": {
-    "text": "24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim.",
-    "link": "Kampanya koşulları",
     "dismiss": "Kampanya şeridini kapat"
   },
   "whatsapp": {
@@ -70,18 +130,18 @@
     "defaultMessage": "Merhaba, umre turlarınız hakkında bilgi almak istiyorum."
   },
   "footer": {
-    "about": "Mekke ve Medine'ye rehberli umre yolculukları. Pendik, İstanbul.",
+    "about": "Pendik’ten Medine ve Mekke’ye rehberli umre yolculukları.",
     "tours": "Turlar",
     "company": "Kurumsal",
     "contact": "İletişim",
-    "upcoming": "Tur takvimi",
+    "upcoming": "Tur tarihleri",
     "guides": "Bilgi Merkezi",
     "faq": "Sıkça sorulan sorular",
     "aboutUs": "Hakkımızda",
     "lookup": "Rezervasyon sorgula",
     "hours": "Her gün {{opens}}–{{closes}}",
     "tursab": "TÜRSAB belge no: {{number}}",
-    "tursabPending": "TÜRSAB belge no: eklenecek",
+    "tursabPending": "TÜRSAB belge no: yakında eklenecek",
     "rights": "© {{year}} Seyr-i Harem Turizm. Tüm hakları saklıdır.",
     "legal": "Yasal",
     "privacy": "Gizlilik",
@@ -90,7 +150,21 @@
     "instagram": "Instagram",
     "credits": "Fotoğraf kaynakları",
     "creditsIntro": "Fotoğraflar Wikimedia Commons üzerinden, belirtilen lisanslarla kullanılmıştır.",
-    "creditItem": "{{alt}}: {{author}}, {{license}}"
+    "creditItem": "{{alt}}: {{author}}, {{license}}",
+    "cookiePolicy": "Çerez politikası",
+    "cookiePreferences": "Çerez tercihleri",
+    "social": "Bizi takip edin",
+    "socialNames": {
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "facebook": "Facebook"
+    },
+    "groupRequest": "Grup umre talebi",
+    "team": "Ekibimiz",
+    "preparation": "Umre hazırlık listesi",
+    "assurance": "Seyahat güvencesi",
+    "gallery": "Galeri"
   },
   "photos": {
     "heroKaaba": "Hac mevsiminde Kâbe ve etrafında tavaf eden kalabalık",
@@ -99,13 +173,31 @@
     "heroGreenDome": "Mescid-i Nebevi’nin Yeşil Kubbesi ve minareleri",
     "stepChoose": "Mescid-i Haram avlusunda Kâbe ve saat kulesi",
     "stepPlan": "Kâbe örtüsü (kisve) üzerindeki altın işlemeler",
-    "stepPrepare": "Mescid-i Nebevi’nin açık şemsiyeleri",
-    "stepJourney": "Kâbe’nin çevresinde tavaf eden hacılar",
     "stepReturn": "Mescid-i Nebevi’nin kemerli girişinde ziyaretçiler",
     "packageEconomy": "Mescid-i Haram’da Kâbe ve kalabalık",
     "packageComfort": "Mescid-i Nebevi, Yeşil Kubbe geniş açı",
     "packagePremium": "Kâbe kapısı ve kisve yakın plan",
     "vuslatNabawiNight": "Gece ışıklar altında Mescid-i Nebevi, Yeşil Kubbe ve minareler",
-    "trustKaabaNight": "Gece Kâbe avlusunda ihramlı hacılar ve aileler, arkada saat kulesi"
+    "trustKaabaNight": "Gece Kâbe avlusunda ihramlı hacılar ve aileler, arkada saat kulesi",
+    "guestQuba": "Medine’de beyaz minareleriyle Kuba Mescidi ve avludaki ziyaretçiler",
+    "guestUhud": "Medine’de Uhud Dağı ve önündeki meydan",
+    "guestJabalNur": "Mekke’de Hira Mağarası’nın bulunduğu Nur Dağı",
+    "guestNabawiInterior": "Mescid-i Nebevi’nin çizgili kemerleri ve içerisi",
+    "guestTawafNight": "Gece Mescid-i Haram’da Kâbe’nin çevresinde tavaf eden kalabalık",
+    "guestQubaWalkway": "Kuba Mescidi’nin duvarı boyunca yürüyen ihramlı bir ziyaretçi"
+  },
+  "consent": {
+    "title": "Çerez bildirimi",
+    "body": "Gerekli çerezler her zaman açık. Harita gibi dış içerikleri yalnızca onayınızla yükleriz.",
+    "policy": "Ayrıntılar",
+    "accept": "Kabul et",
+    "reject": "Reddet"
+  },
+  "lightbox": {
+    "label": "Fotoğraf görüntüleyici",
+    "position": "{{current}} / {{total}}",
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf",
+    "credit": "Fotoğraf: {{author}}, {{license}}"
   }
 }

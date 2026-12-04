@@ -1,5 +1,5 @@
 {
-  "lead": "Hac ve umrenin adımlarını, ihramı ve yolculuk öncesi hazırlıkları sade bir dille anlatan yazılar.",
+  "lead": "Hac ve umrenin adımlarını, ihramı ve yola çıkmadan önce yapılacakları sade bir dille anlattık.",
   "filter": "Konu",
   "all": "Tümü",
   "categories": {
@@ -8,11 +8,114 @@
     "ihram": "İhram"
   },
   "minutes": "{{count}} dk okuma",
-  "back": "Bilgi Merkezi",
   "related": "İlgili yazılar",
   "cta": {
-    "title": "Yolculuğa hazır mısınız?",
-    "body": "Yaklaşan umre turlarını takvimde görün, size uyan tarihi seçin.",
-    "button": "Tur takvimini aç"
+    "title": "Yola çıkmaya hazır mısınız?",
+    "body": "Yaklaşan turlara bakın, size uyan tarihi seçin.",
+    "button": "Turlara bakın"
+  },
+  "preparation": {
+    "lead": "Yola çıkmadan önce hazırlamanız gerekenleri tek listede topladık. İşaretledikleriniz bu tarayıcıda kalır; isterseniz yazdırıp bavulun yanına koyun.",
+    "reviewNote": "Taslak: Liste firmamızın onayıyla son hâlini alacak. Vize ve aşı şartları dönemden döneme değişebildiği için kayıt sırasında güncel durumu ayrıca bildiriyoruz.",
+    "print": "Listeyi yazdır",
+    "saved": "İşaretleriniz bu cihazda saklanır.",
+    "progress": "{{done}}/{{total}} hazır",
+    "groups": {
+      "documents": {
+        "title": "Evraklar",
+        "items": {
+          "passport": {
+            "label": "Pasaport",
+            "note": "Dönüş tarihinden sonra en az 6 ay geçerli olmalı. Süresi yetmiyorsa yenilemeyi kayıttan önce başlatın."
+          },
+          "photos": {
+            "label": "Vesikalık fotoğraf",
+            "note": "Beyaz fonlu, yakın tarihli; vize başvurusu için bizden istenen sayıda."
+          },
+          "idCard": {
+            "label": "Kimlik kartı",
+            "note": "Yolculukta pasaportun yanında taşıyın."
+          },
+          "vaccine": {
+            "label": "Menenjit aşısı ve aşı kartı",
+            "note": "Vize için istenir; güncel şartı kayıt sırasında söylüyoruz."
+          },
+          "health": {
+            "label": "İlaç listesi ve doktor raporu",
+            "note": "Düzenli ilaç kullanıyorsanız ilaçların adını ve dozunu yazılı taşıyın."
+          },
+          "emergency": {
+            "label": "Acil durumda aranacak kişi",
+            "note": "Bir yakınınızın telefonunu kafile başkanına da verin."
+          }
+        }
+      },
+      "luggage": {
+        "title": "Bavul",
+        "items": {
+          "ihram": {
+            "label": "İhram ve ihram kemeri",
+            "note": "Erkekler için iki parça; yedek bir takım işinizi kolaylaştırır."
+          },
+          "shoes": {
+            "label": "Rahat terlik ya da sandalet",
+            "note": "Gün içinde çok yürünür; yeni ayakkabıyı yolda denemeyin."
+          },
+          "shoeBag": {
+            "label": "Ayakkabı torbası",
+            "note": "Mescitlerde ayakkabıyı yanınızda taşımak için."
+          },
+          "medicine": {
+            "label": "Düzenli ilaçlar",
+            "note": "Yolculuk süresince yetecek kadar, el bagajında."
+          },
+          "unscented": {
+            "label": "Kokusuz sabun ve krem",
+            "note": "İhramlıyken kokulu ürün kullanılmaz."
+          },
+          "clothes": {
+            "label": "Hafif kıyafet ve ince bir hırka",
+            "note": "Gündüz sıcak; otel ve mescit içleri klimalı olabilir."
+          },
+          "adapter": {
+            "label": "Şarj aleti ve priz adaptörü",
+            "note": "Suudi Arabistan’da çoğunlukla üç uçlu (G tipi) priz kullanılır."
+          },
+          "bottle": {
+            "label": "Küçük su matarası",
+            "note": "Zemzem doldurmak ve yürürken su içmek için."
+          },
+          "beltBag": {
+            "label": "Bel çantası",
+            "note": "Pasaport, telefon ve para için; tavafta elleriniz serbest kalır."
+          }
+        }
+      }
+    },
+    "timelineTitle": "Yola çıkmadan önce",
+    "timeline": {
+      "day60": {
+        "when": "60 gün kala",
+        "what": "Pasaportunuzun süresine bakın, kaydınızı yapıp peşinatı ödeyin."
+      },
+      "day30": {
+        "when": "30 gün kala",
+        "what": "Vize için istenen evrakları teslim edin, aşınızı olun."
+      },
+      "day7": {
+        "when": "7 gün kala",
+        "what": "Bavulu bu listeyle hazırlayın, kafile bilgilendirme toplantısına katılın."
+      },
+      "day0": {
+        "when": "Yola çıkış günü",
+        "what": "Havalimanında kafile başkanının söylediği saatte buluşma noktasında olun."
+      }
+    },
+    "relatedTitle": "İlgili yazılar",
+    "related": {
+      "umre-icin-hazirliklar": "Umre için hazırlıklar",
+      "ihram-nedir": "İhram nedir?",
+      "ihramin-yasaklari": "İhramın yasakları"
+    }
   }
 }

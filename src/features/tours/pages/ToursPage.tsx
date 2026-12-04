@@ -6,7 +6,7 @@ import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { cn } from '@/shared/lib/cn'
 import { monthKey as toMonthKey, todayISO } from '@/shared/lib/date'
 import { useLocalizedHref } from '@/shared/routing'
-import { Button, Container, Sheet } from '@/shared/ui'
+import { Button, Container, QueryError, Sheet } from '@/shared/ui'
 import {
   parseSearch,
   searchToQuery,
@@ -18,6 +18,7 @@ import { monthsWithTours, upcomingTours } from '../model/upcoming'
 import { AvailabilityCalendar } from '../ui/AvailabilityCalendar'
 import { PackagesView } from '../ui/PackagesView'
 import { TourSearchForm } from '../ui/TourSearchForm'
+import { NotifyDatesForm } from '../ui/NotifyDatesForm'
 import { ToursList } from '../ui/ToursList'
 import { TourSummary } from '../ui/TourSummary'
 
@@ -27,7 +28,7 @@ export function ToursPage() {
   const navigate = useNavigate()
   const localizedHref = useLocalizedHref()
   const search = parseSearch(params)
-  const { data, isPending } = useToursQuery()
+  const { data, isPending, isError, refetch } = useToursQuery()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
   const isDesktop = useMediaQuery('(min-width: 1024px)')
@@ -114,7 +115,9 @@ export function ToursPage() {
         ))}
       </fieldset>
 
-      {search.by === 'package' ? (
+      {isError ? (
+        <QueryError onRetry={() => void refetch()} className="mt-10" />
+      ) : search.by === 'package' ? (
         <div className="mt-10">
           <PackagesView tours={upcoming} />
         </div>
@@ -198,11 +201,16 @@ export function ToursPage() {
 function EmptyState({ onClear }: { onClear: () => void }) {
   const { t } = useTranslation('tours')
   return (
-    <div className="rounded-xl border border-dashed border-border p-10 text-center">
+    <div className="rounded-xl border border-dashed border-border p-6 text-center md:p-10">
       <p>{t('page.noTours')}</p>
       <Button variant="outline" className="mt-4" onClick={onClear}>
         {t('page.clearFilters')}
       </Button>
+      <div className="mx-auto mt-10 max-w-2xl border-t border-border pt-8">
+        <h2 className="text-2xl">{t('page.notifyTitle')}</h2>
+        <p className="mt-2 text-ink-muted">{t('page.notifyLead')}</p>
+        <NotifyDatesForm className="mt-6" />
+      </div>
     </div>
   )
 }

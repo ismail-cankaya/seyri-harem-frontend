@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /hesabim
+Disallow: /rezervasyon/
+Disallow: /rezervasyon-sorgula
+
+Sitemap: https://seyriharemturizm.com/sitemap.xml

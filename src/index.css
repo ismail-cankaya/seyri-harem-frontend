@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/geist';
 @import './styles/tokens.css';
+@import 'lenis/dist/lenis.css';
 
 @theme inline {
   --color-bg: var(--sh-bg);
@@ -45,6 +46,9 @@
   /* Hero: slow pull-back from close up (Ken Burns) and caption entrance */
   --animate-kenburns: kenburns 9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* Site menu panel dropping from under the header */
+  --animate-menu-in: menu-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.22s ease-out both;
 
   @keyframes kenburns {
     from {
@@ -52,6 +56,21 @@
     }
     to {
       transform: scale(1);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
     }
   }
   @keyframes rise {

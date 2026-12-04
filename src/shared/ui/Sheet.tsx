@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
+import { lockScroll } from '@/shared/lib/smoothScroll'
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -33,8 +34,7 @@ export function Sheet({
     const previouslyFocused = document.activeElement as HTMLElement | null
     const panel = panelRef.current
     panel?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -59,7 +59,7 @@ export function Sheet({
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = overflow
+      unlock()
       previouslyFocused?.focus()
     }
   }, [open, onClose])

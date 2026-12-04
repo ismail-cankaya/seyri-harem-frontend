@@ -1,4 +1,5 @@
-import { site } from '@/shared/config/site'
+import { site, socialLinks } from '@/shared/config/site'
+import { href, type RouteKey, type RouteParams } from '@/shared/routing'
 
 /** schema.org TravelAgency for the whole site (rendered on the home page). */
 export function travelAgencyJsonLd() {
@@ -7,6 +8,11 @@ export function travelAgencyJsonLd() {
     '@type': 'TravelAgency',
     name: site.legalName,
     url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/brand/logo.png`,
+    },
+    image: `${site.url}/og/default.jpg`,
     telephone: site.phone.e164,
     email: site.email,
     address: {
@@ -17,7 +23,57 @@ export function travelAgencyJsonLd() {
       addressCountry: site.address.country,
     },
     openingHours: `Mo-Su ${site.hours.opens}-${site.hours.closes}`,
-    sameAs: [site.social.instagram],
+    sameAs: socialLinks().map((link) => link.url),
+  }
+}
+
+/** Breadcrumb trail; `url` is absolute. The last item is the current page. */
+export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  }
+}
+
+/** A visible breadcrumb trail as schema items; the last crumb is the page at `currentPath`. */
+export function crumbsToSchema(
+  items: Array<{ label: string; to?: RouteKey; params?: RouteParams }>,
+  currentPath: string,
+) {
+  return items.map((crumb, index) => ({
+    name: crumb.label,
+    url: `${site.url}${index === items.length - 1 || !crumb.to ? currentPath : href(crumb.to, crumb.params)}`,
+  }))
+}
+
+/** A guide article in Bilgi Merkezi. */
+export function articleJsonLd(article: {
+  headline: string
+  description: string
+  url: string
+  section: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.headline,
+    description: article.description,
+    articleSection: article.section,
+    inLanguage: 'tr-TR',
+    mainEntityOfPage: article.url,
+    image: `${site.url}/og/default.jpg`,
+    author: { '@type': 'Organization', name: site.legalName, url: site.url },
+    publisher: {
+      '@type': 'Organization',
+      name: site.legalName,
+      logo: { '@type': 'ImageObject', url: `${site.url}/brand/logo.png` },
+    },
   }
 }
 

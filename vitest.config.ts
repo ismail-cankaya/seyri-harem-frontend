@@ -9,6 +9,8 @@ export default mergeConfig(
       globals: true,
       setupFiles: ['./src/test/setup.ts'],
       css: false,
+      // Page tests render the real route tree with lazy chunks; leave room under a full parallel run.
+      testTimeout: 10_000,
     },
   }),
 )

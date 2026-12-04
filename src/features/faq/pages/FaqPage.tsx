@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useFaqsQuery } from '@/entities/api'
 import type { FaqCategory } from '@/entities/content'
 import { whatsappHref } from '@/shared/config/site'
+import { LocalizedLink } from '@/shared/routing'
 import { Accordion, buttonClasses, Container } from '@/shared/ui'
 import { faqPageJsonLd, PageMeta } from '@/shared/seo'
 
@@ -36,9 +37,20 @@ export function FaqPage() {
                 aria-labelledby={`${id}-title`}
                 className="grid scroll-mt-28 gap-6 lg:grid-cols-12"
               >
-                <h2 id={`${id}-title`} className="text-2xl lg:col-span-4">
-                  {t(`faq.categories.${category}`)}
-                </h2>
+                <div className="lg:col-span-4">
+                  <h2 id={`${id}-title`} className="text-2xl">
+                    {t(`faq.categories.${category}`)}
+                  </h2>
+                  {category === 'payment' && (
+                    <LocalizedLink
+                      to="assurance"
+                      hash={t('assurance.cancellationAnchor')}
+                      className="mt-3 inline-block text-sm text-accent-ink underline underline-offset-4"
+                    >
+                      {t('faq.cancellationLink')}
+                    </LocalizedLink>
+                  )}
+                </div>
                 <Accordion
                   className="lg:col-span-8"
                   items={items.map((faq) => ({

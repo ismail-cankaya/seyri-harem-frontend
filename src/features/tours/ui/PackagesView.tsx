@@ -1,17 +1,23 @@
 import { useTranslation } from 'react-i18next'
 import { usePackagesQuery, type TourWithAvailability } from '@/entities/api'
+import { useScrollToHash } from '@/shared/hooks/useScrollToHash'
+import { QueryError } from '@/shared/ui'
 import { PackageCard } from './PackageCard'
+import { PackageComparison } from './PackageComparison'
 
 const MODES = ['private', 'shared', 'fixed'] as const
 
 /** Tours page, package view: each package with its upcoming dates, then how rooms work. */
 export function PackagesView({ tours }: { tours: TourWithAvailability[] }) {
   const { t } = useTranslation('tours')
-  const { data: packages, isPending } = usePackagesQuery()
+  const { data: packages, isPending, isError, refetch } = usePackagesQuery()
+  useScrollToHash(packages !== undefined)
 
   return (
     <>
-      {isPending ? (
+      {isError ? (
+        <QueryError onRetry={() => void refetch()} />
+      ) : isPending ? (
         <div aria-busy="true" className="grid gap-6 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <div key={i} className="h-[40rem] animate-pulse rounded-xl bg-surface" />
@@ -29,6 +35,10 @@ export function PackagesView({ tours }: { tours: TourWithAvailability[] }) {
             />
           ))}
         </div>
+      )}
+
+      {packages && packages.length > 1 && (
+        <PackageComparison packages={packages} tours={tours} id={t('compare.anchor')} />
       )}
 
       <section aria-labelledby="room-modes" className="mt-16 rounded-xl bg-surface p-6 md:p-10">

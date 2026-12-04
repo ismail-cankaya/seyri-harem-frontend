@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { LeadInput } from '@/entities/lead'
 import type { User } from '@/entities/user'
 import type { CreateBookingInput, RegisterInput } from './client'
 import { api } from './instance'
@@ -18,6 +19,7 @@ export const queryKeys = {
   packages: ['packages'] as const,
   team: ['team'] as const,
   testimonials: ['testimonials'] as const,
+  gallery: ['gallery'] as const,
 }
 
 // Tours
@@ -148,4 +150,14 @@ export function useTeamQuery() {
 
 export function useTestimonialsQuery() {
   return useQuery({ queryKey: queryKeys.testimonials, queryFn: api.listTestimonials })
+}
+
+// Leads
+
+export function useCreateLeadMutation() {
+  return useMutation({ mutationFn: (input: LeadInput) => api.createLead(input) })
+}
+
+export function useGalleryQuery() {
+  return useQuery({ queryKey: queryKeys.gallery, queryFn: api.listGallery })
 }

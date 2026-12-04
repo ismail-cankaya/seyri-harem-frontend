@@ -8,7 +8,7 @@ describe('home slideshow', () => {
     renderRoute('/')
     const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
     expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Beytullah’a ilk bakışınız',
+      'Kâbe’yi ilk gördüğünüz an',
     )
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(within(show).getAllByRole('img')[0]).toHaveAttribute('fetchpriority', 'high')
@@ -23,7 +23,7 @@ describe('home slideshow', () => {
     expect(title()).toHaveTextContent('Efendimiz’in şehrinde')
 
     fireEvent.keyDown(show, { key: 'ArrowLeft' })
-    expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
+    expect(title()).toHaveTextContent('Kâbe’yi ilk gördüğünüz an')
 
     // No progress bars or slide labels under the copy (phase 2 feedback).
     expect(within(show).queryByRole('list')).not.toBeInTheDocument()
@@ -32,9 +32,9 @@ describe('home slideshow', () => {
     await userEvent.click(
       within(show).getByRole('button', { name: i18n.t('home:slideshow.previous') }),
     )
-    expect(title()).toHaveTextContent('Haremeyn’e huzurla')
+    expect(title()).toHaveTextContent('İçiniz rahat gidin')
     await userEvent.click(within(show).getByRole('button', { name: i18n.t('home:slideshow.next') }))
-    expect(title()).toHaveTextContent('Beytullah’a ilk bakışınız')
+    expect(title()).toHaveTextContent('Kâbe’yi ilk gördüğünüz an')
   })
 })
 
@@ -80,28 +80,34 @@ describe('home vuslat intro', () => {
 })
 
 describe('home journey', () => {
-  it('lists the five steps in order', async () => {
+  it('walks the route from istanbul to medina, mecca and home in five stops', async () => {
     renderRoute('/')
     const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
-    const steps = within(section).getAllByRole('listitem')
-    expect(steps).toHaveLength(5)
-    expect(steps[0]).toHaveTextContent('1')
-    expect(steps[4]).toHaveTextContent('Dönüşten sonra')
+    const stops = within(section).getAllByRole('heading', { level: 3 })
+    expect(stops.map((stop) => stop.textContent)).toEqual([
+      'Yerinizi ayırın',
+      'Yola hazırlanın',
+      'Efendimiz’in şehrinde',
+      'Umreniz',
+      'Döndükten sonra',
+    ])
   })
 
-  it('opens one step at a time like an accordion', async () => {
+  it('names the way between the cities', async () => {
     renderRoute('/')
     const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
-    const first = within(section).getByRole('button', { name: /Turunuzu seçin/ })
-    const third = within(section).getByRole('button', { name: /Hazırlık/ })
-    expect(first).toHaveAttribute('aria-expanded', 'true')
-    expect(third).toHaveAttribute('aria-expanded', 'false')
+    expect(within(section).getByText('İstanbul’dan Medine’ye uçuş')).toBeInTheDocument()
+    expect(within(section).getByText(/Zülhuleyfe’de ihrama girip/)).toBeInTheDocument()
+    expect(within(section).getByText(/Cidde’den İstanbul’a uçuş/)).toBeInTheDocument()
+  })
 
-    third.focus()
-    await userEvent.keyboard('{Enter}')
-    expect(third).toHaveAttribute('aria-expanded', 'true')
-    expect(first).toHaveAttribute('aria-expanded', 'false')
-    expect(within(section).getByText(/vize evrakı/)).toBeVisible()
+  it('links to the tour dates', async () => {
+    renderRoute('/')
+    const section = await screen.findByRole('region', { name: i18n.t('home:journey.title') })
+    expect(within(section).getByRole('link', { name: i18n.t('home:journey.cta') })).toHaveAttribute(
+      'href',
+      '/umre-turlari',
+    )
   })
 })
 
@@ -127,9 +133,18 @@ describe('home sections', () => {
     ).toBeInTheDocument()
   })
 
-  it('labels placeholder testimonials as samples', async () => {
+  it('shows six guest stories, labelled as samples with representative photos', async () => {
     renderRoute('/')
-    expect(await screen.findByText(i18n.t('home:testimonials.placeholderNote'))).toBeInTheDocument()
+    const section = await screen.findByRole('region', { name: i18n.t('home:testimonials.title') })
+    await within(section).findByText(/İlk umremdi/)
+    expect(within(section).getAllByRole('figure')).toHaveLength(6)
+    expect(
+      within(section).getAllByText(i18n.t('domain:testimonial.representativePhoto')),
+    ).toHaveLength(6)
+    expect(within(section).getByText(i18n.t('home:testimonials.placeholder'))).toBeInTheDocument()
+    expect(
+      within(section).getByText(i18n.t('home:testimonials.placeholderNote')),
+    ).toBeInTheDocument()
   })
 
   it('previews four questions and links to the faq page', async () => {
@@ -157,7 +172,7 @@ describe('home slideshow autoplay', () => {
       renderRoute('/')
       const show = await screen.findByRole('region', { name: i18n.t('home:slideshow.label') })
       expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
-        'Beytullah’a ilk bakışınız',
+        'Kâbe’yi ilk gördüğünüz an',
       )
       await act(() => vi.advanceTimersByTimeAsync(7000))
       expect(within(show).getByRole('heading', { level: 1 })).toHaveTextContent(
@@ -166,5 +181,12 @@ describe('home slideshow autoplay', () => {
     } finally {
       vi.useFakeTimers({ toFake: ['Date'], now: today })
     }
+  })
+
+  it('links the trust facts to the travel assurance page', async () => {
+    renderRoute('/')
+    expect(
+      await screen.findByRole('link', { name: i18n.t('home:trust.assurance') }),
+    ).toHaveAttribute('href', '/seyahat-guvencesi')
   })
 })

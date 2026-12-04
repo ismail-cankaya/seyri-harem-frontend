@@ -1,5 +1,6 @@
 import type {
   Faq,
+  GalleryAlbum,
   Guide,
   PackageInfo,
   SiteSettings,
@@ -8,7 +9,11 @@ import type {
 } from '@/entities/content'
 
 export const settings: SiteSettings = {
-  announcement: null,
+  announcement: {
+    id: 'genc-ogrenci-yeni-evli-2026',
+    text: '24 yaş altı gençlere, öğrencilere ve yeni evlilere kişi başı 50 $ indirim var.',
+    link: { label: 'Kampanya koşulları', to: 'faq', hash: 'kampanya' },
+  },
   holdHours: 48,
   paymentMethods: { whatsapp: true, bankTransfer: false, online: false },
 }
@@ -16,6 +21,7 @@ export const settings: SiteSettings = {
 export const faqs: Faq[] = [
   {
     id: 'price-includes',
+    onTours: true,
     category: 'general',
     question: 'Fiyata neler dahil?',
     answer:
@@ -26,21 +32,23 @@ export const faqs: Faq[] = [
     category: 'payment',
     question: 'Ödemeyi nasıl yapıyorum?',
     answer:
-      'Rezervasyonunuzu tamamladığınızda bir referans kodu alırsınız. Bu kodla WhatsApp’tan bize yazdığınızda ödeme seçeneklerini birlikte netleştiririz. Toplam tutarın %50’si peşinat olarak alınır, kalan tutar vade farksız 3 taksitte ödenir.',
+      'Rezervasyonu bitirince bir referans kodu alırsınız. Bu kodla WhatsApp’tan yazın, ödemeyi birlikte planlayalım. Toplam tutarın %50’si peşinat, kalanı vade farksız 3 taksit.',
   },
   {
     id: 'hold',
+    onTours: true,
     category: 'payment',
     question: 'Rezervasyonum ne kadar süre tutulur?',
     answer:
-      'Ödeme bekleyen rezervasyonlar 48 saat boyunca sizin adınıza ayrılır. Bu süre içinde peşinat alınmazsa yerler yeniden satışa açılır. Ek süreye ihtiyacınız olursa WhatsApp’tan yazmanız yeterli.',
+      'Yerlerinizi 48 saat sizin adınıza tutuyoruz. Bu sürede peşinat gelmezse yerler yeniden satışa açılıyor. Biraz daha zamana ihtiyacınız varsa WhatsApp’tan yazmanız yeterli.',
   },
   {
     id: 'shared-room',
+    onTours: true,
     category: 'travel',
     question: 'Paylaşımlı oda ne demek?',
     answer:
-      'Paylaşımlı odada kişi başı yatak satın alırsınız; odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız. Aile olarak ya da yalnızca kendi grubunuzla kalmak isterseniz odanın tamamını özel oda olarak seçebilirsiniz.',
+      'Paylaşımlı odada kişi başı yatak alırsınız, odayı aynı cinsiyetten diğer misafirlerimizle paylaşırsınız. Ailenizle ya da sadece kendi grubunuzla kalmak isterseniz odanın tamamını özel oda olarak seçebilirsiniz.',
   },
   {
     id: 'passport',
@@ -54,7 +62,7 @@ export const faqs: Faq[] = [
     category: 'documents',
     question: 'Vize işlemlerini kim yapıyor?',
     answer:
-      'Umre vizesi işlemlerini biz yürütüyoruz. Sizden pasaportunuzun fotoğrafı ve vesikalık fotoğraf istememiz yeterli olur.',
+      'Vize işlerini biz hallediyoruz. Sizden sadece pasaportunuzun fotoğrafını ve bir vesikalık istiyoruz.',
   },
   {
     id: 'children',
@@ -65,6 +73,7 @@ export const faqs: Faq[] = [
   },
   {
     id: 'hotel-distance',
+    onTours: true,
     category: 'travel',
     question: 'Oteller Harem’e ne kadar uzaklıkta?',
     answer:
@@ -79,10 +88,35 @@ export const faqs: Faq[] = [
   },
   {
     id: 'cancel',
+    onTours: true,
     category: 'payment',
     question: 'Rezervasyonumu iptal edebilir miyim?',
     answer:
-      'İptal koşulları mesafeli satış sözleşmesinde yer alır. Kalkıştan önceki süreye göre iade oranları değişir; ayrıntılar için bize WhatsApp’tan ulaşabilirsiniz.',
+      'Edebilirsiniz. İade oranı, kalkışa ne kadar süre kaldığına göre değişiyor; ayrıntılar mesafeli satış sözleşmesinde. Sormak isterseniz WhatsApp’tan yazın.',
+  },
+  {
+    id: 'economy-walk',
+    category: 'travel',
+    packageTiers: ['economy'],
+    question: 'Ekonomik pakette otelden Harem’e nasıl gidiliyor?',
+    answer:
+      'Ekonomik paketteki oteller Harem’e yürüme mesafesindedir. Tur sayfasında her otelin Harem’e uzaklığını ve yürüme süresini görebilirsiniz; yürümekte zorlanan misafirlerimiz için kayıt sırasında birlikte çözüm ararız.',
+  },
+  {
+    id: 'comfort-meals',
+    category: 'travel',
+    packageTiers: ['comfort', 'premium'],
+    question: 'Yemekler nasıl veriliyor?',
+    answer:
+      'Konfor ve premium paketlerde otelde sabah kahvaltısı ve akşam yemeği açık büfe verilir. Özel bir beslenme ihtiyacınız varsa kayıt sırasında söyleyin, otele önceden iletelim.',
+  },
+  {
+    id: 'premium-view',
+    category: 'travel',
+    packageTiers: ['premium'],
+    question: 'Harem manzaralı oda garanti mi?',
+    answer:
+      'Harem cepheli otellerde manzaralı oda sayısı sınırlıdır ve otelin onayına bağlıdır. Manzaralı oda isterseniz kayıt sırasında söyleyin; kesinleşip kesinleşmediğini size ayrıca bildiririz.',
   },
 ]
 
@@ -266,19 +300,40 @@ export const packages: PackageInfo[] = [
 /** Placeholders until the client names the guides (docs/roadmap.md: open items). */
 export const team: TeamMember[] = [
   {
+    slug: 'rehber-hoca-1',
     name: 'Rehber hoca adı',
-    role: 'Rehber hoca',
-    bio: 'Rehber hocamızın tanıtım metni ve fotoğrafı buraya gelecek.',
+    role: 'hoca',
+    bio: 'Hocamızın kısa tanıtımı buraya gelecek: nerede eğitim aldığı, kaç yıldır kafilelere eşlik ettiği, ziyaretlerde neleri anlattığı.',
+    languages: ['Türkçe', 'Arapça'],
+    groupsLed: null,
+    placeholder: true,
   },
   {
+    slug: 'rehber-hoca-2',
     name: 'Rehber hoca adı',
-    role: 'Rehber hoca',
-    bio: 'Rehber hocamızın tanıtım metni ve fotoğrafı buraya gelecek.',
+    role: 'hoca',
+    bio: 'Hocamızın kısa tanıtımı buraya gelecek: nerede eğitim aldığı, kaç yıldır kafilelere eşlik ettiği, ziyaretlerde neleri anlattığı.',
+    languages: ['Türkçe', 'Arapça'],
+    groupsLed: null,
+    placeholder: true,
   },
   {
+    slug: 'kafile-baskani',
     name: 'Kafile başkanı adı',
-    role: 'Kafile başkanı',
-    bio: 'Kafile başkanımızın tanıtım metni ve fotoğrafı buraya gelecek.',
+    role: 'groupLeader',
+    bio: 'Kafile başkanımızın kısa tanıtımı buraya gelecek: yolculuk boyunca hangi işleri üstlendiği ve misafirlerin ona nasıl ulaşacağı.',
+    languages: ['Türkçe'],
+    groupsLed: null,
+    placeholder: true,
+  },
+  {
+    slug: 'yerel-rehber',
+    name: 'Yerel rehber adı',
+    role: 'localGuide',
+    bio: 'Medine ve Mekke’de kafileyi karşılayan yerel rehberimizin tanıtımı buraya gelecek.',
+    languages: ['Türkçe', 'Arapça'],
+    groupsLed: null,
+    placeholder: true,
   },
 ]
 
@@ -286,27 +341,112 @@ export const team: TeamMember[] = [
 export const testimonials: Testimonial[] = [
   {
     id: 't1',
-    name: 'Misafir adı',
+    name: 'Ayşe K.',
     city: 'İstanbul',
     tourTitle: 'Kasım Umresi 2026',
+    packageTier: 'economy',
+    photo: 'guestQuba',
     quote:
-      'Misafirimizin yolculuğa dair kendi cümleleriyle anlattığı yorum buraya gelecek. Instagram’daki “Misafirlerimiz” öne çıkanından izinle derlenecek.',
+      'İlk umremdi, açıkçası çok tedirgindim. Daha yola çıkmadan seminerde her şeyi tek tek anlattılar. Medine’de Kuba Mescidi’ne yürüdüğümüz o sabahı hiç unutmuyorum. Hocamız hep yanımızdaydı, bir an bile kendimi yalnız hissetmedim.',
     placeholder: true,
   },
   {
     id: 't2',
-    name: 'Misafir adı',
-    city: 'Kocaeli',
+    name: 'Hasan T.',
+    city: 'Bursa',
     tourTitle: 'Ekim Umresi 2026',
-    quote: 'İkinci misafir yorumu için yer tutucu metin. Gerçek ad ve izinle yayımlanacak.',
+    packageTier: 'comfort',
+    photo: 'guestNabawiInterior',
+    quote:
+      'Annemle babamı ilk kez götürdüm. Babam yürümekte zorlanıyor; otelin Harem’e yakın olması ve tekerlekli sandalyeyi önceden ayarlamaları işimizi çok kolaylaştırdı. Ravza’da babamın gözlerinin dolduğunu görmek bana yetti.',
     placeholder: true,
   },
   {
     id: 't3',
-    name: 'Misafir adı',
-    city: 'Bursa',
-    tourTitle: 'Ramazan Umresi 2026',
-    quote: 'Üçüncü misafir yorumu için yer tutucu metin. Gerçek ad ve izinle yayımlanacak.',
+    name: 'Zeynep ve Emre A.',
+    city: 'Ankara',
+    tourTitle: 'Ekim Umresi 2026',
+    packageTier: 'comfort',
+    photo: 'guestJabalNur',
+    quote:
+      'Evlendikten sonraki ilk yolculuğumuz umre olsun istedik. Yeni evlilere indirim olması da güzel sürpriz oldu. Nur Dağı’na çıktığımız gün ikimiz için de çok özeldi.',
     placeholder: true,
+  },
+  {
+    id: 't4',
+    name: 'Selim Y.',
+    city: 'Kocaeli',
+    tourTitle: 'Eylül Umresi 2026',
+    packageTier: 'economy',
+    photo: 'guestTawafNight',
+    quote:
+      'Gece tavafına çıktığımızda Harem bambaşkaydı. Program dolu ama yorucu değildi, dinlenmeye de vakit kaldı. İnşallah bir dahaki sefere yine sizinle.',
+    placeholder: true,
+  },
+  {
+    id: 't5',
+    name: 'Hatice B.',
+    city: 'Sakarya',
+    tourTitle: 'Ramazan Umresi 2026',
+    packageTier: 'premium',
+    photo: 'guestUhud',
+    quote:
+      'Üç çocukla gitmek gözümüzü korkutuyordu. Aile odası çok rahattı. Uhud’da hocamız anlatırken çocuklar bile can kulağıyla dinledi, dönüşte hâlâ soruyorlardı.',
+    placeholder: true,
+  },
+  {
+    id: 't6',
+    name: 'Osman Ç.',
+    city: 'İstanbul',
+    tourTitle: 'Şubat Umresi 2026',
+    packageTier: 'comfort',
+    photo: 'guestQubaWalkway',
+    quote:
+      'Tek başıma gittim, paylaşımlı oda aldım. Oda arkadaşlarımla hâlâ görüşüyoruz. Ödemeyi WhatsApp’tan konuşup taksitlendirdik, sonradan hiçbir sürpriz çıkmadı.',
+    placeholder: true,
+  },
+]
+
+/**
+ * Gallery albums by place. Licensed Commons photos (shared/config/photos) stand in until the
+ * client's archive of their own groups arrives; then albums per group (month and year) follow.
+ */
+export const gallery: GalleryAlbum[] = [
+  {
+    slug: 'medine',
+    title: 'Medine',
+    summary: 'Mescid-i Nebevi’nin avlusu, Yeşil Kubbe ve gece ışıkları.',
+    photos: [
+      'heroNabawiCourtyard',
+      'heroGreenDome',
+      'vuslatNabawiNight',
+      'guestNabawiInterior',
+      'stepReturn',
+      'packageComfort',
+    ],
+    representative: true,
+  },
+  {
+    slug: 'mekke',
+    title: 'Mekke',
+    summary: 'Kâbe, Mescid-i Haram’ın avlusu ve gece tavafı.',
+    photos: [
+      'heroKaaba',
+      'heroHaramAerial',
+      'stepChoose',
+      'trustKaabaNight',
+      'guestTawafNight',
+      'stepPlan',
+      'packagePremium',
+      'packageEconomy',
+    ],
+    representative: true,
+  },
+  {
+    slug: 'ziyaretler',
+    title: 'Ziyaretler',
+    summary: 'Kuba Mescidi, Uhud Dağı ve Hira Mağarası’nın bulunduğu Nur Dağı.',
+    photos: ['guestQuba', 'guestQubaWalkway', 'guestUhud', 'guestJabalNur'],
+    representative: true,
   },
 ]

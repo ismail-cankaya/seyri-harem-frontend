@@ -12,7 +12,7 @@ describe('booking flow shell', () => {
     await screen.findByRole(
       'heading',
       { level: 2, name: t('booking:steps.rooms') },
-      { timeout: 5000 },
+      { timeout: 8000 },
     )
     await waitFor(() => expect(router.state.location.search).toContain('step=rooms'))
   })

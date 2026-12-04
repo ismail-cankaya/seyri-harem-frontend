@@ -10,7 +10,7 @@ import {
 } from '@/entities/booking'
 import { formatDate, formatDateRange } from '@/shared/lib/date'
 import { formatTrMobile } from '@/shared/lib/phone'
-import { useLocalizedHref } from '@/shared/routing'
+import { LocalizedLink, useLocalizedHref } from '@/shared/routing'
 import { Button } from '@/shared/ui'
 import type { ContactValues } from '../../model/contact'
 import type { Step } from '../../model/draft'
@@ -94,7 +94,17 @@ export function ReviewStep({
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="max-w-2xl text-ink-muted">{t('review.intro')}</p>
+      <p className="max-w-2xl text-ink-muted">
+        {t('review.intro')}{' '}
+        <LocalizedLink
+          to="assurance"
+          hash={t('review.cancellationAnchor')}
+          target="_blank"
+          className="underline underline-offset-4"
+        >
+          {t('review.cancellation')}
+        </LocalizedLink>
+      </p>
       <dl className="m-0 border-t border-border">
         <Row title={t('review.tour')}>
           <p>{tour.title}</p>

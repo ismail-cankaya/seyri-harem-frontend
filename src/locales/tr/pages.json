@@ -1,6 +1,6 @@
 {
   "faq": {
-    "lead": "Aklınıza takılan bir soru burada yoksa WhatsApp'tan yazın; mesai saatleri içinde yanıtlıyoruz.",
+    "lead": "Sorunuzun cevabını burada bulamazsanız WhatsApp'tan yazın, gün içinde dönüyoruz.",
     "categories": {
       "general": "Genel",
       "payment": "Ödeme ve iptal",
@@ -15,23 +15,24 @@
       "documents": "belgeler",
       "campaign": "kampanya"
     },
-    "ask": "Sorunuzu WhatsApp'tan sorun"
+    "ask": "Sorunuzu WhatsApp'tan sorun",
+    "cancellationLink": "İptal ve iade koşulları"
   },
   "about": {
-    "lead": "Seyr-i Harem Turizm, İstanbul Pendik'teki ofisinden hacı adaylarını Medine ve Mekke'ye götüren bir umre organizasyon firmasıdır.",
+    "lead": "Biz Seyr-i Harem Turizm'iz. Pendik'teki ofisimizden misafirlerimizi Medine ve Mekke'ye götürüyoruz.",
     "story": [
-      "Hac ve umre, yalnızca bir yolculuk değil; kalbin, ruhun ve niyetin Allah'a yöneldiği bir arınmadır. Bu yolculuğu misafirlerimiz için sade, düzenli ve huzurlu kılmak işimizin özüdür.",
-      "Vize işlemlerinden uçuşa, otelden ziyaret programına kadar her adımı biz planlarız. Medine ve Mekke'de rehber hocalarımız kafilenin başındadır; sorularınızı yerinde cevaplar, ibadetlerinizi rahatça yerine getirmeniz için yol gösterirler."
+      "Umreye giden birinin aklı ibadetinde olsun, uçak saatinde ya da otel odasında değil. Bütün işimiz bu: yolculuğu sade, düzenli ve huzurlu hale getirmek.",
+      "Vizeden uçuşa, otelden ziyaret programına kadar her şeyi biz ayarlıyoruz. Medine'de ve Mekke'de hocalarımız kafilenin başında; ne gördüğünüzü anlatıyor, sorularınızı orada cevaplıyor, ibadetlerinizi rahatça yapmanız için yol gösteriyorlar."
     ],
     "photo": "Fotoğraf: Pendik ofisi ya da kafile uğurlaması (yatay)",
     "factsTitle": "Bilgiler",
     "office": "Ofis",
     "hours": "Çalışma saatleri",
     "license": "Belge",
-    "licensePending": "TÜRSAB belge numarası eklenecek."
+    "licensePending": "TÜRSAB belge numaramızı yakında ekliyoruz."
   },
   "contact": {
-    "lead": "Bize en hızlı WhatsApp'tan ulaşırsınız. Ofisimize gelmek isterseniz önceden aramanız yeterli.",
+    "lead": "Bize en hızlı WhatsApp'tan ulaşırsınız. Ofise gelmek isterseniz önceden bir arayın, çayımız hazır olsun.",
     "phone": "Telefon",
     "whatsapp": "WhatsApp",
     "whatsappCta": "WhatsApp'tan yazın",
@@ -41,7 +42,19 @@
     "hoursValue": "Her gün {{opens}}–{{closes}}",
     "instagram": "Instagram",
     "map": "Seyr-i Harem Turizm ofisinin haritadaki konumu",
-    "directions": "Yol tarifi al"
+    "directions": "Yol tarifi al",
+    "mapConsent": "Harita Google tarafından gösterilir ve çerez bırakır. Yüklemek için izninizi istiyoruz.",
+    "loadMap": "Haritayı yükle",
+    "openMaps": "Google Haritalar’da aç",
+    "formTitle": "Bize yazın",
+    "formLead": "Sorunuzu bırakın, aynı gün içinde telefonla ya da e-postayla dönelim. Acil bir durumda WhatsApp daha hızlı.",
+    "subjects": {
+      "tours": "Tur tarihleri ve fiyatlar",
+      "booking": "Mevcut rezervasyonum",
+      "documents": "Pasaport, vize ve evraklar",
+      "group": "Grup ya da kurum için umre",
+      "other": "Diğer"
+    }
   },
   "legal": {
     "draft": "Taslak: Bu metin, şirketin hukuk danışmanı tarafından hazırlanacak metinle değiştirilecektir. Aşağıdaki başlıklar metnin kapsayacağı konuları gösterir.",
@@ -69,7 +82,88 @@
         "Cayma hakkı ve iptal koşulları",
         "Tur programında değişiklik",
         "Uyuşmazlıkların çözümü"
+      ],
+      "cookiePolicy": [
+        "Çerez nedir",
+        "Kullandığımız gerekli çerezler",
+        "Harita ve dış içerik çerezleri",
+        "Tercihlerinizi nasıl değiştirirsiniz",
+        "Bize nasıl ulaşırsınız"
       ]
+    },
+    "changeCookies": "Çerez tercihlerimi değiştir"
+  },
+  "group": {
+    "lead": "Derneğiniz, cami cemaatiniz, şirketiniz ya da kalabalık bir aile grubu için kendi tarihinizde ayrı bir kafile kuralım. Kişi sayısını ve düşündüğünüz ayı yazın, size özel bir program ve fiyatla dönelim.",
+    "pointsTitle": "Grup kafilesinde neleri birlikte belirliyoruz?",
+    "points": {
+      "dates": {
+        "title": "Tarih ve süre",
+        "body": "Grubunuza uyan ayı ve Medine–Mekke gece sayısını birlikte seçiyoruz."
+      },
+      "rooms": {
+        "title": "Oteller ve oda düzeni",
+        "body": "Paket seviyesine göre oteli, kimin kiminle kalacağını ve oda tiplerini grubunuzla planlıyoruz."
+      },
+      "leader": {
+        "title": "Hoca ve kafile başkanı",
+        "body": "Yolculuk boyunca grubunuzun yanında olacak hocayı ve kafile başkanını önceden tanıştırıyoruz."
+      },
+      "payment": {
+        "title": "Ödeme planı",
+        "body": "Peşinat ve taksitleri grup sorumlusuyla ya da her misafirle ayrı ayrı yürütebiliyoruz."
+      }
+    },
+    "formTitle": "Grup talebi",
+    "formLead": "Bilgileri bırakın, bir iş günü içinde arayıp ayrıntıları konuşalım."
+  },
+  "team": {
+    "lead": "Yola sizinle çıkan, Medine’de ve Mekke’de her gün yanınızda olan insanlar. Gitmeden önce kimin size eşlik edeceğini bilmenizi isteriz.",
+    "placeholderNote": "Örnek: Ekibimizin isimleri, fotoğrafları ve tanıtımları kısa süre içinde eklenecek.",
+    "rolesTitle": "Kim ne yapar?",
+    "roles": {
+      "hoca": "Ziyaretlerde mekânların tarihini anlatır, umrenin her adımını önceden gösterir, ibadetle ilgili sorularınızı orada cevaplar. Tavaf ve sa’y sırasında kafileyle birlikte yürür.",
+      "groupLeader": "Havalimanından dönüşe kadar işlerin yürüdüğünden emin olur: otel odaları, otobüs saatleri, kayıp eşya, hastalık gibi her konuda ilk aradığınız kişidir.",
+      "localGuide": "Kafileyi Suudi Arabistan’da karşılar, otel ve ulaşım işlerini yerinde takip eder, şehir içi ziyaretlerde yolu bilir."
+    },
+    "ctaText": "Kafilede kimin olacağını ya da hocalarımızı tanımak isterseniz bize yazın, anlatalım.",
+    "cta": "WhatsApp’tan sorun"
+  },
+  "assurance": {
+    "lead": "Bir umre yolculuğuna aylar önce para yatırırken neye güvendiğinizi bilmek istersiniz. Bu sayfada belgemizi, sigortayı, ödemelerinizin nasıl kayıt altına alındığını ve iptal koşullarını topladık.",
+    "cancellationAnchor": "iptal-iade",
+    "tursab": {
+      "title": "TÜRSAB belgesi",
+      "body": "Seyr-i Harem Turizm, TÜRSAB’a {{number}} belge numarasıyla kayıtlı bir seyahat acentesidir. Belge numaramızı TÜRSAB’ın sitesinden sorgulayabilirsiniz.",
+      "pending": "TÜRSAB belge numaramızı bu sayfaya ekliyoruz. Numarayı şimdi öğrenmek isterseniz bize yazın ya da arayın."
+    },
+    "insurance": {
+      "title": "Seyahat sağlık sigortası",
+      "body": "Hangi turda seyahat sağlık sigortasının fiyata dahil olduğu, tur sayfasındaki “Fiyata dahil olanlar” listesinde yazar. Dahil olmayan turlarda sigortayı rezervasyon sırasında ek hizmet olarak ekleyebilirsiniz."
+    },
+    "payment": {
+      "title": "Ödemeleriniz",
+      "body": "Rezervasyonunuz bir referans koduyla kaydedilir ve yerleriniz {{hours}} saat sizin adınıza tutulur. Peşinatı ve taksitleri ödedikçe her ödeme bu koda işlenir; rezervasyon durumunuzu referans kodu ve telefonunuzla istediğiniz an sorgulayabilirsiniz."
+    },
+    "cancellation": {
+      "title": "İptal ve iade",
+      "pending": "Taslak: İptal ve iade oranları şirketimizin onayıyla bu bölüme yazılacak. Kesin koşulları rezervasyondan önce telefonda da söylüyoruz.",
+      "items": {
+        "early": "Kalkıştan uzun süre önce yapılan iptaller",
+        "middle": "Kalkışa yakın yapılan iptaller ve kesinti oranı",
+        "late": "Son günlerde yapılan iptaller ve uçak/otel giderleri",
+        "visa": "Vize başvurusu reddedilirse ne olur",
+        "transfer": "Yerinizi bir yakınınıza devretmek"
+      },
+      "contract": "Bağlayıcı koşullar rezervasyonda onayladığınız sözleşmede yer alır:"
     }
+  },
+  "gallery": {
+    "lead": "Gideceğiniz yerleri önceden görmek isteyenler için Medine’den, Mekke’den ve ziyaret noktalarından kareler.",
+    "representativeNote": "Bu sayfadaki fotoğraflar lisanslı temsili fotoğraflardır. Kafilelerimizin kendi fotoğraflarını ekledikçe kafile albümleri burada yer alacak.",
+    "representative": "Temsili fotoğraf",
+    "count": "{{count}} fotoğraf",
+    "open": "Büyüt: {{alt}}",
+    "instagram": "Kafilelerimizden güncel kareler ve videolar Instagram hesabımızda."
   }
 }

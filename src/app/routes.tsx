@@ -4,6 +4,7 @@ import { LOCALES, ROUTE_KEYS, routePattern, type Locale, type RouteKey } from '@
 import { RequireAuth } from './guards/RequireAuth'
 import { SiteLayout } from './layouts/SiteLayout'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { RouteErrorPage } from './pages/RouteErrorPage'
 
 type PageLoader = () => Promise<ComponentType>
 
@@ -16,6 +17,7 @@ const pages: Record<RouteKey, PageLoader> = {
   tours: () => import('@/features/tours').then((m) => m.ToursPage),
   tourDetail: () => import('@/features/tours').then((m) => m.TourDetailPage),
   packages: () => import('@/features/tours').then((m) => m.PackagesRedirect),
+  groupRequest: () => import('@/features/groups').then((m) => m.GroupRequestPage),
   booking: () => import('@/features/booking').then((m) => m.BookingPage),
   bookingConfirmation: () => import('@/features/booking').then((m) => m.BookingConfirmationPage),
   bookingLookup: () => import('@/features/booking').then((m) => m.BookingLookupPage),
@@ -27,12 +29,17 @@ const pages: Record<RouteKey, PageLoader> = {
   accountProfile: () => import('@/features/account').then((m) => m.AccountProfilePage),
   guides: () => import('@/features/guides').then((m) => m.GuidesPage),
   guideDetail: () => import('@/features/guides').then((m) => m.GuideDetailPage),
+  preparation: () => import('@/features/guides').then((m) => m.PreparationPage),
   faq: () => import('@/features/faq').then((m) => m.FaqPage),
   about: () => import('@/features/about').then((m) => m.AboutPage),
+  team: () => import('@/features/team').then((m) => m.TeamPage),
+  gallery: () => import('@/features/gallery').then((m) => m.GalleryPage),
   contact: () => import('@/features/contact').then((m) => m.ContactPage),
+  assurance: () => import('@/features/legal').then((m) => m.AssurancePage),
   privacy: () => import('@/features/legal').then((m) => m.PrivacyPage),
   dataProtection: () => import('@/features/legal').then((m) => m.DataProtectionPage),
   distanceSales: () => import('@/features/legal').then((m) => m.DistanceSalesPage),
+  cookiePolicy: () => import('@/features/legal').then((m) => m.CookiePolicyPage),
 }
 
 /** Pages that need a signed-in user. */
@@ -46,20 +53,30 @@ function route(key: RouteKey, locale: Locale): RouteObject {
   }
 }
 
-/** Public site routes for every enabled locale, built from the localized path table. */
+/**
+ * Public site routes for every enabled locale, built from the localized path table. Page errors
+ * are caught inside the layout so the header and footer stay; the outer boundary covers the
+ * layout itself.
+ */
 export const routes: RouteObject[] = [
   {
     Component: SiteLayout,
+    ErrorBoundary: RouteErrorPage,
     HydrateFallback: () => null,
     children: [
-      ...LOCALES.flatMap((locale) => [
-        ...ROUTE_KEYS.filter((key) => !PROTECTED.has(key)).map((key) => route(key, locale)),
-        {
-          Component: RequireAuth,
-          children: [...PROTECTED].map((key) => route(key, locale)),
-        },
-      ]),
-      { path: '*', Component: NotFoundPage },
+      {
+        ErrorBoundary: RouteErrorPage,
+        children: [
+          ...LOCALES.flatMap((locale) => [
+            ...ROUTE_KEYS.filter((key) => !PROTECTED.has(key)).map((key) => route(key, locale)),
+            {
+              Component: RequireAuth,
+              children: [...PROTECTED].map((key) => route(key, locale)),
+            },
+          ]),
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
     ],
   },
 ]

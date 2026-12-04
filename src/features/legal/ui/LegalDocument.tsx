@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Container } from '@/shared/ui'
 
-type Doc = 'privacy' | 'dataProtection' | 'distanceSales'
+type Doc = 'privacy' | 'dataProtection' | 'distanceSales' | 'cookiePolicy'
 
 /** Placeholder legal page: the outline the lawyer-written text will cover. */
-export function LegalDocument({ doc }: { doc: Doc }) {
+export function LegalDocument({ doc, actions }: { doc: Doc; actions?: ReactNode }) {
   const { t } = useTranslation(['pages', 'common'])
   const sections = t(`legal.sections.${doc}`, { returnObjects: true }) as string[]
 
@@ -16,6 +17,7 @@ export function LegalDocument({ doc }: { doc: Doc }) {
         <p className="mt-8 rounded-sm bg-warning/10 px-4 py-3 text-sm text-warning">
           {t('legal.draft')}
         </p>
+        {actions && <div className="mt-6">{actions}</div>}
         <ol className="mt-10 flex flex-col gap-8">
           {sections.map((title, index) => (
             <li key={title}>

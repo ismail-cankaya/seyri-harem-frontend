@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { PHOTO_KEYS, photos } from '@/shared/config/photos'
-import { site, telHref, whatsappHref } from '@/shared/config/site'
+import { site, socialLinks, telHref, whatsappHref } from '@/shared/config/site'
+import { consentStore } from '@/shared/lib/consent'
 import { LocalizedLink, type RouteKey } from '@/shared/routing'
 import { Container } from '@/shared/ui'
-import { Wordmark } from './Wordmark'
+import { Logo } from './Logo'
 
 /** Copyright year; fixed per page load. */
 const YEAR = new Date().getFullYear()
@@ -33,10 +34,10 @@ export function SiteFooter() {
   const { t } = useTranslation()
 
   return (
-    <footer className="bg-primary text-on-primary">
+    <footer className="bg-primary text-on-primary print:hidden">
       <Container className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          <Wordmark inverse />
+          <Logo inverse className="h-16" />
           <p className="mt-4 max-w-xs leading-relaxed text-on-primary-muted">{t('footer.about')}</p>
           <p className="mt-6 text-sm text-on-primary-muted">
             {site.tursabNumber
@@ -50,14 +51,19 @@ export function SiteFooter() {
             title={t('footer.tours')}
             links={[
               { to: 'tours', label: t('footer.upcoming') },
+              { to: 'groupRequest', label: t('footer.groupRequest') },
               { to: 'bookingLookup', label: t('footer.lookup') },
               { to: 'guides', label: t('footer.guides') },
+              { to: 'preparation', label: t('footer.preparation') },
             ]}
           />
           <LinkColumn
             title={t('footer.company')}
             links={[
               { to: 'about', label: t('footer.aboutUs') },
+              { to: 'team', label: t('footer.team') },
+              { to: 'gallery', label: t('footer.gallery') },
+              { to: 'assurance', label: t('footer.assurance') },
               { to: 'faq', label: t('footer.faq') },
               { to: 'contact', label: t('nav.contact') },
             ]}
@@ -83,14 +89,17 @@ export function SiteFooter() {
           <span className="text-on-primary-muted tabular">
             {t('footer.hours', { opens: site.hours.opens, closes: site.hours.closes })}
           </span>
-          <a
-            href={site.social.instagram}
-            className="hover:text-accent"
-            rel="noreferrer"
-            target="_blank"
-          >
-            {t('footer.instagram')} {site.social.instagramHandle}
-          </a>
+          <ul aria-label={t('footer.social')} className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            {socialLinks().map(({ network, url }) => (
+              <li key={network}>
+                <a href={url} className="hover:text-accent" rel="noreferrer" target="_blank">
+                  {network === 'instagram'
+                    ? `${t('footer.instagram')} ${site.social.instagramHandle}`
+                    : t(`footer.socialNames.${network}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
         </address>
       </Container>
 
@@ -113,6 +122,20 @@ export function SiteFooter() {
                 <LocalizedLink to="distanceSales" className="hover:text-on-primary">
                   {t('footer.distanceSales')}
                 </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink to="cookiePolicy" className="hover:text-on-primary">
+                  {t('footer.cookiePolicy')}
+                </LocalizedLink>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => consentStore.reopen()}
+                  className="hover:text-on-primary"
+                >
+                  {t('footer.cookiePreferences')}
+                </button>
               </li>
             </ul>
           </nav>

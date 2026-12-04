@@ -10,18 +10,20 @@ import { DepartureBoard } from './DepartureBoard'
  * "Birlikte Vuslata Yolculuk": the brand promise with the next departures and the tour search.
  * It opened the page in phase 1; since phase 2 it follows the slideshow and the journey steps.
  * The night photograph sits under a deep ink veil so the copy keeps AA contrast on any crop;
- * the departure board and the search stay on their own solid cards.
+ * the departure board and the search stay on their own solid cards. No overflow clipping: the
+ * guest picker opens below the search card and has to spill over the next section (z-10 keeps
+ * it on top; the sticky header is z-40).
  */
 export function VuslatIntro() {
   const { t } = useTranslation(['home', 'common'])
-  const { data, isPending } = useToursQuery()
+  const { data, isPending, isError, refetch } = useToursQuery()
   const upcoming = upcomingTours(data ?? [])
   const next = upcoming[0]
 
   return (
     <section
       aria-labelledby="vuslat-title"
-      className="relative isolate overflow-hidden bg-ink py-16 text-on-primary md:py-28"
+      className="relative isolate z-10 bg-ink py-16 text-on-primary md:py-28"
     >
       <Photo name="vuslatNabawiNight" decorative className="absolute inset-0 -z-20" />
       {/* Phones: the copy spans the width, so one even veil. Desktop: dark under the copy,
@@ -63,7 +65,12 @@ export function VuslatIntro() {
         </div>
 
         <div className="lg:col-span-6">
-          <DepartureBoard tours={upcoming.slice(0, 4)} loading={isPending} />
+          <DepartureBoard
+            tours={upcoming.slice(0, 4)}
+            loading={isPending}
+            error={isError}
+            onRetry={() => void refetch()}
+          />
         </div>
 
         <div className="rounded-xl bg-surface-raised p-5 text-ink shadow-card md:p-6 lg:col-span-12">

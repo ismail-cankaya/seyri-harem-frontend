@@ -1,3 +1,4 @@
+import type { PhotoKey } from '@/shared/config/photos'
 import type { ISODate } from '@/shared/lib/date'
 import type { Currency } from '@/shared/lib/money'
 
@@ -10,12 +11,27 @@ export type RoomMode = 'selectable' | 'fixed'
 
 export type RoomType = 'quad' | 'triple' | 'double' | 'single'
 
+/**
+ * A hotel the company works with. Tours carry their hotels embedded (the API resolves
+ * `tour_hotels` → `Hotel`); `id` is the hotel's own key so the admin can reuse one across tours.
+ */
 export type Hotel = {
+  id: string
   name: string
   city: 'makkah' | 'madinah'
   stars: number
   /** Walking distance to the Haram in metres. */
   distanceToHaramM: number
+  /** Walking time to the Haram in minutes. */
+  walkMinutes: number
+  /** Closest gate of the Haram, as guests will see it on signs. */
+  nearestGate: string | null
+  features: string[]
+  /** Photos of the hotel; representative photos of the area until the client sends real ones. */
+  photos: PhotoKey[]
+  location: { lat: number; lng: number }
+  /** Name and details are an example until the client confirms the hotel. */
+  sample: boolean
 }
 
 /** Room inventory of one room type in one tour (ADR-0005 `TourRoomType`). */

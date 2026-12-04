@@ -7,9 +7,10 @@ import {
   validateAllocations,
   type Booking,
 } from '@/entities/booking'
+import { generateLeadNumber, type Lead, type LeadInput } from '@/entities/lead'
 import type { User } from '@/entities/user'
 import { isBookable, type Tour } from '@/entities/tour'
-import { faqs, guides, packages, settings, team, testimonials } from '@/mocks/content'
+import { faqs, gallery, guides, packages, settings, team, testimonials } from '@/mocks/content'
 import { site } from '@/shared/config/site'
 import { formatDateRange, todayISO } from '@/shared/lib/date'
 import { i18n } from '@/shared/i18n'
@@ -255,4 +256,22 @@ export const mockApi: ApiClient = {
   listPackages: () => respond(packages),
   listTeam: () => respond(team),
   listTestimonials: () => respond(testimonials),
+  listGallery: () => respond(gallery),
+
+  createLead: (input: LeadInput) => {
+    if (!input.consent) return fail('validation')
+    const db = getDb()
+    let number = generateLeadNumber()
+    while (db.leads.some((lead) => lead.number === number)) number = generateLeadNumber()
+    const lead: Lead = {
+      ...input,
+      number,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+      source: 'web',
+    }
+    db.leads.push(lead)
+    saveDb()
+    return respond(lead)
+  },
 }

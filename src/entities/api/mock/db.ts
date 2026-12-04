@@ -1,4 +1,5 @@
 import type { Booking } from '@/entities/booking'
+import type { Lead } from '@/entities/lead'
 import type { User } from '@/entities/user'
 import { seedBookings } from '@/mocks/seedBookings'
 import { tours } from '@/mocks/tours'
@@ -15,6 +16,7 @@ type Persisted = {
   bookings: Booking[]
   users: StoredUser[]
   sessionUserId: string | null
+  leads: Lead[]
 }
 
 const STORAGE_KEY = 'sh-mock-db-v1'
@@ -25,11 +27,11 @@ export type MockDb = Persisted & { seedBookings: Booking[] }
 function readPersisted(): Persisted {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw) as Persisted
+    if (raw) return { leads: [], ...(JSON.parse(raw) as Partial<Persisted>) } as Persisted
   } catch {
     // corrupt or unavailable storage: start fresh
   }
-  return { bookings: [], users: [], sessionUserId: null }
+  return { bookings: [], users: [], sessionUserId: null, leads: [] }
 }
 
 let db: MockDb | null = null
@@ -41,9 +43,12 @@ export function getDb(): MockDb {
 
 export function saveDb(): void {
   if (!db) return
-  const { bookings, users, sessionUserId } = db
+  const { bookings, users, sessionUserId, leads } = db
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ bookings, users, sessionUserId }))
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ bookings, users, sessionUserId, leads }),
+    )
   } catch {
     // storage full or blocked: data lives for this page only
   }

@@ -1,7 +1,11 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { cn } from '@/shared/lib/cn'
+import { startSmoothScroll } from '@/shared/lib/smoothScroll'
 import { useLocalizedHref } from '@/shared/routing'
 import { AnnouncementBar } from './AnnouncementBar'
+import { ConsentBar } from './ConsentBar'
 import { FloatingWhatsApp } from './FloatingWhatsApp'
 import { RouteMeta } from './RouteMeta'
 import { SiteFooter } from './SiteFooter'
@@ -13,6 +17,8 @@ export function SiteLayout() {
   const localizedHref = useLocalizedHref()
   // The home page opens with a full-screen photo; the header floats over it (Europe site).
   const overlay = pathname === localizedHref('home')
+  // Eased wheel scrolling on the visitor site; the admin panel keeps native scrolling.
+  useEffect(() => startSmoothScroll(), [])
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -22,7 +28,9 @@ export function SiteLayout() {
         {t('skipToContent')}
       </a>
       <RouteMeta />
-      <div className={overlay ? 'fixed inset-x-0 top-0 z-40' : 'sticky top-0 z-40'}>
+      <div
+        className={cn(overlay ? 'fixed inset-x-0 top-0 z-40' : 'sticky top-0 z-40', 'print:hidden')}
+      >
         <AnnouncementBar />
         <SiteHeader overlay={overlay} />
       </div>
@@ -31,6 +39,7 @@ export function SiteLayout() {
       </main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <ConsentBar />
       <ScrollRestoration />
     </div>
   )

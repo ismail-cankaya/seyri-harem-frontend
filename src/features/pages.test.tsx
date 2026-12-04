@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { i18n } from '@/shared/i18n'
 import { renderRoute } from '@/test/renderRoute'
 
@@ -29,9 +30,12 @@ describe('content pages', () => {
     expect(within(campaign).getByText('Kampanya koşulları nelerdir?')).toBeInTheDocument()
   })
 
-  it('shows contact channels and a lazy map', async () => {
+  it('shows contact channels and loads the map only on request', async () => {
     renderRoute('/iletisim')
-    expect(await screen.findByTitle(t('pages:contact.map'))).toHaveAttribute('loading', 'lazy')
+    const load = await screen.findByRole('button', { name: t('pages:contact.loadMap') })
+    expect(screen.queryByTitle(t('pages:contact.map'))).not.toBeInTheDocument()
+    await userEvent.click(load)
+    expect(screen.getByTitle(t('pages:contact.map'))).toHaveAttribute('loading', 'lazy')
     expect(
       within(screen.getByRole('main')).getByRole('link', { name: 'seyriharem@gmail.com' }),
     ).toHaveAttribute('href', 'mailto:seyriharem@gmail.com')

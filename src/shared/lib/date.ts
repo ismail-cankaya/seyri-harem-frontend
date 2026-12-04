@@ -88,6 +88,13 @@ export function formatDateRange(start: ISODate, end: ISODate): string {
   return `${a.getUTCDate()}–${formatDate(end)}`
 }
 
+/** `YYYY-MM` keys of the next `count` months, starting with the month of `from`. */
+export function nextMonthKeys(from: ISODate, count: number): string[] {
+  return Array.from({ length: count }, (_, index) =>
+    monthKey(addMonths(`${monthKey(from)}-01`, index)),
+  )
+}
+
 /** "Ocak 2027" from a `YYYY-MM` key. */
 export function formatMonth(key: string): string {
   return monthFormatter.format(parseISODate(`${key}-01`))

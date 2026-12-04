@@ -1,68 +1,103 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Menu, Phone } from 'lucide-react'
+import { useLocation } from 'react-router'
+import { Menu, Phone, X } from 'lucide-react'
 import { useSessionQuery } from '@/entities/api'
 import { useScrolled } from '@/shared/hooks/useScrolled'
 import { site, telHref } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
-import { LocalizedLink, LocalizedNavLink, type RouteKey } from '@/shared/routing'
-import { buttonClasses, Container, Sheet } from '@/shared/ui'
-import { Wordmark } from './Wordmark'
+import { lockScroll } from '@/shared/lib/smoothScroll'
+import { LocalizedLink, LocalizedNavLink } from '@/shared/routing'
+import { buttonClasses, Container } from '@/shared/ui'
+import { Logo } from './Logo'
+import { PRIMARY_NAV } from './navigation'
+import { SiteMenu } from './SiteMenu'
 
-const NAV_ITEMS: Array<{
-  to: RouteKey
-  label: 'tours' | 'guides' | 'about' | 'contact'
-}> = [
-  { to: 'tours', label: 'tours' },
-  { to: 'guides', label: 'guides' },
-  { to: 'about', label: 'about' },
-  { to: 'contact', label: 'contact' },
-]
+const MENU_ID = 'site-menu'
 
-/** `overlay`: transparent over the home hero until the page scrolls, then solid. */
+/**
+ * Logo, the four main links, then phone, sign-in and sign-up on the right; everything else is
+ * in the grouped menu. `overlay`: transparent over the home hero until the page scrolls or the
+ * menu opens, then solid.
+ */
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const { t } = useTranslation()
   const scrolled = useScrolled()
-  const clear = overlay && !scrolled
-  const [menuOpen, setMenuOpen] = useState(false)
-  const closeMenu = () => setMenuOpen(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const { data: user } = useSessionQuery()
-  const accountTo: RouteKey = user ? 'account' : 'login'
-  const accountLabel = user ? t('nav.account') : t('nav.login')
+  const { pathname, search } = useLocation()
+  // The menu remembers the address it was opened on, so navigating anywhere (links, the back
+  // button) closes it without an effect.
+  const here = `${pathname}${search}`
+  const [openedAt, setOpenedAt] = useState<string | null>(null)
+  const menuOpen = openedAt === here
+  const closeMenu = () => setOpenedAt(null)
+  const clear = overlay && !scrolled && !menuOpen
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const unlock = lockScroll()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      setOpenedAt(null)
+      triggerRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      unlock()
+    }
+  }, [menuOpen])
+
+  const quiet = clear ? 'text-on-primary/85 hover:text-on-primary' : 'text-ink-muted hover:text-ink'
 
   return (
     <header
       className={cn(
-        'border-b transition-colors duration-300',
+        'relative border-b transition-colors duration-300',
         clear
           ? 'border-on-primary/15 bg-transparent text-on-primary'
           : 'border-border bg-bg/95 text-ink backdrop-blur-sm',
+        menuOpen && 'bg-bg',
       )}
     >
-      <Container className="flex h-18 items-center gap-6">
-        <Wordmark inverse={clear} />
+      {menuOpen && (
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-full h-dvh bg-ink/45 motion-safe:animate-fade-in"
+          onClick={closeMenu}
+        />
+      )}
 
-        <nav aria-label={t('nav.label')} className="ml-6 hidden lg:block">
-          <ul className="flex gap-7 text-[0.9375rem]">
-            {NAV_ITEMS.map((item) => (
+      <Container className="relative flex h-18 items-center gap-4 lg:gap-10">
+        <Logo inverse={clear} className="h-12 md:h-14" />
+
+        <nav aria-label={t('nav.label')} className="hidden lg:block">
+          <ul className="flex items-center gap-7 text-[0.9375rem]">
+            {PRIMARY_NAV.map((item) => (
               <li key={item.to}>
                 <LocalizedNavLink
                   to={item.to}
                   className={({ isActive }) =>
                     cn(
-                      'py-2 transition-colors',
-                      clear ? 'hover:text-on-primary' : 'hover:text-ink',
-                      isActive && 'underline decoration-accent decoration-2 underline-offset-8',
-                      clear
-                        ? isActive
-                          ? 'text-on-primary'
-                          : 'text-on-primary/80'
+                      'inline-flex items-center gap-2 py-2 underline-offset-8 transition-colors',
+                      isActive && 'underline decoration-accent decoration-2',
+                      item.featured
+                        ? clear
+                          ? 'font-medium text-on-primary'
+                          : 'font-medium text-ink hover:text-primary'
                         : isActive
-                          ? 'text-ink'
-                          : 'text-ink-muted',
+                          ? clear
+                            ? 'text-on-primary'
+                            : 'text-ink'
+                          : quiet,
                     )
                   }
                 >
+                  {item.featured && (
+                    <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+                  )}
                   {t(`nav.${item.label}`)}
                 </LocalizedNavLink>
               </li>
@@ -70,96 +105,72 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:gap-4">
+        <div className="ml-auto flex items-center gap-1 sm:gap-3">
           <a
             href={telHref()}
-            className={cn(
-              'hidden items-center gap-2 text-sm tabular xl:flex',
-              clear ? 'text-on-primary/80 hover:text-on-primary' : 'text-ink-muted hover:text-ink',
-            )}
+            className={cn('hidden items-center gap-2 text-sm tabular xl:flex', quiet)}
           >
             <Phone aria-hidden className="size-4 text-accent" />
             {site.phone.display}
           </a>
-          <LocalizedLink
-            to="bookingLookup"
+          <a
+            href={telHref()}
+            aria-label={t('nav.callUs', { phone: site.phone.display })}
             className={cn(
-              'hidden text-sm md:block',
-              clear ? 'text-on-primary/80 hover:text-on-primary' : 'text-ink-muted hover:text-ink',
-            )}
-          >
-            {t('nav.lookup')}
-          </LocalizedLink>
-          <LocalizedLink
-            to={accountTo}
-            className={cn(
-              'hidden text-sm md:block',
-              clear ? 'text-on-primary/80 hover:text-on-primary' : 'text-ink-muted hover:text-ink',
-            )}
-          >
-            {accountLabel}
-          </LocalizedLink>
-          <span className="hidden sm:block">
-            <LocalizedLink
-              to="tours"
-              className={buttonClasses(clear ? 'inverse' : 'primary', 'sm')}
-            >
-              {t('nav.bookCta')}
-            </LocalizedLink>
-          </span>
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-label={t('nav.openMenu')}
-            aria-expanded={menuOpen}
-            className={cn(
-              'grid size-11 place-items-center rounded-full lg:hidden',
+              'grid size-11 place-items-center rounded-full xl:hidden',
               clear ? 'hover:bg-on-primary/10' : 'hover:bg-ink/5',
             )}
           >
-            <Menu aria-hidden className="size-6" />
+            <Phone aria-hidden className="size-5" />
+          </a>
+
+          {user ? (
+            <LocalizedLink
+              to="account"
+              className={buttonClasses(clear ? 'inverse' : 'primary', 'sm')}
+            >
+              {t('nav.account')}
+            </LocalizedLink>
+          ) : (
+            <>
+              <LocalizedLink to="login" className={cn('hidden px-1 text-sm md:block', quiet)}>
+                {t('nav.login')}
+              </LocalizedLink>
+              <LocalizedLink
+                to="register"
+                className={buttonClasses(clear ? 'inverse' : 'primary', 'sm')}
+              >
+                {t('nav.register')}
+              </LocalizedLink>
+            </>
+          )}
+
+          <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => setOpenedAt(menuOpen ? null : here)}
+            aria-expanded={menuOpen}
+            aria-controls={MENU_ID}
+            aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+            className={cn(
+              'inline-flex h-11 items-center gap-2 rounded-full px-3 text-sm font-medium',
+              clear ? 'hover:bg-on-primary/10' : 'hover:bg-ink/5',
+              menuOpen && 'bg-surface',
+            )}
+          >
+            {menuOpen ? (
+              <X aria-hidden className="size-5" />
+            ) : (
+              <Menu aria-hidden className="size-5" />
+            )}
+            <span aria-hidden className="hidden sm:inline">
+              {t('nav.menu')}
+            </span>
           </button>
         </div>
       </Container>
 
-      <Sheet
-        open={menuOpen}
-        onClose={closeMenu}
-        title={t('nav.menuTitle')}
-        closeLabel={t('actions.close')}
-        side="right"
-      >
-        <nav aria-label={t('nav.label')}>
-          <ul className="flex flex-col">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to} className="border-b border-border">
-                <LocalizedLink to={item.to} onClick={closeMenu} className="block py-4 text-lg">
-                  {t(`nav.${item.label}`)}
-                </LocalizedLink>
-              </li>
-            ))}
-            <li className="border-b border-border">
-              <LocalizedLink to="bookingLookup" onClick={closeMenu} className="block py-4 text-lg">
-                {t('nav.lookup')}
-              </LocalizedLink>
-            </li>
-            <li className="border-b border-border">
-              <LocalizedLink to={accountTo} onClick={closeMenu} className="block py-4 text-lg">
-                {accountLabel}
-              </LocalizedLink>
-            </li>
-          </ul>
-        </nav>
-        <div className="mt-8 flex flex-col gap-3">
-          <LocalizedLink to="tours" onClick={closeMenu} className={buttonClasses('primary', 'lg')}>
-            {t('nav.bookCta')}
-          </LocalizedLink>
-          <a href={telHref()} className={buttonClasses('outline', 'lg', 'tabular')}>
-            <Phone aria-hidden className="size-4" />
-            {site.phone.display}
-          </a>
-        </div>
-      </Sheet>
+      {menuOpen && <SiteMenu id={MENU_ID} onNavigate={closeMenu} signedIn={Boolean(user)} />}
     </header>
   )
 }

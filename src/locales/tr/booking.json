@@ -18,14 +18,14 @@
     "continue": "Devam et",
     "toTour": "Tur sayfasına dön"
   },
-  "closed": "Bu tur şu an rezervasyona açık değil.",
+  "closed": "Bu tura şu an kayıt almıyoruz.",
   "lookup": {
-    "lead": "Rezervasyonunuzun durumunu görmek için referans kodunuzu ve rezervasyonda verdiğiniz telefon numarasını yazın.",
+    "lead": "Referans kodunuzu ve rezervasyonda verdiğiniz telefonu yazın, rezervasyonunuzun durumunu gösterelim.",
     "reference": "Referans kodu",
     "referenceHint": "Örnek: SH-7K4M2Q",
     "phone": "Cep telefonu",
     "submit": "Sorgula",
-    "notFound": "Bu bilgilerle eşleşen bir rezervasyon bulamadık. Kodu ve telefon numarasını kontrol edin.",
+    "notFound": "Bu bilgilerle bir rezervasyon bulamadık. Kodu ve telefon numarasını bir kontrol eder misiniz?",
     "errors": {
       "reference": "Referans kodu SH- ile başlar ve 6 karakter içerir.",
       "phone": "Geçerli bir cep telefonu girin."
@@ -36,14 +36,14 @@
     "status": "Durum",
     "paid": "Ödenen",
     "remaining": "Kalan",
-    "holdUntil": "Ödeme bekleniyor; yerler {{date}} saatine kadar tutulur.",
+    "holdUntil": "Ödemenizi bekliyoruz. Yerleriniz {{date}} saatine kadar sizin adınıza ayrılı.",
     "stay": "Konaklama",
     "guests": "Misafirler",
-    "contactUs": "Bu rezervasyon için WhatsApp'tan yaz",
+    "contactUs": "Bu rezervasyon için WhatsApp'tan yazın",
     "createdAt": "Oluşturulma: {{date}}"
   },
   "review": {
-    "intro": "Bilgileri kontrol edin. Onayladığınızda yerleriniz sizin adınıza ayrılır ve bir referans kodu alırsınız.",
+    "intro": "Bilgileri bir kontrol edin. Onayladığınızda yerleriniz sizin adınıza ayrılır ve bir referans kodu alırsınız.",
     "tour": "Tur",
     "stay": "Konaklama",
     "extras": "Ek hizmetler",
@@ -55,14 +55,16 @@
     "submit": "Rezervasyonu tamamla",
     "submitting": "Rezervasyon oluşturuluyor",
     "errors": {
-      "unavailable": "Bu arada seçtiğiniz yerlerin bir kısmı doldu. Oda seçiminizi güncelleyin.",
+      "unavailable": "Siz seçim yaparken yerlerin bir kısmı doldu. Oda seçiminizi güncellemeniz gerekiyor.",
       "toRooms": "Oda seçimine dön",
       "emailTaken": "Bu e-posta ile kayıtlı bir hesap var. Giriş yapıp devam edebilir ya da üyelik seçeneğini kaldırabilirsiniz.",
-      "generic": "Rezervasyon oluşturulamadı. Lütfen tekrar deneyin ya da WhatsApp'tan bize yazın."
-    }
+      "generic": "Rezervasyonu oluşturamadık. Tekrar dener misiniz? Olmazsa WhatsApp'tan yazın, hemen yardımcı olalım."
+    },
+    "cancellation": "İptal ve iade koşulları",
+    "cancellationAnchor": "iptal-iade"
   },
   "confirmation": {
-    "lead": "Yerleriniz sizin adınıza ayrıldı. Ödemeyi planlamak için referans kodunuzla bize yazın.",
+    "lead": "Yerleriniz sizin adınıza ayrıldı. Ödemeyi konuşmak için referans kodunuzla bize yazın.",
     "reference": "Referans kodunuz",
     "copy": "Kodu kopyala",
     "copied": "Kopyalandı",
@@ -70,20 +72,20 @@
     "holdUntil": "Yerleriniz {{date}} saatine kadar tutulur.",
     "nextSteps": "Bundan sonra",
     "steps": [
-      "Yukarıdaki düğmeyle WhatsApp'tan yazın; mesajınız referans kodunuzla hazır gelir.",
-      "Peşinat ve taksit tarihlerini birlikte netleştirelim; peşinat alındığında rezervasyonunuz kesinleşir.",
-      "Vize için pasaport fotoğrafı ve vesikalık fotoğrafı sizden isteriz."
+      "Yukarıdaki düğmeyle WhatsApp'tan yazın, mesajınız referans kodunuzla hazır gelir.",
+      "Peşinatı ve taksit tarihlerini birlikte ayarlayalım. Peşinat gelince rezervasyonunuz kesinleşir.",
+      "Vize için sizden pasaportunuzun fotoğrafını ve bir vesikalık isteyeceğiz."
     ],
     "summary": "Rezervasyon özeti",
-    "lookup": "Rezervasyonunuzu daha sonra referans kodu ve telefonunuzla sorgulayabilirsiniz.",
+    "lookup": "Rezervasyonunuza daha sonra referans kodu ve telefonunuzla bakabilirsiniz.",
     "toLookup": "Rezervasyon sorgula",
     "toAccount": "Hesabımda gör"
   },
   "instruction": {
     "whatsapp": {
       "title": "WhatsApp ile ödeme",
-      "body": "Ödemeyi şu an WhatsApp üzerinden planlıyoruz. Mesajınız aşağıdaki gibi hazır gelir; göndermeniz yeterli.",
-      "cta": "WhatsApp'tan yaz",
+      "body": "Ödemeyi şimdilik WhatsApp'tan konuşuyoruz. Mesajınız aşağıdaki gibi hazır, göndermeniz yeterli.",
+      "cta": "Ödeme için WhatsApp'tan yazın",
       "preview": "Hazır mesaj"
     },
     "bank_transfer": {
@@ -96,7 +98,7 @@
     }
   },
   "guests": {
-    "intro": "Bilgileri pasaporttaki gibi yazın. Vize başvurusu bu bilgilerle yapılır.",
+    "intro": "İsimleri pasaporttaki gibi yazın, vize başvurusunu bu bilgilerle yapıyoruz.",
     "guestN": "{{n}}. misafir",
     "group": {
       "adult": "Yetişkin",
@@ -113,7 +115,7 @@
     "nationality": "Uyruk",
     "passportNumber": "Pasaport numarası",
     "passportExpiry": "Pasaport son geçerlilik tarihi",
-    "passportWarning": "Pasaportunuz {{date}} tarihinden önce bitiyor. Suudi Arabistan dönüşten itibaren 6 ay geçerlilik ister; yenilemeniz gerekebilir.",
+    "passportWarning": "Pasaportunuz {{date}} tarihinden önce bitiyor. Suudi Arabistan dönüşten sonra en az 6 ay geçerlilik istiyor, yenilemeniz gerekebilir.",
     "errors": {
       "required": "Bu alan zorunlu.",
       "name": "En az 2 harf yazın.",
@@ -125,11 +127,11 @@
     }
   },
   "contact": {
-    "intro": "Rezervasyonla ilgili sizinle bu bilgilerden iletişim kurarız.",
+    "intro": "Rezervasyonla ilgili size bu bilgilerden ulaşacağız.",
     "fullName": "Ad soyad",
     "phone": "Cep telefonu (WhatsApp)",
     "email": "E-posta",
-    "emailHint": "Rezervasyon özetini e-postayla göndeririz.",
+    "emailHint": "Rezervasyon özetini e-postanıza da gönderiyoruz.",
     "signedIn": "Rezervasyon {{email}} hesabınıza bağlanacak.",
     "createAccount": "Bu bilgilerle üye ol, rezervasyonumu hesabımda takip edeyim",
     "password": "Şifre",
@@ -145,15 +147,15 @@
     }
   },
   "extras": {
-    "intro": "İsteğe bağlı hizmetler. Eklemek istemiyorsanız bu adımı geçebilirsiniz.",
+    "intro": "Bunlar isteğe bağlı. Eklemek istemezseniz bu adımı geçebilirsiniz.",
     "quantityPerPerson": "Kaç kişi için",
     "quantityPerBooking": "Adet",
     "quantityLabel": "{{name}}: {{what}}",
     "none": "Bu tur için ek hizmet tanımlı değil."
   },
   "rooms": {
-    "intro": "Odanın tamamını ailenize ayırabilir ya da kişi başı yatak alıp odayı aynı cinsiyetten misafirlerle paylaşabilirsiniz. Aile ve karışık gruplar özel oda seçer.",
-    "fixedIntro": "Bu pakette oda tipi sabittir. Kaç kişi gideceğinizi seçin; odaları biz yerleştiririz.",
+    "intro": "Odanın tamamını ailenize ayırabilir ya da kişi başı yatak alıp odayı aynı cinsiyetten misafirlerle paylaşabilirsiniz. Aileler ve karışık gruplar özel oda seçiyor.",
+    "fixedIntro": "Bu pakette oda baştan belli. Kaç kişi olduğunuzu seçin, yerleşimi biz yapalım.",
     "searched": "Aramanız: {{guests}}",
     "selected": "Seçiminiz: {{guests}}",
     "nothingSelected": "Henüz oda seçmediniz.",
@@ -182,7 +184,7 @@
   },
   "summary": {
     "title": "Fiyat özeti",
-    "empty": "Oda seçtiğinizde fiyat burada hesaplanır.",
+    "empty": "Oda seçince fiyat burada hesaplanacak.",
     "lines": {
       "privateRoom": "{{count}} × {{room}}, özel",
       "sharedBed": "{{count}} yatak, {{room}}, paylaşımlı",
@@ -195,7 +197,7 @@
     "deposit": "Peşinat (%{{rate}})",
     "installments": "Kalan: {{count}} taksit",
     "installment": "{{index}}. taksit",
-    "noPaymentNow": "Şimdi ödeme alınmaz. Rezervasyon sonunda referans kodunuzla WhatsApp'tan ödemeyi planlarız.",
+    "noPaymentNow": "Şimdi ödeme yok. Rezervasyonun sonunda referans kodunuzla WhatsApp'tan ödemeyi konuşuyoruz.",
     "show": "Özeti gör"
   }
 }

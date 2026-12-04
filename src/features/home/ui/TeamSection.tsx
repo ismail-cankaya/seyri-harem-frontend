@@ -1,20 +1,29 @@
 import { useTranslation } from 'react-i18next'
 import { useTeamQuery } from '@/entities/api'
-import { PhotoPlaceholder, Section } from '@/shared/ui'
+import { TeamMemberCard } from '@/entities/content'
+import { LocalizedLink } from '@/shared/routing'
+import { buttonClasses, Section } from '@/shared/ui'
 
+/** Three faces of the team on the home and about pages, linking to the full team page. */
 export function TeamSection() {
   const { t } = useTranslation('home')
   const { data: team = [] } = useTeamQuery()
 
   return (
-    <Section id="team" title={t('team.title')} intro={t('team.intro')}>
+    <Section
+      id="team"
+      title={t('team.title')}
+      intro={t('team.intro')}
+      actions={
+        <LocalizedLink to="team" className={buttonClasses('outline', 'md')}>
+          {t('team.all')}
+        </LocalizedLink>
+      }
+    >
       <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-        {team.map((member, index) => (
-          <li key={`${member.name}-${index}`}>
-            <PhotoPlaceholder caption={t('team.photo', { name: member.name })} ratio="4/5" />
-            <h3 className="mt-5 text-2xl">{member.name}</h3>
-            <p className="text-sm text-accent-ink">{member.role}</p>
-            <p className="mt-3 leading-relaxed text-ink-muted">{member.bio}</p>
+        {team.slice(0, 3).map((member) => (
+          <li key={member.slug}>
+            <TeamMemberCard member={member} />
           </li>
         ))}
       </ul>
